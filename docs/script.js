@@ -323,7 +323,6 @@ if (track && timelineBody) {
 
   const wrap = document.getElementById('track-wrap');
   const bar = document.getElementById('track-progress-bar');
-  const count = document.getElementById('track-count');
   const stepButtons = document.querySelectorAll('.track-button');
   function updateTrack() {
     const max = track.scrollWidth - track.clientWidth;
@@ -440,12 +439,9 @@ if (track && timelineBody) {
 
   function applyFilters() {
     const { topic, kind } = state;
-    let shown = 0;
     cards.forEach((card) => {
       card.hidden = Boolean(topic) && !card.dataset.areas.split(' ').includes(topic);
-      if (!card.hidden) shown += 1;
     });
-    count.textContent = `${shown} ${shown === 1 ? 'paper' : 'papers'}`;
 
     let newsMatches = 0;
     newsItems.forEach((item) => {
