@@ -495,7 +495,7 @@ if (researchRoot) {
       el('p', { class: 'area-lead', text: area.lead }),
     ]);
     for (const theme of area.themes) {
-      const list = el('ol', { class: 'paper-list dim-list' }, theme.papers.map(paper).map((p) => {
+      const list = el('ol', { class: 'paper-list' }, theme.papers.map(paper).map((p) => {
         const home = THEMES.get(p.theme)?.area;
         return paperEntry(p, { crossFrom: home && home.id !== area.id ? home.label : null });
       }));
@@ -536,7 +536,7 @@ if (pubRoot) {
     const indexSection = el('div', { class: 'index-section' }, [el('a', { class: 'index-title', href: `#${section.id}`, text: section.label }), yearLinks]);
     index.append(indexSection);
     for (const year of years) {
-      const list = el('ol', { class: 'paper-list dim-list' });
+      const list = el('ol', { class: 'paper-list' });
       for (const p of papers.filter((item) => item.year === year)) {
         const item = paperEntry(p, { id: `pub-${p.id}` });
         item.dataset.areas = areasOf(p).join(' ');

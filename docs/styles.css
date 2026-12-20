@@ -311,8 +311,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); }
 .people-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 0 48px; align-items: stretch; }
 .people-columns > .people-list { display: flex; flex-direction: column; }
 .people-columns > .people-list > .person { flex: 1 1 auto; align-content: center; }
-.person { position: relative; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 18px; align-items: start; padding: 22px 0; border-bottom: 1px solid var(--line); }
-.person-photo { width: 72px; height: 84px; object-fit: cover; background: var(--photo-bg); }
+.person { position: relative; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 20px; align-items: start; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.person-photo { width: 96px; height: 112px; object-fit: cover; object-position: center 28%; background: var(--photo-bg); border: 1px solid var(--line); }
 .person h3 { margin: 0 0 4px; font-size: 21px; line-height: 1.25; letter-spacing: -.01em; }
 .person h3 a { text-decoration: none; }
 .person h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
@@ -400,7 +400,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); }
 /* 16. Focus dimming ----------------------------------------------------------
    Pointing at a row steps its neighbours back; an open TL;DR or BibTeX panel
    stops the dimming in that list. The short delay keeps the dim steady while
-   the pointer crosses the gap between rows.
+   the pointer crosses the gap between rows. Team, Research and Publications
+   do not dim; their lists leave out the dim-list class.
    avoid-ai-design-ignore: K4 (the brief asks for a thin indicator line on the hovered row) */
 @media (hover: hover) and (pointer: fine) {
   .dim-list > li, .topic-track > li { transition: opacity 180ms ease 60ms; }
@@ -515,8 +516,8 @@ html[data-view="working-with-us"] #working-with-us { display: block; }
   .footer-grid { grid-template-columns: 1fr; gap: 32px; }
   .footer-bottom { flex-wrap: wrap; }
   .research-map { grid-template-columns: minmax(0, 1fr); }
-  .person { grid-template-columns: 60px minmax(0, 1fr); gap: 14px; }
-  .person-photo { width: 60px; height: 70px; }
+  .person { grid-template-columns: 78px minmax(0, 1fr); gap: 14px; }
+  .person-photo { width: 78px; height: 94px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
