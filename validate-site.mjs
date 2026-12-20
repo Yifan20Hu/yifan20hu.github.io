@@ -115,6 +115,13 @@ if (/nth-child\(\d/.test(css)) errors.push('styles.css: layout tied to a fixed n
 for (const dead of ['button-primary', 'button-light', 'nav-contact', 'split-section', 'pub-id', 'hero-secondary', 'hero-actions', 'topic-count', 'research-section-count']) {
   if (css.includes(dead)) errors.push(`styles.css: unused rule ${dead}`);
 }
+// The accent marks interaction and the current state only; static dates,
+// years, venues, codes and labels stay ink or grey.
+for (const selector of ['.dated-label', '.paper-venue .venue', '.news-item time', '.course-code', '.card-topic', '.kicker', '.poster-venue', '.route .route-when', '.person-status']) {
+  const rule = css.match(new RegExp(`(?:^|\\n)${selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} \\{([^}]*)\\}`));
+  if (!rule) errors.push(`styles.css: no rule for ${selector}`);
+  else if (/color:\s*var\(--accent/.test(rule[1])) errors.push(`styles.css: ${selector} uses the accent colour`);
+}
 
 const view = (id) => {
   const start = index.indexOf(`<div class="view" id="${id}"`);

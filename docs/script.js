@@ -269,6 +269,16 @@ function addSpy(nav, line = 0.35) {
   spies.push(spy);
   return spy;
 }
+// A year label turns accent only while it is pinned over its own group.
+spies.push(() => {
+  const line = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sticky-top')) || 96;
+  document.querySelectorAll('.dated-group').forEach((group) => {
+    const label = group.querySelector(':scope > .dated-label');
+    if (!label) return;
+    const box = group.getBoundingClientRect();
+    label.classList.toggle('is-current', box.height > 0 && box.top <= line + 1 && box.bottom > line + label.offsetHeight);
+  });
+});
 const runSpies = () => spies.forEach((spy) => spy());
 window.addEventListener('scroll', runSpies, { passive: true });
 window.addEventListener('resize', runSpies);
