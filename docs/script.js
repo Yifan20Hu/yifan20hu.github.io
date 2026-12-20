@@ -392,7 +392,8 @@ if (track && timelineBody) {
     ]);
     for (const item of NEWS.filter((entry) => entry.date.startsWith(year))) {
       const hasMonth = item.date.length > 4;
-      const tags = el('div', { class: 'news-tags' }, item.topics.map((id) => {
+      const inOrder = [...item.topics].sort((a, b) => AREAS.findIndex((area) => area.id === a) - AREAS.findIndex((area) => area.id === b));
+      const tags = el('div', { class: 'news-tags' }, inOrder.map((id) => {
         const tag = el('button', { class: 'news-tag', type: 'button', 'data-topic': id, 'aria-pressed': 'false', text: areaLabel(id) });
         tag.addEventListener('click', () => setTopic(state.topic === id ? null : id));
         return tag;

@@ -1,6 +1,6 @@
 /* ==========================================================================
    Yifan Hu, homepage styles
-   White paper, ink text, one Prussian blue accent, 1px rules.
+   White paper, charcoal ink, one scarlet accent, 1px rules.
    Layout patterns shared by every page:
      .rail-layout   a sticky index on the left, content on the right
      .dated-group   a sticky year or term on the left, a ruled list on the right
@@ -11,19 +11,19 @@
 :root {
   --paper: #ffffff;
   --white: #ffffff;
-  --surface-2: #f6f8fa;
-  --tint: #f3f5f8;
-  --photo-bg: #f0f2f5;
+  --surface-2: #f5f5f3;
+  --tint: #f5f5f3;
+  --photo-bg: #efefec;
   --header-bg: rgba(255, 255, 255, 0.94);
-  --ink: #111418;
-  --text: #2d333b;
-  --muted: #5e6773;
-  --accent: #1d4e89;
-  --accent-dark: #143863;
-  --accent-soft: #eef4fa;
-  --accent-line: #c4d5e8;
-  --line: #e2e6ec;
-  --line-strong: #c2c9d2;
+  --ink: #141413;
+  --text: #32322f;
+  --muted: #666660;
+  --accent: #b81d24;
+  --accent-dark: #8c151b;
+  --accent-soft: #fbf0f0;
+  --accent-line: #e6c5c7;
+  --line: #e5e5e2;
+  --line-strong: #c9c9c4;
 
   --serif: Georgia, "Times New Roman", "Songti SC", serif;
   --sans: "Helvetica Neue", Helvetica, "Segoe UI", Arial, "PingFang SC", sans-serif;
@@ -305,6 +305,9 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); }
 .team-group { margin-top: 64px; }
 .group-intro { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
 .people-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 0 48px; margin: 0; padding: 0; }
+/* Current students: Zhenyu on his own, the three newer students together */
+.people-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 0 48px; align-items: start; }
+.people-columns > .people-list { grid-template-columns: minmax(0, 1fr); }
 .person { position: relative; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 18px; align-items: start; padding: 22px 0; border-bottom: 1px solid var(--line); }
 .person-photo { width: 72px; height: 84px; object-fit: cover; background: var(--photo-bg); }
 .person h3 { margin: 0 0 4px; font-size: 21px; line-height: 1.25; letter-spacing: -.01em; }

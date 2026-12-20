@@ -3,7 +3,8 @@
    Home, Research, Publications, Talks, and Team are generated from it.
 
    PAPERS_DB   every paper, keyed by id. Research areas list papers by id.
-   AREAS       the four research areas, each split into themes.
+   AREAS       the four research areas, each split into themes, in the order
+               they appear on every page (Generative AI and RL first).
    NEWS        newest first. Write links to papers as [label](paper-id).
    TALKS       talks and slides, newest first within each year.
    POSTERS     conference posters.
@@ -17,14 +18,13 @@
 
 const AREAS = [
   {
-    id: 'optimization',
-    label: 'Optimization',
-    lead: 'When do seemingly nonconvex decision problems have structure that makes global solutions reachable, and how should stochastic methods work when gradients are biased, nested, or costly to estimate?',
+    id: 'genai',
+    label: 'Generative AI',
+    lead: 'How should large language models spend test-time compute, learn from teachers, and align with diverse human preferences?',
     themes: [
-      { id: 'hidden-convexity', label: 'Structured Nonconvexity & Hidden Convexity', blurb: 'Global guarantees from hidden convexity and benign landscapes, in revenue management, policy optimization, and causal learning.', papers: ['hidden-convexity', 'nrm', 'landscape', 'causal-invariance'] },
-      { id: 'bilevel-multistage', label: 'Contextual Bilevel & Multistage Optimization', blurb: 'Decisions whose lower level or later stages depend on random context.', papers: ['ff-csbo', 'multistage-cco', 'csbo'] },
-      { id: 'biased-gradients', label: 'Biased & Conditional Stochastic Gradients', blurb: 'Sample complexity and algorithms when the gradient oracle is biased.', papers: ['mlmc', 'sbgm', 'bvc', 'saa-cso', 'bsfm'] },
-      { id: 'complexity', label: 'Complexity & Generalization', blurb: 'What first-order methods can and cannot achieve, and how their solutions generalize.', papers: ['avoid-overclaims', 'minimax-generalization'] },
+      { id: 'test-time-compute', label: 'Test-Time Compute & Scaling', blurb: 'Allocating rollouts and votes under a fixed token budget.', papers: ['price'] },
+      { id: 'on-policy-distillation', label: 'On-Policy Distillation', blurb: 'Choosing which teacher signals a student model should follow.', papers: ['dropd'] },
+      { id: 'preference-alignment', label: 'Preference Alignment & RLHF', blurb: 'Aligning one model with many groups and many preferences.', papers: ['mpo', 'grpo'] },
     ],
   },
   {
@@ -38,22 +38,23 @@ const AREAS = [
     ],
   },
   {
+    id: 'optimization',
+    label: 'Optimization',
+    lead: 'When do seemingly nonconvex decision problems have structure that makes global solutions reachable, and how should stochastic methods work when gradients are biased, nested, or costly to estimate?',
+    themes: [
+      { id: 'hidden-convexity', label: 'Structured Nonconvexity & Hidden Convexity', blurb: 'Global guarantees from hidden convexity and benign landscapes, in revenue management, policy optimization, and causal learning.', papers: ['hidden-convexity', 'nrm', 'landscape', 'causal-invariance'] },
+      { id: 'bilevel-multistage', label: 'Contextual Bilevel & Multistage Optimization', blurb: 'Decisions whose lower level or later stages depend on random context.', papers: ['ff-csbo', 'multistage-cco', 'csbo'] },
+      { id: 'biased-gradients', label: 'Biased & Conditional Stochastic Gradients', blurb: 'Sample complexity and algorithms when the gradient oracle is biased.', papers: ['mlmc', 'sbgm', 'bvc', 'saa-cso', 'bsfm'] },
+      { id: 'complexity', label: 'Complexity & Generalization', blurb: 'What first-order methods can and cannot achieve, and how their solutions generalize.', papers: ['avoid-overclaims', 'minimax-generalization'] },
+    ],
+  },
+  {
     id: 'causality',
     label: 'Causality & Statistics',
     lead: 'How can optimization make causal estimation tractable, and what statistical guarantees hold for models that must perform well across groups?',
     themes: [
       { id: 'causal-invariance', label: 'Causal Invariance & Estimation', blurb: 'Invariance learning and instrumental variables, solved with efficient optimization.', papers: ['causal-invariance', 'streaming-iv'] },
       { id: 'group-robustness', label: 'Group Robustness, Inference & Fairness', blurb: 'Guarantees for models that must serve every group, not only the average.', papers: ['cgdro', 'fairness'] },
-    ],
-  },
-  {
-    id: 'genai',
-    label: 'Generative AI',
-    lead: 'How should large language models spend test-time compute, learn from teachers, and align with diverse human preferences?',
-    themes: [
-      { id: 'test-time-compute', label: 'Test-Time Compute & Scaling', blurb: 'Allocating rollouts and votes under a fixed token budget.', papers: ['price'] },
-      { id: 'on-policy-distillation', label: 'On-Policy Distillation', blurb: 'Choosing which teacher signals a student model should follow.', papers: ['dropd'] },
-      { id: 'preference-alignment', label: 'Preference Alignment & RLHF', blurb: 'Aligning one model with many groups and many preferences.', papers: ['mpo', 'grpo'] },
     ],
   },
 ];
@@ -265,8 +266,8 @@ const PAPERS_DB = {
 };
 
 // Order of the homepage track.
-const FEATURED = ['dropd', 'price', 'grpo', 'mpo', 'ff-csbo', 'csbo', 'hidden-convexity', 'multistage-cco', 'avoid-overclaims',
-  'robust-mdp', 'landscape', 'cbrl', 'causal-invariance', 'streaming-iv', 'cgdro'];
+const FEATURED = ['dropd', 'price', 'grpo', 'mpo', 'robust-mdp', 'landscape', 'cbrl',
+  'ff-csbo', 'csbo', 'hidden-convexity', 'multistage-cco', 'avoid-overclaims', 'causal-invariance', 'streaming-iv', 'cgdro'];
 
 // News, newest first. kind: 'paper' | 'preprint' | 'award'. date: 'YYYY-MM', or 'YYYY'.
 // topics: area ids. [label](paper-id) links to the paper's main link.
