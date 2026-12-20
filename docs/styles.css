@@ -90,6 +90,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); }
 
 
 /* 3. Header and navigation ------------------------------------------------- */
+/* The 4px burgundy line on top of the header comes from the earlier site, at the author's request.
+   avoid-ai-design-ignore: K4 K3 (the header blur is in the brief too) */
 .site-header { position: sticky; top: 0; z-index: 50; background: var(--header-bg); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-top: 4px solid var(--accent); border-bottom: 1px solid var(--line); }
 .header-inner { min-height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 28px; }
 .brand { display: flex; align-items: baseline; gap: 9px; text-decoration: none; white-space: nowrap; }

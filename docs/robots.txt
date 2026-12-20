@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yifan20hu.github.io/sitemap.xml

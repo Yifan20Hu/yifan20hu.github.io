@@ -8,7 +8,7 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
 > **用途**：本文件可直接作为 Claude Code 的项目级 Skill（`.claude/skills/academic-editorial/SKILL.md`）或完整改版 Prompt 使用。
 > **执行前提**：请结合已安装的 `impeccable`、`avoid-ai-design` 和 `emil-design-eng` 规范，对整站全部 12 个页面/视图进行系统性的「配色重构 + 标题与内容对齐 + 风格统一 + 交互补齐」。
 
-> **当前状态（2026-12-20）**：已按本文件落地。数据统一在 `docs/data.js`（`PAPERS_DB`、`AREAS`、`FEATURED`、`NEWS`、`TALKS`、`POSTERS`），页面在 `docs/index.html` 的 12 个视图中。之后的修改以本文件为准，本文件已同步作者后续的决定：配色用方案 1（暖象牙纸 + 深海军蓝墨色 + 罗格斯暗红，见第二节）；不铺任何浅色底块、不用粗顶线（见第二节第 3 条）；Topic 顺序为 Generative AI、Reinforcement Learning、Optimization、Causality & Statistics；Research 的领域标题和子 Topic 标题滚动时吸顶；Team 当前学生分两列（见第五节 Team）；Team、Research、Publications 三页不用悬停变灰（Focus Dimming），沿用原始版本的静态列表，其余页面保留；Team 头像为 96×112（手机 78×94）；首页简介与页脚文案见第五节 Home，简介里不用红字；页头顶部有一条 4px 酒红实线（沿用旧版线上网站）；部分栏目标签用酒红色，可点击的动作做成酒红圆角按钮（见第二节第 4 条）。改完运行 `node validate-site.mjs`。
+> **当前状态（2026-12-20）**：已按本文件落地。数据统一在 `docs/data.js`（`PAPERS_DB`、`AREAS`、`FEATURED`、`NEWS`、`TALKS`、`POSTERS`），线上网站每页一个 HTML 文件（`index.html`、`research.html`、`publications.html`、`people.html` 等，沿用旧网址，作者 2026-12-20 为搜索引擎收录决定），每页只含自己的 `<div class="view">`，有独立的 title、description、canonical，页头页脚完全一致；`docs/sitemap.xml`、`docs/robots.txt` 列出全部页面。离线单文件版由 `scripts/build_offline.py` 把各页合成一个 HTML，用地址 hash 切换页面，只用于分享和本地查看。之后的修改以本文件为准，本文件已同步作者后续的决定：配色用方案 1（暖象牙纸 + 深海军蓝墨色 + 罗格斯暗红，见第二节）；不铺任何浅色底块、不用粗顶线（见第二节第 3 条）；Topic 顺序为 Generative AI、Reinforcement Learning、Optimization、Causality & Statistics；Research 的领域标题和子 Topic 标题滚动时吸顶；Team 当前学生分两列（见第五节 Team）；Team、Research、Publications 三页不用悬停变灰（Focus Dimming），沿用原始版本的静态列表，其余页面保留；Team 头像为 96×112（手机 78×94）；首页简介与页脚文案见第五节 Home，简介里不用红字；页头顶部有一条 4px 酒红实线（沿用旧版线上网站）；部分栏目标签用酒红色，可点击的动作做成酒红圆角按钮（见第二节第 4 条）。改完运行 `node validate-site.mjs`。
 
 ---
 
@@ -140,7 +140,7 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
 2. **彻底清理旧版叠压 CSS**：
    - 删除所有废弃样式（`.button-primary`、`.button-light`、`.nav-contact`、`.split-section`、`.pub-id`、`.hero-actions`、`.topic-count`、`.research-section-count` 等）。
    - **修复导航断点 Bug**：将主导航折叠为汉堡菜单的断点从 `1100px` 改为 `880px`，确保 `1024px` 笔记本/平板完整显示桌面导航。
-   - 单文件打包时不要重复嵌入同一张头像 Base64（Home 与 About 复用同一资源）；正式部署到 GitHub Pages 时优先维护多页面 HTML + 共享 `data.js` / `styles.css` / `script.js`。
+   - 单文件打包时不要重复嵌入同一张头像 Base64（Home 与 About 复用同一资源）；正式部署到 GitHub Pages 时必须是多页面 HTML（每页一个文件）+ 共享 `data.js` / `styles.css` / `script.js`。
 3. **微交互打磨**：
    - 修复 Focus Dimming 闪烁：当卡片或列表项内展开了 `TL;DR` / `BibTeX` 面板时，暂停对该容器同级项的透明度弱化。
    - 严格支持 `prefers-reduced-motion`、键盘 Tab 导航与完整 ARIA 状态属性。

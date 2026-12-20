@@ -695,12 +695,46 @@ document.querySelectorAll('[data-paper-list]').forEach((list) => {
 document.querySelectorAll('.js-spy').forEach((nav) => addSpy(nav));
 
 /* Pages --------------------------------------------------------------------
-   Every page is a <div class="view"> in index.html. The address hash picks the
-   page (#research) or a place inside one (#hidden-convexity). Back and Forward
-   return to where the reader was on that page. */
-{
+   The published site has one page per file (research.html holds only the
+   research view). The offline edition puts every view in
+   one file; there the address hash picks the page (#research) or a place
+   inside one (#hidden-convexity), and Back and Forward return to where the
+   reader was on that page. */
+const VIEWS = new Map([...document.querySelectorAll('.view')].map((view) => [view.id, view]));
+if (VIEWS.size === 1) {
+  // Anchors from the earlier version of each page still land in the right place.
+  const LEGACY = {
+    research: { 'structured-nonconvexity': 'hidden-convexity', 'reinforcement-learning': 'rl', 'reinforcement-learning-title': 'rl',
+      'optimization-title': 'optimization', 'landscape-of-rl': 'policy-landscapes', robustness: 'robust-rl', 'causality-title': 'causality',
+      'causal-optimization': 'causal-invariance', 'robust-inference': 'group-robustness', 'learning-systems': 'genai',
+      'learning-systems-title': 'genai', 'test-time': 'test-time-compute', alignment: 'preference-alignment', distillation: 'on-policy-distillation' },
+    publications: { publications: 'published', 'learning-systems': 'pub-price', 'reinforcement-learning': 'pub-robust-mdp',
+      optimization: 'pub-multistage-cco', causality: 'pub-causal-invariance' },
+  };
+  const view = [...VIEWS.values()][0];
+  document.querySelector('.skip-link')?.addEventListener('click', (event) => {
+    const heading = view.querySelector('h1');
+    if (!heading) return;
+    event.preventDefault();
+    heading.tabIndex = -1;
+    heading.focus();
+  });
+  const land = (behavior) => {
+    let id = decodeURIComponent(location.hash.slice(1));
+    if (LEGACY[view.id]?.[id]) {
+      id = LEGACY[view.id][id];
+      history.replaceState(null, '', `#${id}`);
+    }
+    // Sections drawn from data.js did not exist when the browser first looked for the anchor.
+    if (id && id !== view.id) document.getElementById(id)?.scrollIntoView({ block: 'start', behavior });
+  };
+  window.dispatchEvent(new Event('resize'));
+  land('instant');
+  window.dispatchEvent(new Event('scroll'));
+  window.addEventListener('hashchange', () => land(scrollBehavior()));
+} else {
   const root = document.documentElement;
-  const views = new Map([...document.querySelectorAll('.view')].map((view) => [view.id, view]));
+  const views = VIEWS;
   const navLinks = [...document.querySelectorAll('.site-nav a')];
   const saved = new Map();
   let current = null;

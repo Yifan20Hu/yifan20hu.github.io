@@ -1,25 +1,32 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-view="home">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#faf9f6">
-  <meta name="description" content="Yifan Hu is an assistant professor at Rutgers University researching optimization, learning, operations research, and statistics.">
   <title>Yifan Hu | Rutgers University</title>
+  <meta name="description" content="Yifan Hu is an assistant professor of statistics at Rutgers University working on optimization, reinforcement learning, causality, and generative AI.">
+  <link rel="canonical" href="https://yifan20hu.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Yifan Hu">
+  <meta property="og:title" content="Yifan Hu | Rutgers University">
+  <meta property="og:description" content="Yifan Hu is an assistant professor of statistics at Rutgers University working on optimization, reinforcement learning, causality, and generative AI.">
+  <meta property="og:url" content="https://yifan20hu.github.io/">
+  <meta property="og:image" content="https://yifan20hu.github.io/assets/yifan-hu.jpg">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/yifan-hu.jpg" as="image">
-  <!-- Pages live in this one file. The hash names the page to show: #research, #publications, ... -->
-  <script>document.documentElement.classList.add('js');document.documentElement.dataset.view=location.hash.slice(1)||'home';</script>
-  <link rel="stylesheet" href="styles.css?v=20261220m">
-  <script src="data.js?v=20261220m" defer></script>
-  <script src="script.js?v=20261220m" defer></script>
+  <!-- One page per file. Header and footer are the same on every page; papers, news and talks come from data.js. -->
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="styles.css?v=20261220n">
+  <script src="data.js?v=20261220n" defer></script>
+  <script src="script.js?v=20261220n" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Yifan Hu", "url": "https://yifan20hu.github.io/", "image": "https://yifan20hu.github.io/assets/yifan-hu.jpg", "jobTitle": "Assistant Professor", "affiliation": {"@type": "CollegeOrUniversity", "name": "Rutgers University"}, "alumniOf": [{"@type": "CollegeOrUniversity", "name": "University of Illinois Urbana-Champaign"}, {"@type": "CollegeOrUniversity", "name": "Nankai University"}], "knowsAbout": ["Optimization", "Reinforcement learning", "Causality", "Generative AI", "Decision making under uncertainty"], "sameAs": ["https://scholar.google.com/citations?hl=en&user=rO2s0EEAAAAJ", "https://www.linkedin.com/in/yifanhu9/"]}</script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header"><div class="shell header-inner"><a class="brand" href="#home" aria-label="Yifan Hu, home"><span class="brand-name">Yifan Hu</span><span class="brand-chinese" lang="zh">逸凡</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a href="#research">Research</a><a href="#publications">Publications</a><a href="#team">Team</a><a href="#teaching">Teaching</a><a href="#talks">Talks</a><a href="#about">About</a><a href="#blog">Blog</a></nav></div></header>
+  <header class="site-header"><div class="shell header-inner"><a class="brand" href="index.html" aria-label="Yifan Hu, home"><span class="brand-name">Yifan Hu</span><span class="brand-chinese" lang="zh">逸凡</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="people.html">Team</a><a href="teaching.html">Teaching</a><a href="talks.html">Talks</a><a href="about.html">About</a><a href="blog.html">Blog</a></nav></div></header>
 
   <main id="main">
-    <!-- Home (index.html) -->
     <div class="view" id="home" data-title="Yifan Hu | Rutgers University">
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
@@ -29,8 +36,8 @@
         <p class="hero-lead">I develop mathematical foundations and simple, provable algorithms for reliable decision making—spanning optimization, reinforcement learning, causality, and generative AI.</p>
         <p class="hero-secondary">Recent work explores hidden convexity, contextual bilevel optimization, robust MDPs, and test-time scaling and distillation for large language models.</p>
         <ul class="hero-links" aria-label="Links">
-          <li><a href="#research">Research</a></li>
-          <li><a href="#publications">Publications</a></li>
+          <li><a href="research.html">Research</a></li>
+          <li><a href="publications.html">Publications</a></li>
           <li><a href="https://scholar.google.com/citations?hl=en&amp;user=rO2s0EEAAAAJ">Google Scholar</a></li>
           <li><button class="email-copy js-copy-email" type="button" aria-label="Copy email address">firstname.lastname@rutgers.edu</button></li>
         </ul>
@@ -40,7 +47,7 @@
       </div>
     </section>
 
-    <div class="shell"><p class="status-line"><span><strong>Prospective students.</strong> I welcome PhD applicants, research interns, thesis students, and collaborators interested in optimization, learning, and decision making.</span> <a href="#working-with-us">Working With Us</a></p></div>
+    <div class="shell"><p class="status-line"><span><strong>Prospective students.</strong> I welcome PhD applicants, research interns, thesis students, and collaborators interested in optimization, learning, and decision making.</span> <a href="working-with-us.html">Working With Us</a></p></div>
 
     <section class="section shell topics" id="topics" aria-labelledby="topics-title">
       <div class="topics-head">
@@ -60,13 +67,13 @@
           <div class="topic-list filter-group" id="topic-list" role="group" aria-label="Filter by research topic"></div>
           <p class="filter-status" id="topic-status" aria-live="polite"></p>
           <button class="text-button" id="topic-reset" type="button" hidden>Show all topics</button>
-          <a class="text-link" href="#research">All research areas</a>
+          <a class="text-link" href="research.html">All research areas</a>
         </div>
         <div class="topics-stage">
           <div class="track-wrap at-start" id="track-wrap">
             <ul class="topic-track" id="topic-track" tabindex="0" aria-label="Representative papers, scroll sideways"></ul>
           </div>
-          <noscript><p class="rail-note">The full list is on the <a href="#publications">publications page</a>.</p></noscript>
+          <noscript><p class="rail-note">The full list is on the <a href="publications.html">publications page</a>.</p></noscript>
         </div>
       </div>
     </section>
@@ -82,265 +89,14 @@
           <div class="news-filter filter-group" id="news-filter" role="group" aria-label="Filter news by type"></div>
         </div>
         <div class="timeline-body" id="timeline-body">
-          <noscript><p class="rail-note">News needs JavaScript. Recent papers are on the <a href="#publications">publications page</a>.</p></noscript>
+          <noscript><p class="rail-note">News needs JavaScript. Recent papers are on the <a href="publications.html">publications page</a>.</p></noscript>
         </div>
       </div>
     </section>
   
     </div>
-    <!-- Research (research.html) -->
-    <div class="view" id="research" data-title="Research | Yifan Hu">
-<div class="page-hero shell"><h1>Research</h1><p>Representative papers organized into four areas and their themes. See <a href="#publications">Publications</a> for the full chronological list.</p></div>
-<div class="shell page-content"><div class="rail-layout research-layout" id="research-areas"><noscript><p class="rail-note">The research areas are drawn by JavaScript. The full list is on <a href="https://scholar.google.com/citations?hl=en&amp;user=rO2s0EEAAAAJ">Google Scholar</a>.</p></noscript></div></div>
-    </div>
-    <!-- Publications (publications.html) -->
-    <div class="view" id="publications" data-title="Publications | Yifan Hu">
-<div class="page-hero shell"><h1>Publications</h1><p>An asterisk marks equal contribution. Notes under a paper list its talks and workshop or conference versions.</p></div>
-<div class="shell page-content"><div class="rail-layout" id="publication-list"><noscript><p class="rail-note">The list is drawn by JavaScript. All papers are also on <a href="https://scholar.google.com/citations?hl=en&amp;user=rO2s0EEAAAAJ">Google Scholar</a>.</p></noscript></div></div>
-    </div>
-    <!-- Team (people.html) -->
-    <div class="view" id="team" data-title="Team | Yifan Hu">
-<div class="page-hero shell"><h1>Team</h1><p>Current PhD students, PhD students I have mentored, and alumni of bachelor and master projects.</p></div>
-<div class="shell page-content">
-<p class="status-line"><span><strong>Prospective students.</strong> I welcome motivated students and research collaborators interested in optimization, learning, and decision making.</span> <a href="#working-with-us">Working With Us</a></p>
-<section class="team-group" aria-labelledby="team-current"><div class="section-title"><h2 id="team-current">Current PhD Students</h2></div>
-<div class="people-columns">
-<ul class="people-list">
-<li class="person"><img class="person-photo" src="assets/people/zhenyu-wang.jpeg" alt="Portrait of Zhenyu Wang" width="96" height="112" loading="lazy"><div class="person-body"><h3><a href="https://zywang0701.github.io/">Zhenyu Wang</a></h3><p class="person-meta">Rutgers University, co-advised with Zijian Guo. PhD student since 2022.</p><p class="person-status">Seeking a postdoctoral position</p><details class="joint" data-papers="price dropd cgdro causal-invariance" open><summary>Joint papers</summary><ul></ul></details><details class="joint" open><summary>Other papers (3)</summary><ul><li><a href="https://doi.org/10.1214/25-AOS2578">Distributionally Robust Learning for Multi-Source Unsupervised Domain Adaptation</a><span>The Annals of Statistics, 54(2): 570–596, 2026</span></li><li><a href="https://arxiv.org/abs/2505.00940">StablePCA: Distributionally Robust Learning of Shared Representations from Multi-Source Data</a><span>Preprint, 2025</span></li><li><a href="https://journal.r-project.org/articles/RJ-2024-028/">SIHR: Statistical Inference in High-Dimensional Linear and Logistic Regression Models</a><span>The R Journal, 2024</span></li></ul></details></div></li>
-</ul>
-<ul class="people-list">
-<li class="person"><img class="person-photo" src="assets/people/jingxi-wang.png" alt="Portrait of Jingxi Wang" width="96" height="112" loading="lazy"><div class="person-body"><h3><a href="https://stat.rutgers.edu/people-pages/graduate-students/second-year-graduate-student/806-wang-jingxi">Jingxi Wang</a></h3><p class="person-meta">Rutgers University. PhD student since 2025.</p></div></li>
-<li class="person"><img class="person-photo" src="assets/people/ruoxiao-tang.jpg" alt="Portrait of Ruoxiao Tang" width="96" height="112" loading="lazy"><div class="person-body"><h3><a href="https://statistics.sas.rutgers.edu/people-pages/graduate-students/second-year-graduate-student/804-tang-ruoxiao">Ruoxiao Tang</a></h3><p class="person-meta">Rutgers University. PhD student since 2025.</p></div></li>
-<li class="person"><img class="person-photo" src="assets/people/yuchen-mao.jpg" alt="Portrait of Yuchen Mao" width="96" height="112" loading="lazy"><div class="person-body"><h3><a href="https://yuchenmao98.github.io/">Yuchen Mao</a></h3><p class="person-meta">Rutgers University. PhD student since 2025.</p></div></li>
-</ul></div></section>
-<section class="team-group" aria-labelledby="team-fellows"><div class="section-title"><h2 id="team-fellows">Research Fellows</h2></div>
-<p class="group-intro">PhD students at other universities whom I have mentored.</p>
-<ul class="people-list">
-<li class="person"><img class="person-photo" src="assets/people/mengmeng-lain.jpg" alt="Portrait of Mengmeng Li" width="96" height="112" loading="lazy"><div class="person-body"><h3><a href="https://mengmenglain.com/">Mengmeng Li</a></h3><p class="person-meta">EPFL, 2023–2026.</p><p class="person-meta">Incoming Assistant Professor, <a href="https://bschool.nus.edu.sg/analytics-operations/">Department of Analytics and Operations</a>, NUS Business School.</p><p class="person-status">Publishes as Mengmeng Lain</p><details class="joint" data-papers="robust-mdp"><summary>Joint papers</summary><ul></ul></details></div></li>
-<li class="person"><img class="person-photo" src="assets/people/buse-sen.jpg" alt="Portrait of Buse Şen" width="96" height="112" loading="lazy"><div class="person-body"><h3><a href="https://busesen.github.io/">Buse Şen</a></h3><p class="person-meta">EPFL, 2023–2026.</p><details class="joint" data-papers="multistage-cco"><summary>Joint papers</summary><ul></ul></details></div></li>
-<li class="person"><img class="person-photo" src="assets/people/minda-zhao.png" alt="Portrait of Minda Zhao" width="96" height="112" loading="lazy"><div class="person-body"><h3><a href="https://minda-zhao.github.io/Personal-Website/">Minda Zhao</a></h3><p class="person-meta">Georgia Tech, 2022–2024.</p><p class="person-status">On the 2026–27 job market</p><details class="joint" data-papers="landscape"><summary>Joint papers</summary><ul></ul></details></div></li>
-<li class="person"><img class="person-photo" src="assets/people/vinzenz-thoma.jpg" alt="Portrait of Vinzenz Thoma" width="96" height="112" loading="lazy"><div class="person-body"><h3><a href="https://vinzenzthoma.com/">Vinzenz Thoma</a></h3><p class="person-meta">ETH Zurich and University of Zurich, 2023–2024.</p><details class="joint" data-papers="cbrl"><summary>Joint papers</summary><ul></ul></details></div></li>
-<li class="person"><img class="person-photo" src="assets/people/yves-rychener.jpg" alt="Portrait of Yves Rychener" width="96" height="112" loading="lazy"><div class="person-body"><h3><a href="https://uk.linkedin.com/in/y-rychener">Yves Rychener</a></h3><p class="person-meta">EPFL, 2023–2025.</p><details class="joint" data-papers="fairness"><summary>Joint papers</summary><ul></ul></details></div></li>
-</ul></section>
-<section class="team-group" aria-labelledby="team-alumni"><div class="section-title"><h2 id="team-alumni">Bachelor/Master Alumni</h2></div>
-<ul class="alumni-list">
-<li><span class="alum-name"><a href="https://baiting0522.github.io/">Baiting Chen</a></span><span class="alum-meta">UCLA, 2025–2026</span><span class="alum-placement">First placement: PhD student at UCLA Statistics</span></li>
-<li><span class="alum-name">Yanbo Qiao</span><span class="alum-meta">Nankai University, 2025–2026</span><span class="alum-placement">First placement: PhD student at University of Wisconsin–Madison ISyE</span></li>
-<li><span class="alum-name">Filip Ilic</span><span class="alum-meta">ETH Zurich master’s thesis, 2025</span><span class="alum-placement">First placement: Employee at Psychiatrische Dienste Aargau AG (PDAG)</span></li>
-<li><span class="alum-name">Jie-Ming Li</span><span class="alum-meta">ETH Zurich master’s thesis, 2024</span><span class="alum-placement">First placement: Research Assistant at ETH Zurich</span></li>
-<li><span class="alum-name">Xiaoshuang Wang</span><span class="alum-meta">ETH Zurich master’s thesis, 2023</span><span class="alum-placement">First placement: PhD student at Georgia Tech ISyE</span></li>
-<li><span class="alum-name"><a href="https://liang137.github.io/">Liang Zhang</a></span><span class="alum-meta">ETH Zurich master’s thesis, 2021</span><span class="alum-placement">First placement: PhD student at ETH Zurich Computer Science</span></li>
-</ul></section>
-</div>
-    </div>
-    <!-- Teaching (teaching.html) -->
-    <div class="view" id="teaching" data-title="Teaching | Yifan Hu">
-<div class="page-hero shell"><h1>Teaching</h1><p>Graduate courses in regression analysis, data mining, and optimization for data science at Rutgers University.</p></div>
-<div class="shell page-content">
-<section class="dated-group" aria-label="Fall 2026"><p class="dated-label">Fall 2026</p>
-<ol class="course-list dim-list">
-<li class="course-item"><p class="course-code">16:960:563</p><h3><a href="#course-regression-analysis">Regression Analysis</a></h3><p>A rigorous introduction to regression theory and practice, with connections to modern machine learning.</p></li>
-<li class="course-item"><p class="course-code">16:960:588</p><h3><a href="#course-data-mining">Data Mining</a></h3><p>Probabilistic foundations of modern data mining, from uncertainty quantification to generative and representation learning.</p></li>
-</ol></section>
-<section class="dated-group" aria-label="Spring 2026"><p class="dated-label">Spring 2026</p>
-<ol class="course-list dim-list">
-<li class="course-item"><p class="course-code">16:960:690:01 / 16:954:694:02</p><h3><a href="#course-optimization-for-data-science">Optimization for Data Science</a></h3><p>Convex and nonconvex optimization, stochastic algorithms, and applications across statistics, machine learning, and data science.</p></li>
-</ol></section>
-</div>
-    </div>
-    <!-- Regression Analysis (course-regression-analysis.html) -->
-    <div class="view" id="course-regression-analysis" data-title="Regression Analysis | Yifan Hu" data-nav="teaching">
-<div class="page-hero shell"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="#teaching">Teaching</a><span class="breadcrumb-sep" aria-hidden="true">/</span><span aria-current="page">Regression Analysis</span></nav><h1>Regression Analysis</h1><p>16:960:563, Rutgers University, Fall 2026</p></div>
-<div class="shell page-content"><div class="course-detail prose">
-<p class="course-intro">A rigorous graduate introduction to regression analysis that develops statistical understanding alongside practical modeling skills.</p>
-
-<h2>Overview</h2>
-<p>The course covers the foundations of regression and shows how classical statistical ideas continue to inform modern machine learning and data science. Students looking for a more systematic treatment of advanced machine learning can also take <a href="#course-data-mining">Data Mining</a>.</p>
-<h2>Course Information</h2>
-<ul><li>Course number 16:960:563, Fall 2026.</li><li>Students may use LLM tools for learning, homework, and the project. Students remain responsible for understanding their work and must disclose tool use in the project.</li></ul>
-<h2>Assessment</h2>
-<ul><li>Midterm examination: 30%.</li><li>Final examination: 40%.</li><li>Course project: 30%.</li><li>Homework: up to 25% bonus credit.</li></ul>
-<p>Both examinations begin with a two-hour closed-book written portion. A one-hour problem-solving portion follows, in which students may use LLM tools. Homework is the recommended preparation for the examinations.</p>
-<h2>Course Project</h2>
-<p>Groups of up to three students may analyze a real-world dataset with regression and related statistical models, or pursue a more theoretical open problem. The main deliverable is a poster presentation explaining the question, methods, findings, and conclusions. Each group member should contribute and participate in the presentation.</p>
-<p class="course-back"><a class="chip" href="#teaching">Back to all courses</a></p>
-</div></div>
-    </div>
-    <!-- Data Mining (course-data-mining.html) -->
-    <div class="view" id="course-data-mining" data-title="Data Mining | Yifan Hu" data-nav="teaching">
-<div class="page-hero shell"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="#teaching">Teaching</a><span class="breadcrumb-sep" aria-hidden="true">/</span><span aria-current="page">Data Mining</span></nav><h1>Data Mining</h1><p>16:960:588, Rutgers University, Fall 2026</p></div>
-<div class="shell page-content"><div class="course-detail prose">
-<p class="course-intro">An introduction to modern machine learning and data mining, grounded in the probabilistic methods behind contemporary AI.</p>
-
-<h2>Overview</h2>
-<p>Students study probabilistic modeling, uncertainty quantification, deep learning, generative models, and representation learning. The course connects mathematical and statistical principles to generative AI, multimodal learning, and foundation models. It also develops critical, effective use of AI tools in problem solving.</p>
-<h2>Course Information</h2>
-<ul><li>Course number 16:960:588, Fall 2026.</li><li>The first lecture is Tuesday, September 8, using the Monday class schedule. Later meetings are on Mondays.</li><li>The course requires LLM use. Students may not use LLMs in the closed-book portion of the midterm, may use them in its final hour, and must disclose every use.</li></ul>
-<h2>Assessment</h2>
-<ul><li>Midterm examination: 40%.</li><li>Course project: 60%.</li><li>Bonus homework: up to 20%.</li></ul>
-<p>The October 19 midterm starts with a two-hour closed-book written examination. A one-hour LLM-supported problem-solving portion follows, allowing students to revisit unsolved questions and tackle new ones. Bonus homework offers challenging questions for students to explore with any suitable methods.</p>
-<h2>Course Project</h2>
-<p>Teams of up to four use modern AI tools for a substantial technical project, such as investigating a research question or building a data-to-decisions pipeline. Evaluation emphasizes understanding the problem, identifying obstacles, and reaching concrete milestones rather than fully solving the question. The final written deliverable is a technical blog post, with project presentations at the end of the term.</p>
-<h2>Weekly Outline</h2>
-<div class="course-table-wrap"><table class="course-table"><thead><tr><th scope="col">Week / Date</th><th scope="col">Topic</th></tr></thead><tbody>
-<tr><td><span class="week-no">1</span>Tue, Sep 8</td><td>Modern machine learning and probabilistic AI; Bayesian linear regression</td></tr>
-<tr><td><span class="week-no">2</span>Sep 14</td><td>Gaussian processes</td></tr>
-<tr><td><span class="week-no">3</span>Sep 21</td><td>Bayesian optimization</td></tr>
-<tr><td><span class="week-no">4</span>Sep 28</td><td>Variational inference</td></tr>
-<tr><td><span class="week-no">5</span>Oct 5</td><td>Bayesian deep learning</td></tr>
-<tr><td><span class="week-no">6</span>Oct 12</td><td>Active learning and uncertainty quantification</td></tr>
-<tr><td><span class="week-no">7</span>Oct 19</td><td>Midterm: two hours closed-book, followed by one hour of LLM-supported problem solving</td></tr>
-<tr><td><span class="week-no">8</span>Oct 26</td><td>Hands-on tutorial: LLMs for problem solving</td></tr>
-<tr><td><span class="week-no">9</span>Nov 2</td><td>Latent-variable generative models, VAEs, and diffusion</td></tr>
-<tr><td><span class="week-no">10</span>Nov 9</td><td>Representation learning I: embeddings and autoencoders</td></tr>
-<tr><td><span class="week-no">11</span>Nov 16</td><td>Representation learning II: self-supervised and predictive methods</td></tr>
-<tr><td><span class="week-no">12</span>Nov 23</td><td>Contrastive learning, negative sampling, and current methods</td></tr>
-<tr><td><span class="week-no">13</span>Nov 30</td><td>Multimodal representation learning and foundation models</td></tr>
-<tr><td><span class="week-no">14</span>Dec 7</td><td>Project presentations and posters</td></tr>
-</tbody></table></div>
-<p class="course-back"><a class="chip" href="#teaching">Back to all courses</a></p>
-</div></div>
-    </div>
-    <!-- Optimization for Data Science (course-optimization-for-data-science.html) -->
-    <div class="view" id="course-optimization-for-data-science" data-title="Optimization for Data Science | Yifan Hu" data-nav="teaching">
-<div class="page-hero shell"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="#teaching">Teaching</a><span class="breadcrumb-sep" aria-hidden="true">/</span><span aria-current="page">Optimization for Data Science</span></nav><h1>Optimization for Data Science</h1><p>16:960:690:01 / 16:954:694:02, Rutgers University, Spring 2026</p></div>
-<div class="shell page-content"><div class="course-detail prose">
-<p class="course-intro">An in-depth graduate course on classical and modern optimization methods for statistics, machine learning, and data science.</p>
-
-<h2>Overview</h2>
-<p>The course begins with optimization models for learning from data and the theory of convex optimization. It then studies stochastic gradient methods, modern nonconvex optimization, and optimizers used in deep learning and reinforcement learning. Applications include statistical modeling, causal learning, robust optimization, and generative systems.</p>
-<p>The course emphasizes modeling intuition, algorithm design, mathematical analysis, performance guarantees, and the limits of each method. Students learn to choose and assess optimization approaches for different applications.</p>
-<h2>Course Information</h2>
-<ul><li>Cross-listed as 16:960:690:01 and 16:954:694:02, Spring 2026.</li><li>Thursdays, 12:10–3:10 p.m., PH-111.</li><li>Prerequisites: solid analysis and linear algebra, familiarity with algorithms and computational complexity, and comfort with mathematical proofs.</li></ul>
-<h2>Assessment</h2>
-<ul><li>Quiz: 20%.</li><li>Course project: 80%.</li><li>Five optional take-home questions: up to 5% bonus credit each.</li></ul>
-<h2>Course Project</h2>
-<p>Students may work alone or in a group of two or three. Projects may develop an optimization algorithm, analyze one theoretically, or implement methods for an application. Students may select an instructor-provided topic or propose their own after discussion with the course team.</p>
-<h2>Weekly Outline</h2>
-<div class="course-table-wrap"><table class="course-table"><thead><tr><th scope="col">Week / Date</th><th scope="col">Topic</th></tr></thead><tbody>
-<tr><td><span class="week-no">1</span>Jan 22</td><td>Optimization models, examples, and constrained versus unconstrained problems</td></tr>
-<tr><td><span class="week-no">2</span>Jan 29</td><td>Convexity: sets, functions, strong convexity, smoothness, and geometry</td></tr>
-<tr><td><span class="week-no">3</span>Feb 5</td><td>Stochastic optimization, empirical risk minimization, stability, and generalization</td></tr>
-<tr><td><span class="week-no">4</span>Feb 12</td><td>Stochastic gradient descent: convergence, sample complexity, stability, and implementation</td></tr>
-<tr><td><span class="week-no">5</span>Feb 19</td><td>Coordinate descent and Frank–Wolfe methods</td></tr>
-<tr><td><span class="week-no">6</span>Feb 26</td><td>Mirror descent, Bregman divergence, nonsmoothness, and hidden convexity</td></tr>
-<tr><td><span class="week-no">7</span>Mar 5</td><td>Deep-learning optimizers and variance-reduced gradients: Adam-mini, SARAH, SPIDER, STORM, and PAGE</td></tr>
-<tr><td><span class="week-no">8</span>Mar 12</td><td>Matrix optimizers, including Muon variants</td></tr>
-<tr><td><span class="week-no">9</span>Mar 19</td><td>Spring break</td></tr>
-<tr><td><span class="week-no">10</span>Mar 26</td><td>Nonconvex optimization landscapes and convergence to stationary points</td></tr>
-<tr><td><span class="week-no">11</span>Apr 2</td><td>Stochastic minimax, bilevel, and contextual optimization; biased gradients</td></tr>
-<tr><td><span class="week-no">12</span>Apr 9</td><td>Distributionally robust optimization, dual formulations, computation, and generalization</td></tr>
-<tr><td><span class="week-no">13</span>Apr 16</td><td>Causal learning as optimization: invariance, instrumental variables, and DAG learning</td></tr>
-<tr><td><span class="week-no">14</span>Apr 23</td><td>Policy optimization in reinforcement learning and function approximation</td></tr>
-<tr><td><span class="week-no">15</span>Apr 30</td><td>Variational inference, reinforcement learning from human feedback, and fine-tuning</td></tr>
-</tbody></table></div>
-<h2>Reading Material</h2>
-<ul><li><a href="https://github.com/epfml/OptML_course/tree/main/lecture_notes">Optimization course lecture notes</a>, by Zebang Shen, Niao He, Bernd Gärtner, and Martin Jaggi.</li><li><a href="https://stanford.edu/~boyd/cvxbook/">Convex Optimization</a>, by Stephen Boyd and Lieven Vandenberghe.</li><li><a href="https://arxiv.org/abs/1405.4980">Convex Optimization: Algorithms and Complexity</a>, by Sébastien Bubeck.</li><li><a href="https://doi.org/10.1017/9781108627771">High-Dimensional Statistics</a>, by Martin J. Wainwright.</li><li><a href="https://arxiv.org/abs/1606.04838">Optimization Methods for Large-Scale Machine Learning</a>, by Léon Bottou, Frank E. Curtis, and Jorge Nocedal.</li></ul>
-<p class="course-back"><a class="chip" href="#teaching">Back to all courses</a></p>
-</div></div>
-    </div>
-    <!-- Talks (talks.html) -->
-    <div class="view" id="talks" data-title="Talks | Yifan Hu">
-<div class="page-hero shell"><h1>Talks</h1><p>Invited talks and conference presentations on decision making, optimization, reinforcement learning, and causality, with slides and recordings where available.</p></div>
-<div class="shell page-content">
-<div class="talk-list" id="talk-list"></div>
-<section class="posters" aria-labelledby="posters-title"><div class="section-title"><h2 id="posters-title">Conference Posters</h2></div><ul class="poster-list dim-list" id="poster-list"></ul></section>
-</div>
-    </div>
-    <!-- About (about.html) -->
-    <div class="view" id="about" data-title="About | Yifan Hu">
-<div class="page-hero shell"><h1>About</h1><p>Biography, awards, and service to the research community.</p></div>
-<div class="shell page-content"><div class="rail-layout">
-<div class="rail"><nav class="rail-nav toc js-spy" aria-label="On this page"><a href="#biography">Biography</a><a href="#awards-services">Honors &amp; Awards</a><a href="#organization">Organization</a><a href="#reviewing">Reviewing</a></nav></div>
-<div class="rail-body">
-<section class="about-section" id="biography" aria-labelledby="biography-title">
-<div class="section-title"><h2 id="biography-title">Biography</h2><button class="chip" type="button" data-copy="#bio-text" data-copied="Bio copied to clipboard">Copy bio</button></div>
-<div class="bio-layout"><div class="prose"><div id="bio-text"><p>Yifan Hu is an Assistant Professor at Rutgers University in New Brunswick, New Jersey. His research spans optimization, learning, operations research, and statistics, with a focus on decision making under uncertainty. He develops models and simple methods with provable guarantees.</p><p>Before joining Rutgers, he was a postdoctoral researcher at EPFL and ETH Zurich. He earned his PhD in Operations Research from the University of Illinois Urbana-Champaign and a bachelor’s degree in mathematics from Nankai University.</p></div><p>Outside research, he enjoys skiing, swimming, hiking, and tennis.</p><p class="link-row"><a class="text-link" href="#research">Research</a><a class="text-link" href="#publications">Publications</a></p></div>
-<div class="about-portrait"><img src="assets/yifan-hu.jpg" width="923" height="713" alt="Portrait of Yifan Hu" loading="lazy"></div></div>
-</section>
-<section class="about-section prose" id="awards-services" aria-labelledby="awards-title">
-<div class="section-title"><h2 id="awards-title">Honors &amp; Awards</h2></div>
-<ul class="rule-list"><li>Mathematical Programming Meritorious Service Award, 2025.</li><li>Cornell ORIE Young Researcher oral presentation, 2024.</li><li>William A. Chittenden II Award, Grainger College of Engineering, UIUC, 2022.</li><li>Yee Memorial Fund Fellowship, Grainger College of Engineering, UIUC, 2020–2021.</li><li>Best Presentation Award, Decision, Control and Optimization session, 15th CSL Student Conference, 2020.</li></ul>
-</section>
-<section class="about-section prose" id="organization" aria-labelledby="organization-title">
-<div class="section-title"><h2 id="organization-title">Organization</h2></div>
-<h3>Workshops</h3>
-<p>Co-organizer of <a href="https://sites.google.com/view/ot-opt-2026/workshop">Computational Optimization Meets Gradient Flows and Optimal Transport</a>, Les Diablerets, Switzerland, May 24–29, 2026, with Niao He, Daniel Kuhn, and Jia-Jie Zhu.</p>
-<h3>Conference sessions</h3>
-<ul class="rule-list"><li>SIAM Conference on Optimization, 2023 and 2026.</li><li>INFORMS Annual Meeting, 2022–2025.</li><li>International Conference on Stochastic Programming, 2023 and 2025.</li><li>International Conference on Continuous Optimization, 2025.</li><li>INFORMS Optimization Society Conference, 2024.</li><li>CSL Student Conference, UIUC, 2021.</li></ul>
-</section>
-<section class="about-section prose" id="reviewing" aria-labelledby="reviewing-title">
-<div class="section-title"><h2 id="reviewing-title">Reviewing</h2></div>
-<h3>Conference area chair</h3>
-<p>ICLR (2025–2027) and ICML (2026–2027).</p>
-<h3>Journals</h3>
-<ul class="rule-list"><li>Operations Research; Management Science; Manufacturing &amp; Service Operations Management.</li><li>Mathematical Programming; SIAM Journal on Optimization; Mathematics of Operations Research.</li><li>Journal of Machine Learning Research; Journal of the American Statistical Association; Journal of the Royal Statistical Society: Series B.</li><li>Journal of Optimization Theory and Applications; IEEE Transactions on Signal Processing; IEEE Journal on Selected Areas in Information Theory.</li><li>Optimization Methods and Software; Optimization Letters.</li></ul>
-<h3>Conferences</h3>
-<p>NeurIPS (2021–2025); AISTATS (2022–2024); ICML (2022, 2024); ICLR (2024); L4DC (2023).</p>
-</section>
-</div></div></div>
-    </div>
-    <!-- Blog (blog.html) -->
-    <div class="view" id="blog" data-title="Blog | Yifan Hu">
-<div class="page-hero shell"><h1>Blog</h1><p>Expository writing and notes on optimization and learning.</p></div>
-<div class="shell page-content">
-<article class="featured-essay" aria-labelledby="essay-title">
-<div class="essay-main">
-<p class="kicker">Featured expository essay, ICLR Blogposts 2025</p>
-<h2 id="essay-title"><a href="https://opt-eng-ana.github.io/blog/2025/opt-summary/">Avoid Overclaims — Summary of Complexity Bounds for Algorithms in Minimization and Minimax Optimization</a></h2>
-<p class="paper-authors">Siqi Zhang and <strong>Yifan Hu</strong></p>
-<p class="essay-summary">Upper and lower complexity bounds for first-order methods, set side by side with the assumptions each bound needs, so that a claimed improvement can be checked against the right baseline.</p>
-<div class="paper-actions"><a class="action-primary" href="https://opt-eng-ana.github.io/blog/2025/opt-summary/">Read the updated post</a><a href="https://d2jud02ci9yv69.cloudfront.net/2025-04-28-opt-summary-185/blog/opt-summary/">ICLR version</a></div>
-</div>
-<div class="essay-topics"><h3>What it covers</h3><ul class="rule-list">
-<li>The oracle complexity framework, and what it leaves out.</li>
-<li>Deterministic, finite-sum, and stochastic minimization.</li>
-<li>Convex-concave and nonconvex-concave minimax optimization, deterministic and stochastic.</li>
-<li>Open directions: richer problem structure, landscape analysis, unified lower bounds, and models beyond the classical oracle.</li>
-</ul></div>
-</article>
-<section class="notes" aria-labelledby="notes-title"><div class="section-title"><h2 id="notes-title">Expository Chapters &amp; Notes</h2></div>
-<ol class="paper-list dim-list" data-paper-list="sbgm">
-<li class="paper"><h3 class="paper-title"><a href="https://drive.google.com/file/d/10DDCPmjYOYGINY0mpZ7OoqGfzBFwaUpj/view">Summary of SGD and Biased Gradient Methods</a></h3><p class="paper-venue"><span class="venue">Lecture slides, 2024</span></p><p class="paper-note">Guest lectures, Rutgers Department of Statistics.</p><div class="paper-actions"><a href="https://drive.google.com/file/d/10DDCPmjYOYGINY0mpZ7OoqGfzBFwaUpj/view">Slides</a></div></li>
-</ol>
-</section>
-</div>
-    </div>
-    <!-- Working With Us (working-with-us.html) -->
-    <div class="view" id="working-with-us" data-title="Working With Us | Yifan Hu">
-<div class="page-hero shell"><h1>Working With Us</h1><p>Information for prospective PhD students, research interns, and thesis students.</p></div>
-<div class="shell page-content"><div class="rail-layout">
-<div class="rail"><nav class="rail-nav toc js-spy" aria-label="Application routes"><a href="#phd-admissions">PhD Admissions</a><a href="#research-internships">Research Internships</a><a href="#thesis-projects">ETH &amp; EPFL Thesis</a><a href="#contact">Contact</a></nav></div>
-<div class="rail-body">
-<p class="wwu-intro">I welcome motivated students and research collaborators interested in optimization, learning, and decision making. Pick the route that matches your plans.</p>
-<section class="route" id="phd-admissions" aria-labelledby="phd-title">
-<div class="section-title"><h2 id="phd-title">PhD Admissions</h2></div>
-<p class="route-when">Rutgers Statistics PhD, Fall 2027 admission</p>
-<p>Complete the <a href="https://forms.gle/6j3xW2Zgf6mMUQET6">PhD applicant form</a>, then email me. Please include a paper or blog post showing your research or practice.</p>
-<div class="subject-line"><span class="rail-label">Email subject</span><code>PhD applicant 2027+ Your name</code><button class="chip" type="button" data-copy="PhD applicant 2027+ Your name" data-copied="Subject copied">Copy subject</button></div>
-</section>
-<section class="route" id="research-internships" aria-labelledby="ra-title">
-<div class="section-title"><h2 id="ra-title">Research Internships</h2></div>
-<p class="route-when">2027 research internships, for prospective Fall 2028 PhD applicants</p>
-<p>Complete the <a href="https://forms.gle/x3MgFhhGHB9S2Vwq9">RA form</a>, then email me.</p>
-<div class="subject-line"><span class="rail-label">Email subject</span><code>RA applicant 2027+ Your name</code><button class="chip" type="button" data-copy="RA applicant 2027+ Your name" data-copied="Subject copied">Copy subject</button></div>
-</section>
-<section class="route" id="thesis-projects" aria-labelledby="thesis-title">
-<div class="section-title"><h2 id="thesis-title">ETH &amp; EPFL Thesis Projects</h2></div>
-<p class="route-when">Master’s thesis projects for ETH Zurich and EPFL students, 2027 and later</p>
-<p>Complete the <a href="https://forms.gle/x3MgFhhGHB9S2Vwq9">RA form</a>, then email me.</p>
-<div class="subject-line"><span class="rail-label">Email subject</span><code>Master thesis ETH/EPFL 2027+ Your name</code><button class="chip" type="button" data-copy="Master thesis ETH/EPFL 2027+ Your name" data-copied="Subject copied">Copy subject</button></div>
-</section>
-<section class="route contact-panel" id="contact" aria-labelledby="contact-title">
-<div class="section-title"><h2 id="contact-title">Contact</h2></div>
-<p>For applications, research collaborations, or other inquiries, write to:</p>
-<p><button class="contact-address email-copy js-copy-email" type="button" aria-label="Copy email address">firstname.lastname@rutgers.edu</button></p>
-<p>Department of Statistics, Rutgers University, New Brunswick, New Jersey</p>
-</section>
-</div></div></div>
-    </div>
   </main>
 
-  <footer class="site-footer"><div class="shell footer-grid"><div><a class="footer-name" href="#home">Yifan Hu <span lang="zh">逸凡</span></a><p>Optimization, learning, and decision making under uncertainty.<br>Rutgers University, New Brunswick, NJ</p></div><div><span class="footer-label">Pages</span><a href="#research">Research</a><a href="#publications">Publications</a><a href="#team">Team</a><a href="#teaching">Teaching</a><a href="#talks">Talks</a><a href="#about">About</a><a href="#blog">Blog</a><a href="#working-with-us">Working With Us</a></div><div><span class="footer-label">Contact</span><button class="email-copy js-copy-email" type="button" aria-label="Copy email address">firstname.lastname@rutgers.edu</button><a href="https://scholar.google.com/citations?hl=en&amp;user=rO2s0EEAAAAJ">Google Scholar</a><a href="https://www.linkedin.com/in/yifanhu9/">LinkedIn</a></div></div><div class="shell footer-bottom"><span>© 2026 Yifan Hu</span><span>Last updated December 2026</span></div></footer>
+  <footer class="site-footer"><div class="shell footer-grid"><div><a class="footer-name" href="index.html">Yifan Hu <span lang="zh">逸凡</span></a><p>Optimization, learning, and decision making under uncertainty.<br>Rutgers University, New Brunswick, NJ</p></div><div><span class="footer-label">Pages</span><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="people.html">Team</a><a href="teaching.html">Teaching</a><a href="talks.html">Talks</a><a href="about.html">About</a><a href="blog.html">Blog</a><a href="working-with-us.html">Working With Us</a></div><div><span class="footer-label">Contact</span><button class="email-copy js-copy-email" type="button" aria-label="Copy email address">firstname.lastname@rutgers.edu</button><a href="https://scholar.google.com/citations?hl=en&amp;user=rO2s0EEAAAAJ">Google Scholar</a><a href="https://www.linkedin.com/in/yifanhu9/">LinkedIn</a></div></div><div class="shell footer-bottom"><span>© 2026 Yifan Hu</span><span>Last updated December 2026</span></div></footer>
 </body>
 </html>

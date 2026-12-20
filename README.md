@@ -14,7 +14,7 @@ In the repository **Settings → Pages**, choose **Deploy from a branch**, selec
 
 ## Updating content
 
-Every page lives in one file, `docs/index.html`. Each page is a `<div class="view">` with its own id, and the menu shows one page at a time: `index.html#research` opens Research, `index.html#robust-rl` opens Research at that theme. Search the file for the comment above each page, for example `<!-- Research (research.html) -->`.
+Each page is its own HTML file in `docs/`, so search engines can index every page on its own: `index.html` (Home), `research.html`, `publications.html`, `people.html` (Team), `teaching.html`, the three `course-*.html` pages, `talks.html`, `about.html`, `blog.html`, and `working-with-us.html`. Each file has its own title, description and canonical address, and the same header and footer; `docs/sitemap.xml` and `docs/robots.txt` list the pages for search engines. The page content sits in one `<div class="view">` inside `<main>`.
 
 Papers, research areas, news, and talks are kept once, in `docs/data.js`, and Home, Research, Publications, Talks, Team, and Blog are drawn from it:
 
@@ -26,16 +26,22 @@ Papers, research areas, news, and talks are kept once, in `docs/data.js`, and Ho
 
 To add a paper, add it to `PAPERS_DB`, list its id under a theme in `AREAS`, and it appears on Research and Publications with its links and BibTeX.
 
-Page text that is not a list of papers stays in `docs/index.html`:
+Page text that is not a list of papers is in each page's file:
 
-- Home: `#home`
-- People and portraits: `#team`, photos in `docs/assets/people/`. Joint papers come from `data-papers="id id"` on each person.
-- Teaching and the course pages: `#teaching`, `#course-regression-analysis`, `#course-data-mining`, `#course-optimization-for-data-science`
-- Biography, awards, and service: `#about`
-- Blog: `#blog`
-- Opportunities and contact: `#working-with-us`
+- Home: `index.html`
+- People and portraits: `people.html`, photos in `docs/assets/people/`. Joint papers come from `data-papers="id id"` on each person.
+- Teaching and the course pages: `teaching.html`, `course-regression-analysis.html`, `course-data-mining.html`, `course-optimization-for-data-science.html`
+- Biography, awards, and service: `about.html`
+- Blog: `blog.html`
+- Opportunities and contact: `working-with-us.html`
 - Shared styles and scripts: `docs/styles.css`, `docs/script.js`
 
-The old page addresses (`research.html`, `people.html`, `service.html`, and so on) are short redirects into `index.html`, so existing links keep working. To add a page, add a view with a new id, add its id to the `html[data-view=...]` rule near the end of `docs/styles.css`, and link to it with `#id`. Run `node validate-site.mjs` before publishing; it checks the data, the ids, and the links.
+The page files keep the addresses of the earlier site, and `script.js` sends the old in-page anchors (for example `research.html#reinforcement-learning`) to the new sections. `service.html` redirects to `about.html#awards-services`.
+
+To change the header or footer, change it in every page file: `validate-site.mjs` fails if they differ. To add a page, copy a page file, give it a new view id (and the same id in `<html data-view="...">`), add the id to the `html[data-view=...]` rule near the end of `docs/styles.css`, and add the page to `PAGES` in `validate-site.mjs`, to `docs/sitemap.xml`, and to `FILES` in `scripts/build_offline.py`. Bump the `?v=` on the CSS and JS links in every page when those files change. Run `node validate-site.mjs` before publishing; it checks the data, the ids, the links and anchors between pages, the shared header and footer, and the sitemap.
+
+## Offline edition
+
+`python3 scripts/build_offline.py docs yifan-hu-homepage.html` (needs Pillow) puts every page into one self-contained HTML file that opens without a network connection. In that file the menu switches pages by the address hash (`#research`). It is for sharing and local viewing; the published site uses the separate pages.
 
 The older Academic Pages starter files remain in the repository for now; the `/docs` publishing source keeps them separate from the new site.
