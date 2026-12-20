@@ -8,6 +8,8 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
 > **用途**：本文件可直接作为 Claude Code 的项目级 Skill（`.claude/skills/academic-editorial/SKILL.md`）或完整改版 Prompt 使用。
 > **执行前提**：请结合已安装的 `impeccable`、`avoid-ai-design` 和 `emil-design-eng` 规范，对整站全部 12 个页面/视图进行系统性的「配色重构 + 标题与内容对齐 + 风格统一 + 交互补齐」。
 
+> **当前状态（2026-12-20）**：已按本文件落地。数据统一在 `docs/data.js`（`PAPERS_DB`、`AREAS`、`FEATURED`、`NEWS`、`TALKS`、`POSTERS`），页面在 `docs/index.html` 的 12 个视图中。之后的修改以本文件为准，本文件已同步作者后续的决定：配色用方案 A；Topic 顺序为 Generative AI、Reinforcement Learning、Optimization、Causality & Statistics；页面加入克制的浅色色块做引导（见第二节第 3 条）；Team 当前学生分两列（见第五节 Team）。改完运行 `node validate-site.mjs`。
+
 ---
 
 ## 一、GitHub Skills 协作分工
@@ -54,13 +56,40 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
 - **`--accent` 仅用于有意义的交互信号**：当前选中的 Topic、当前吸顶高亮年份（`aria-current="true"`）、链接 hover、当前激活导航下划线、悬停行左侧 `1px` 指示线，以及极少数重点动作链接。
 - 顶部 `.site-header` 使用半透明纯白底 + `backdrop-filter: blur(8px)`，滚动时干净通透。
 
+### 3. 克制的色块引导（作者 2026-12-20 补充）
+页面需要少量浅色色块引导视线，但只用下面这几处，块内文字仍是 `--ink`：
+- **页首浅色带**：Home 的 `.hero` 和各页 `.page-hero` 铺满整宽的 `--tint` 底色，下沿一条 `--line` 细线。
+- **分区标题色块**：`.section-title`（Preprints、Published & Accepted、Current PhD Students、Biography、各申请路径等）和 Research 的领域标题 `.research-area > h2` 使用 `--accent-soft` 底色 + 顶部 `2px` `--accent` 线。
+- **侧栏**：`.rail-nav` 顶部同为 `2px` `--accent` 线，与右侧分区标题对齐；当前项加 `--accent-soft` 底色和左侧 `2px` 指示线。Home 左侧选中的 Topic 同样处理。
+- **Blog 精选文章**：`.featured-essay` 使用 `--tint` 面板 + 顶部 `2px` `--accent` 线。
+- 不再新增其他色块；不要深色横幅，不要把静态文字染成 `--accent`。
+
 ---
 
 ## 三、全站统一的 4 大 Topic 与子 Topic 映射
 
-全站（Home 左侧 Topic 栏、Home 卡片、Home News 标签、Research 页面、Publications 筛选器）必须 100% 对齐以下 4 个一级 Topic 及各自拆分的子 Topic：
+全站（Home 左侧 Topic 栏、Home 卡片、Home News 标签、Research 页面、Publications 筛选器）必须 100% 对齐以下 4 个一级 Topic 及各自拆分的子 Topic，并按下面的顺序出现（Generative AI 与 Reinforcement Learning 在最上面；顺序由 `data.js` 中 `AREAS` 的顺序决定，Home 论文轨道 `FEATURED` 也按此顺序排列）：
 
-### 1. Optimization (`id: "optimization"`)
+### 1. Generative AI (`id: "genai"`)
+- **Test-Time Compute & Scaling**
+  - *Pareto Frontier of LLM Test-Time Compute: Adaptive Rollouts and Voting Under Token Budgets* (PRICE, 2026, NeurIPS FLLMPT Oral)
+- **On-Policy Distillation**
+  - *Dr. OPD: Learning What to Follow for Optimal On-Policy Distillation of Large Language Models* (ICLR 2027)
+- **Preference Alignment & RLHF**
+  - *MPO: An Efficient Post-Processing Framework for Mixing Diverse Preference Alignment* (ICML 2025)
+  - *Group Robust Preference Optimization in Reward-Free RLHF* (NeurIPS 2024)
+
+### 2. Reinforcement Learning (`id: "rl"`)
+- **Policy Optimization Landscapes**
+  - *Landscape of Policy Optimization for Finite Horizon MDPs With General State and Action* (2024, Minor revision at OR)
+- **Distributionally Robust RL & MDPs**
+  - *Robust Markov Decision Processes on Continuous State Spaces* (2026)
+  - *Distributionally Robust Model-Based Reinforcement Learning With Large State Spaces* (AISTATS 2024)
+  - *Group Robust Preference Optimization in Reward-Free RLHF* (NeurIPS 2024) *(跨方向关联 Generative AI)*
+- **Incentive Alignment & Bilevel RL**
+  - *Contextual Bilevel Reinforcement Learning for Incentive Alignment* (NeurIPS 2024)
+
+### 3. Optimization (`id: "optimization"`)
 - **Structured Nonconvexity & Hidden Convexity**
   - *Stochastic Optimization Under Hidden Convexity* (SIOPT 2025)
   - *Efficient Algorithms for a Class of Stochastic Hidden Convex Optimization and Its Applications in Network Revenue Management* (OR 2025)
@@ -80,32 +109,13 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
   - *Avoid Overclaims — Summary of Complexity Bounds for Algorithms in Minimization and Minimax Optimization* (ICLR Blogposts 2025)
   - *Generalization Bounds of Nonconvex-(Strongly)-Concave Stochastic Minimax Optimization* (AISTATS 2024)
 
-### 2. Reinforcement Learning (`id: "rl"`)
-- **Policy Optimization Landscapes**
-  - *Landscape of Policy Optimization for Finite Horizon MDPs With General State and Action* (2024, Minor revision at OR)
-- **Distributionally Robust RL & MDPs**
-  - *Robust Markov Decision Processes on Continuous State Spaces* (2026)
-  - *Distributionally Robust Model-Based Reinforcement Learning With Large State Spaces* (AISTATS 2024)
-  - *Group Robust Preference Optimization in Reward-Free RLHF* (NeurIPS 2024) *(跨方向关联 Generative AI)*
-- **Incentive Alignment & Bilevel RL**
-  - *Contextual Bilevel Reinforcement Learning for Incentive Alignment* (NeurIPS 2024)
-
-### 3. Causality & Statistics (`id: "causality"`)
+### 4. Causality & Statistics (`id: "causality"`)
 - **Causal Invariance & Estimation**
   - *Causal Invariance Learning via Efficient Nonconvex Optimization* (2024)
   - *Stochastic Optimization Algorithms for Instrumental Variable Regression With Streaming Data* (NeurIPS 2024)
 - **Group Robustness, Inference & Fairness**
   - *Statistical Analysis of Conditional Group Distributionally Robust Optimization With Cross-Entropy Loss* (2025)
   - *Global Group Fairness in Federated Learning via Function Tracking* (AISTATS 2025)
-
-### 4. Generative AI (`id: "genai"`)
-- **Test-Time Compute & Scaling**
-  - *Pareto Frontier of LLM Test-Time Compute: Adaptive Rollouts and Voting Under Token Budgets* (PRICE, 2026, NeurIPS FLLMPT Oral)
-- **On-Policy Distillation**
-  - *Dr. OPD: Learning What to Follow for Optimal On-Policy Distillation of Large Language Models* (ICLR 2027)
-- **Preference Alignment & RLHF**
-  - *MPO: An Efficient Post-Processing Framework for Mixing Diverse Preference Alignment* (ICML 2025)
-  - *Group Robust Preference Optimization in Reward-Free RLHF* (NeurIPS 2024)
 
 ---
 
@@ -147,7 +157,8 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
 
 ### 4. Team (`#team`)
 - 统一招聘区块标题与链接文案为 `Working With Us`（与目标页一致）。
-- **重写 `.current-students` 布局**：删除脆弱的硬编码 `nth-child(1..4)` 与 `grid-row: 1 / span 3`；改用稳定自适应布局，将长论文列表改为默认折叠（如 `Joint papers (4)` 点击展开），去掉厚重白底卡片，改用全站一致的 `1px` 细线分割。
+- **重写 `.current-students` 布局**：删除脆弱的硬编码 `nth-child(1..4)` 与 `grid-row: 1 / span 3`；改用稳定自适应布局，去掉厚重白底卡片，改用全站一致的 `1px` 细线分割。
+- **当前学生分两列（作者 2026-12-20 决定）**：Zhenyu Wang 单独一列，他的 `Joint papers (4)` 和 `Other papers (3)` 默认展开；另外三位暂时没有论文的学生（Jingxi Wang、Ruoxiao Tang、Yuchen Mao）放在另一列，这一列与 Zhenyu 那一列等高，三行平均分配高度。手机上上下排列，Zhenyu 在前。其他人的联合论文仍默认折叠（如 `Joint paper`）。
 - 补全 UCLA / Nankai 校友的指导身份（如 `Visiting research student` / `Research intern`）。
 
 ### 5. Teaching (`#teaching`) & 6–8. 三个课程详情页 (`#course-*`)
@@ -181,8 +192,8 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
 ## 六、验收自检清单
 
 修改完成后，Claude 必须逐项核对并汇报：
-- [ ] 全站 4 大 Topic（`Optimization` / `Reinforcement Learning` / `Causality & Statistics` / `Generative AI`）及子 Topic 在 Home、Research、Publications、News 中 100% 对齐。
-- [ ] 新配色已全面落地，静态日期/年份/venue 均已退回中性黑/灰，`--accent` 仅用于交互信号与高亮态。
+- [ ] 全站 4 大 Topic（`Generative AI` / `Reinforcement Learning` / `Optimization` / `Causality & Statistics`，按此顺序）及子 Topic 在 Home、Research、Publications、News 中 100% 对齐。
+- [ ] 新配色已全面落地，静态日期/年份/venue 均已退回中性黑/灰，`--accent` 仅用于交互信号与高亮态；色块只出现在第二节第 3 条列出的位置。
 - [ ] About 页面保留第三人称，且 `Copy bio` 按钮可正常复制前两段正式学术简介并弹出 Toast。
 - [ ] 已清理所有旧版死 CSS、感叹号、孤立箭头与白底营销卡片；`1024px` 宽度下桌面导航正常显示不折叠。
 - [ ] `1440px`、`1024px`、`390px` 三个断点下，全部 12 个视图无横向溢出、无 sticky 失效、无遮挡。

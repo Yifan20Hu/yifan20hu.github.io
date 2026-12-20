@@ -1,6 +1,7 @@
 /* ==========================================================================
    Yifan Hu, homepage styles
-   White paper, charcoal ink, one scarlet accent, 1px rules.
+   White paper, ink text, one Prussian blue accent, 1px rules, and a few
+   pale tinted blocks (page heads and section heads) to guide the eye.
    Layout patterns shared by every page:
      .rail-layout   a sticky index on the left, content on the right
      .dated-group   a sticky year or term on the left, a ruled list on the right
@@ -11,19 +12,19 @@
 :root {
   --paper: #ffffff;
   --white: #ffffff;
-  --surface-2: #f5f5f3;
-  --tint: #f5f5f3;
-  --photo-bg: #efefec;
+  --surface-2: #f6f8fa;
+  --tint: #f3f5f8;
+  --photo-bg: #f0f2f5;
   --header-bg: rgba(255, 255, 255, 0.94);
-  --ink: #141413;
-  --text: #32322f;
-  --muted: #666660;
-  --accent: #b81d24;
-  --accent-dark: #8c151b;
-  --accent-soft: #fbf0f0;
-  --accent-line: #e6c5c7;
-  --line: #e5e5e2;
-  --line-strong: #c9c9c4;
+  --ink: #111418;
+  --text: #2d333b;
+  --muted: #5e6773;
+  --accent: #1d4e89;
+  --accent-dark: #143863;
+  --accent-soft: #eef4fa;
+  --accent-line: #c4d5e8;
+  --line: #e2e6ec;
+  --line-strong: #c2c9d2;
 
   --serif: Georgia, "Times New Roman", "Songti SC", serif;
   --sans: "Helvetica Neue", Helvetica, "Segoe UI", Arial, "PingFang SC", sans-serif;
@@ -98,7 +99,8 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); }
 .footer-bottom { display: flex; justify-content: space-between; gap: 10px; padding-block: 17px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
 
 /* 5. Page heads ------------------------------------------------------------- */
-.page-hero { padding-block: 72px 44px; border-bottom: 1px solid var(--line); }
+.page-hero, .hero { background: var(--tint); box-shadow: 0 0 0 100vmax var(--tint), 0 1px 0 100vmax var(--line); clip-path: inset(0 -100vmax -1px); }
+.page-hero { padding-block: 72px 44px; }
 .page-hero h1 { margin: 0 0 16px; font-size: clamp(52px, 6vw, 84px); line-height: .99; letter-spacing: -.04em; }
 .page-hero p:last-child { max-width: 720px; margin: 0; font-size: 16px; color: var(--muted); }
 .page-hero p a { color: var(--ink); text-decoration-color: var(--line-strong); }
@@ -107,7 +109,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); }
 .breadcrumb { display: flex; gap: 8px; margin-bottom: 18px; font-size: 13px; color: var(--muted); }
 .breadcrumb a { color: var(--ink); font-weight: 600; text-decoration: none; }
 .breadcrumb a:hover { color: var(--accent); text-decoration: underline; }
-.section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 8px; padding-top: 18px; border-top: 1px solid var(--ink); }
+.section-title { display: flex; align-items: baseline; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; margin-bottom: 8px; padding: 14px 18px 15px; background: var(--accent-soft); border-top: 2px solid var(--accent); }
 .section-title h2 { margin: 0; font-size: 32px; line-height: 1.15; letter-spacing: -.03em; }
 .section-range { font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
 .prose { max-width: 760px; }
@@ -134,10 +136,10 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); }
 .rail-hint { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
 .rail-group + .rail-group, .rail .filter-status + .rail-group { margin-top: 26px; }
 .rail-note { margin: 12px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
-.rail-nav { display: flex; flex-direction: column; border-top: 1px solid var(--ink); }
+.rail-nav { display: flex; flex-direction: column; border-top: 2px solid var(--accent); }
 .rail-nav a { display: block; padding: 8px 0 8px 12px; border-bottom: 1px solid var(--line); font-size: 13.5px; line-height: 1.4; color: var(--muted); text-decoration: none; transition: color 160ms var(--ease-out), box-shadow 160ms var(--ease-out); }
 .rail-nav a:hover { color: var(--ink); }
-.rail-nav a[aria-current="true"] { color: var(--accent); box-shadow: inset 2px 0 0 var(--accent); }
+.rail-nav a[aria-current="true"] { color: var(--accent); background: var(--accent-soft); box-shadow: inset 2px 0 0 var(--accent); }
 
 /* Filters */
 .filter-group { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -223,7 +225,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); }
 .topic-list { display: flex; flex-direction: column; gap: 0; }
 .topic-list .filter-button { width: 100%; padding: 11px 0; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; text-align: left; font-size: 14px; color: var(--text); transition: color 160ms var(--ease-out), padding 200ms var(--ease-out), box-shadow 160ms var(--ease-out); }
 .topic-list .filter-button:hover { color: var(--accent); }
-.topic-list .filter-button[aria-pressed="true"] { padding-left: 12px; background: none; color: var(--accent); box-shadow: inset 2px 0 0 var(--accent); }
+.topic-list .filter-button[aria-pressed="true"] { padding-left: 12px; background: var(--accent-soft); color: var(--accent); box-shadow: inset 2px 0 0 var(--accent); }
 .topics-rail .text-button, .topics-rail .text-link { display: inline-block; margin-top: 14px; }
 .topics-rail .text-button:not([hidden]) + .text-link { margin-left: 14px; }
 
@@ -281,7 +283,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); }
 .research-map .map-area-title { padding: 10px 0 4px 12px; font-size: 14px; font-weight: 650; color: var(--ink); }
 .research-map li a { padding: 4px 0 4px 24px; font-size: 13px; }
 .research-map .map-area.is-current .map-area-title { color: var(--accent); }
-.research-area > h2 { margin: 0 0 12px; padding-top: 18px; border-top: 1px solid var(--ink); font-size: clamp(34px, 3vw, 44px); line-height: 1.08; letter-spacing: -.03em; }
+.research-area > h2 { margin: 0 0 16px; padding: 16px 20px 18px; background: var(--accent-soft); border-top: 2px solid var(--accent); font-size: clamp(34px, 3vw, 44px); line-height: 1.08; letter-spacing: -.03em; }
 .area-lead { max-width: 68ch; margin: 0 0 12px; font: 400 18px/1.55 var(--serif); color: var(--text); }
 .research-theme { display: grid; grid-template-columns: minmax(170px, 230px) minmax(0, 1fr); gap: 0 36px; margin-top: 22px; border-top: 1px solid var(--line); }
 .theme-head { position: sticky; top: var(--sticky-top); align-self: start; padding-top: 20px; }
@@ -298,16 +300,17 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); }
 .index-years { list-style: none; display: flex; flex-wrap: wrap; gap: 0 2px; margin: 0; padding: 0 0 0 4px; }
 .index-years a { padding: 3px 8px; font-size: 13px; font-variant-numeric: tabular-nums; }
 .index-years a[aria-current="true"] { box-shadow: inset 0 -2px 0 var(--accent); }
-.pub-section .section-title { margin-bottom: 0; padding-bottom: 14px; }
-.section-title + .dated-group { border-top-color: var(--line); }
+.pub-section .section-title { margin-bottom: 0; }
+.section-title + .dated-group { border-top: 0; }
 
 /* 10. Team ------------------------------------------------------------------ */
 .team-group { margin-top: 64px; }
 .group-intro { margin: 10px 0 0; font-size: 14px; color: var(--muted); }
 .people-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr)); gap: 0 48px; margin: 0; padding: 0; }
 /* Current students: Zhenyu on his own, the three newer students together */
-.people-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 0 48px; align-items: start; }
-.people-columns > .people-list { grid-template-columns: minmax(0, 1fr); }
+.people-columns { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 0 48px; align-items: stretch; }
+.people-columns > .people-list { display: flex; flex-direction: column; }
+.people-columns > .people-list > .person { flex: 1 1 auto; align-content: center; }
 .person { position: relative; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 18px; align-items: start; padding: 22px 0; border-bottom: 1px solid var(--line); }
 .person-photo { width: 72px; height: 84px; object-fit: cover; background: var(--photo-bg); }
 .person h3 { margin: 0 0 4px; font-size: 21px; line-height: 1.25; letter-spacing: -.01em; }
@@ -370,7 +373,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); }
 .link-row { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 18px; }
 
 /* 14. Blog ------------------------------------------------------------------- */
-.featured-essay { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 56px; align-items: start; padding-top: 18px; border-top: 1px solid var(--ink); }
+.featured-essay { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 56px; align-items: start; padding: 26px 30px 30px; background: var(--tint); border-top: 2px solid var(--accent); }
 .essay-main { min-width: 0; }
 .kicker { margin: 0 0 12px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .featured-essay h2 { max-width: 30ch; margin: 0 0 12px; font-size: clamp(28px, 3vw, 40px); line-height: 1.15; letter-spacing: -.025em; }
@@ -453,6 +456,9 @@ html[data-view="working-with-us"] #working-with-us { display: block; }
 
 /* Phones and small tablets: rails move above the content */
 @media (max-width: 767px) {
+  .section-title { padding: 12px 14px 13px; }
+  .research-area > h2 { padding: 14px 16px 16px; }
+  .featured-essay { padding: 20px 18px 24px; }
   :root { --sticky-top: 76px; }
   .page-hero { padding-block: 52px 32px; }
   .page-content { padding-block: 36px 80px; }
@@ -483,7 +489,7 @@ html[data-view="working-with-us"] #working-with-us { display: block; }
   /* Rails as compact blocks */
   .research-map { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
   .research-map .map-area-title, .research-map li a, .rail-nav a { padding-left: 0; }
-  .rail-nav a[aria-current="true"] { box-shadow: none; }
+  .rail-nav a[aria-current="true"] { background: none; box-shadow: none; }
   .toc { flex-direction: row; flex-wrap: wrap; gap: 0 18px; border-bottom: 1px solid var(--line); }
   .toc a { border-bottom: 0; }
   .pub-rail .rail-index { display: none; }
