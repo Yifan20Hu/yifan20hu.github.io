@@ -510,6 +510,22 @@ if (researchRoot) {
   addSpy(map);
 }
 
+// Pinned headings on Research: the header's height and each area heading's
+// height set where the theme headings pin.
+if (researchRoot) {
+  const header = document.querySelector('.site-header');
+  const setPins = () => {
+    if (!researchRoot.getClientRects().length) return;
+    researchRoot.style.setProperty('--pin-top', `${Math.round(header.getBoundingClientRect().height) - 1}px`);
+    researchRoot.querySelectorAll('.research-area').forEach((section) => {
+      const head = section.querySelector(':scope > h2');
+      if (head) section.style.setProperty('--area-head-h', `${head.offsetHeight}px`);
+    });
+  };
+  window.addEventListener('resize', setPins);
+  setPins();
+}
+
 /* Publications: index, filters, search ----------------------------------- */
 const pubRoot = document.getElementById('publication-list');
 if (pubRoot) {

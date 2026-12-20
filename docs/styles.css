@@ -283,10 +283,13 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); }
 .research-map .map-area-title { padding: 10px 0 4px 12px; font-size: 14px; font-weight: 650; color: var(--ink); }
 .research-map li a { padding: 4px 0 4px 24px; font-size: 13px; }
 .research-map .map-area.is-current .map-area-title { color: var(--accent); }
-.research-area > h2 { margin: 0 0 16px; padding: 16px 20px 18px; background: var(--accent-soft); border-top: 2px solid var(--accent); font-size: clamp(34px, 3vw, 44px); line-height: 1.08; letter-spacing: -.03em; }
+/* While its papers scroll, an area's heading stays pinned under the site
+   header and the theme heading stays pinned under it. script.js measures
+   --pin-top (the header) and --area-head-h (each area heading). */
+.research-area > h2 { position: sticky; top: var(--pin-top, 73px); z-index: 3; margin: 0 0 16px; padding: 12px 20px 14px; background: var(--accent-soft); border-top: 2px solid var(--accent); font-size: clamp(28px, 2.4vw, 36px); line-height: 1.12; letter-spacing: -.025em; }
 .area-lead { max-width: 68ch; margin: 0 0 12px; font: 400 18px/1.55 var(--serif); color: var(--text); }
-.research-theme { display: grid; grid-template-columns: minmax(170px, 230px) minmax(0, 1fr); gap: 0 36px; margin-top: 22px; border-top: 1px solid var(--line); }
-.theme-head { position: sticky; top: var(--sticky-top); align-self: start; padding-top: 20px; }
+.research-theme { display: grid; grid-template-columns: minmax(170px, 230px) minmax(0, 1fr); gap: 0 36px; margin-top: 22px; border-top: 1px solid var(--line); scroll-margin-top: calc(var(--pin-top, 73px) + var(--area-head-h, 64px) + 8px); }
+.theme-head { position: sticky; top: calc(var(--pin-top, 73px) + var(--area-head-h, 64px)); align-self: start; padding-top: 20px; }
 .theme-head h3 { margin: 0 0 8px; font-size: 19px; line-height: 1.3; letter-spacing: -.01em; }
 .theme-head p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
 
@@ -433,7 +436,9 @@ html[data-view="working-with-us"] #working-with-us { display: block; }
   .site-nav { gap: 18px; }
   .topic-track { grid-auto-columns: minmax(250px, calc(100% / 2)); }
   .research-theme { grid-template-columns: minmax(0, 1fr); }
-  .theme-head { position: static; }
+  .theme-head { display: contents; }
+  .theme-head h3 { position: sticky; top: calc(var(--pin-top, 73px) + var(--area-head-h, 64px)); z-index: 2; margin: 0; padding: 14px 0 8px; background: var(--paper); border-bottom: 1px solid var(--line); }
+  .theme-head p { margin: 10px 0 0; }
   .bio-layout { grid-template-columns: minmax(0, 1fr) 200px; gap: 28px; }
   .featured-essay { grid-template-columns: minmax(0, 1fr); }
   .essay-topics { padding-top: 0; margin-top: 28px; }
@@ -458,7 +463,7 @@ html[data-view="working-with-us"] #working-with-us { display: block; }
 /* Phones and small tablets: rails move above the content */
 @media (max-width: 767px) {
   .section-title { padding: 12px 14px 13px; }
-  .research-area > h2 { padding: 14px 16px 16px; }
+  .research-area > h2 { padding: 10px 14px 12px; font-size: 24px; }
   .featured-essay { padding: 20px 18px 24px; }
   :root { --sticky-top: 76px; }
   .page-hero { padding-block: 52px 32px; }
