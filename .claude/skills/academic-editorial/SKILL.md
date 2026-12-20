@@ -8,7 +8,7 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
 > **用途**：本文件可直接作为 Claude Code 的项目级 Skill（`.claude/skills/academic-editorial/SKILL.md`）或完整改版 Prompt 使用。
 > **执行前提**：请结合已安装的 `impeccable`、`avoid-ai-design` 和 `emil-design-eng` 规范，对整站全部 12 个页面/视图进行系统性的「配色重构 + 标题与内容对齐 + 风格统一 + 交互补齐」。
 
-> **当前状态（2026-12-20）**：已按本文件落地。数据统一在 `docs/data.js`（`PAPERS_DB`、`AREAS`、`FEATURED`、`NEWS`、`TALKS`、`POSTERS`），页面在 `docs/index.html` 的 12 个视图中。之后的修改以本文件为准，本文件已同步作者后续的决定：配色用方案 A；Topic 顺序为 Generative AI、Reinforcement Learning、Optimization、Causality & Statistics；页面加入克制的浅色色块做引导（见第二节第 3 条）；Team 当前学生分两列（见第五节 Team）；Team、Research、Publications 三页不用悬停变灰（Focus Dimming），沿用原始版本的静态列表，其余页面保留；Team 头像为 96×112（手机 78×94）。改完运行 `node validate-site.mjs`。
+> **当前状态（2026-12-20）**：已按本文件落地。数据统一在 `docs/data.js`（`PAPERS_DB`、`AREAS`、`FEATURED`、`NEWS`、`TALKS`、`POSTERS`），页面在 `docs/index.html` 的 12 个视图中。之后的修改以本文件为准，本文件已同步作者后续的决定：配色用方案 1（暖象牙纸 + 深海军蓝墨色 + 罗格斯暗红，见第二节）；不铺任何浅色底块、不用粗顶线（见第二节第 3 条）；Topic 顺序为 Generative AI、Reinforcement Learning、Optimization、Causality & Statistics；Research 的领域标题和子 Topic 标题滚动时吸顶；Team 当前学生分两列（见第五节 Team）；Team、Research、Publications 三页不用悬停变灰（Focus Dimming），沿用原始版本的静态列表，其余页面保留；Team 头像为 96×112（手机 78×94）；首页简介与页脚文案见第五节 Home。改完运行 `node validate-site.mjs`。
 
 ---
 
@@ -24,45 +24,47 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
 
 ## 二、配色系统重构与严格控色约束
 
-### 1. 默认色板：方案 A（纯白精装专著 · 墨黑 + 深普鲁士蓝）
-彻底放弃冷灰底（`#f4f5f7`）配暗褐红（`#9b2938`）的沉闷冷暖冲突，改用高对比通透纸基：
+### 1. 默认色板：方案 1（原版暖纸升级版 · 暖象牙纸 + 深海军蓝墨色 + 罗格斯暗红）
+回归原版的暖象牙纸基，墨色与 favicon 同源的深海军蓝，罗格斯暗红只用于交互。此处主动覆盖 `avoid-ai-design` 对暖米白底色的默认限制。`<meta name="theme-color">` 同步为 `#faf9f6`。
 
 ```css
 :root {
-  --paper: #ffffff;
+  --paper: #faf9f6;
   --white: #ffffff;
-  --surface-2: #f6f8fa;
-  --tint: #f3f5f8;
-  --photo-bg: #f0f2f5;
-  --header-bg: rgba(255, 255, 255, 0.94);
-  --ink: #111418;
-  --text: #2d333b;
-  --muted: #5e6773;
-  --accent: #1d4e89;
-  --accent-dark: #143863;
-  --accent-soft: #eef4fa;
-  --accent-line: #c4d5e8;
-  --line: #e2e6ec;
-  --line-strong: #c2c9d2;
+  --surface-2: #f2f0eb;       /* 仅用于页脚和代码块 */
+  --tint: #faf9f6;            /* 不给 hero / page-hero 铺异色底块 */
+  --photo-bg: #ebe8e1;
+  --header-bg: rgba(250, 249, 246, 0.94);
+  --ink: #1e2733;
+  --text: #353d47;
+  --muted: #666c75;
+  --accent: #9b2938;
+  --accent-dark: #7a1e2b;
+  --accent-soft: #f5ecee;     /* 仅用于极小的选中态微提示，绝不铺满整行标题 */
+  --accent-line: #dec5c9;
+  --line: #e4e1da;
+  --line-strong: #c7c2b8;
 }
 ```
 
-> **备选色板（如需切换，直接替换上方变量）**：
-> - **方案 B（瑞士平面 · 纯白 + 炭黑 + 正猩红）**：`--paper:#ffffff; --surface-2:#f5f5f3; --ink:#141413; --text:#32322f; --muted:#666660; --accent:#b81d24; --accent-dark:#8c151b; --accent-soft:#fbf0f0; --accent-line:#e6c5c7; --line:#e5e5e2;`
-> - **方案 C（冷玉纸 + 深松墨绿）**：`--paper:#fcfcfb; --surface-2:#f2f4f2; --ink:#141a18; --text:#2f3835; --muted:#5e6b66; --accent:#1f5c4c; --accent-dark:#154236; --accent-soft:#edf4f1; --accent-line:#c5dcd4; --line:#dfe5e2;`
+> **试过但未采用的色板（作者 2026-12-20 逐一看过）**：
+> - 方案 A（纯白 + 普鲁士蓝 `#1d4e89`）：`--paper:#ffffff; --surface-2:#f6f8fa; --ink:#111418; --text:#2d333b; --muted:#5e6773; --accent:#1d4e89; --accent-dark:#143863; --accent-soft:#eef4fa; --accent-line:#c4d5e8; --line:#e2e6ec; --line-strong:#c2c9d2;`
+> - 方案 B（瑞士平面 · 纯白 + 炭黑 + 正猩红）：`--paper:#ffffff; --surface-2:#f5f5f3; --ink:#141413; --text:#32322f; --muted:#666660; --accent:#b81d24; --accent-dark:#8c151b; --accent-soft:#fbf0f0; --accent-line:#e6c5c7; --line:#e5e5e2;`
+> - 其他备选：方案 C（冷玉纸 + 深松墨绿 `#1f5c4c`）；`pmichaillat` 极简灰蓝（`--accent:#52658f`）；`minimal-light` 牛津深蓝（`--accent:#043361`）。
 
 ### 2. 控色硬性原则
 - **禁止将静态元信息大面积染成 `--accent`**：月份（`.news-item time`）、非当前年份（`.pub-year`、`.talk-year`）、期刊/会议名（`.venue`）、课程编号（`.course-term`）和普通小标签统一改用 `--ink` 或 `--muted`，依靠字重、`font-variant-numeric: tabular-nums`、字号和 `1px` 细线建立清晰层级。
 - **`--accent` 仅用于有意义的交互信号**：当前选中的 Topic、当前吸顶高亮年份（`aria-current="true"`）、链接 hover、当前激活导航下划线、悬停行左侧 `1px` 指示线，以及极少数重点动作链接。
-- 顶部 `.site-header` 使用半透明纯白底 + `backdrop-filter: blur(8px)`，滚动时干净通透。
+- 顶部 `.site-header` 使用半透明纸色底（`--header-bg`）+ `backdrop-filter: blur(8px)`，滚动时干净通透。
 
-### 3. 克制的色块引导（作者 2026-12-20 补充）
-页面需要少量浅色色块引导视线，但只用下面这几处，块内文字仍是 `--ink`：
-- **页首浅色带**：Home 的 `.hero` 和各页 `.page-hero` 铺满整宽的 `--tint` 底色，下沿一条 `--line` 细线。
-- **分区标题色块**：`.section-title`（Preprints、Published & Accepted、Current PhD Students、Biography、各申请路径等）和 Research 的领域标题 `.research-area > h2` 使用 `--accent-soft` 底色 + 顶部 `2px` `--accent` 线。
-- **侧栏**：`.rail-nav` 顶部同为 `2px` `--accent` 线，与右侧分区标题对齐；当前项加 `--accent-soft` 底色和左侧 `2px` 指示线。Home 左侧选中的 Topic 同样处理。
-- **Blog 精选文章**：`.featured-essay` 使用 `--tint` 面板 + 顶部 `2px` `--accent` 线。
-- 不再新增其他色块；不要深色横幅，不要把静态文字染成 `--accent`。
+### 3. 不铺色块：纸张 + 墨字 + `1px` 细线（作者 2026-12-20 决定，取代之前试过的浅色色块）
+浅蓝底色块加粗蓝顶线会让页面像企业 Wiki，已全部撤掉。分隔只靠留白和 `1px` 细线：
+- `.hero`、`.page-hero` 不铺底色；`.page-hero` 只留底部 `1px solid var(--line)`（首页 `.hero` 下面紧接 Prospective students 那条带上下细线的状态行，不再另加线）。
+- `.section-title` 无背景，顶部 `1px solid var(--ink)` 细线，`padding: 16px 0 12px`，与左侧 `.rail-nav` 的 `1px` 墨色顶线对齐。
+- `.research-area > h2`：`background: var(--paper); border-top: 0; border-bottom: 1px solid var(--ink); padding: 14px 0 12px;`，吸顶时用纸色无缝遮住下面滚动的文字。
+- `.featured-essay`（Blog）：`background: transparent; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); padding: 28px 0;`。
+- 侧栏当前项和 Home 选中的 Topic 只用 `--accent` 文字色加左侧 `2px` 指示线，不加底色。`--accent-soft` 只出现在新闻标签选中态和搜索框聚焦光圈这类极小的提示上。
+- `validate-site.mjs` 会检查上述选择器没有底色块和 `2px` accent 线。
 
 ---
 
@@ -138,6 +140,11 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
 ## 五、全站 12 个页面/视图逐页改版细则
 
 ### 1. Home (`#home`)
+- **个人简介（作者 2026-12-20 定稿）**：
+  - `.hero-lead`：`I develop mathematical foundations and simple, provable algorithms for reliable decision making—spanning optimization, reinforcement learning, causality, and generative AI.`
+  - `.hero-secondary`（15px，`--muted`）：`Recent work explores hidden convexity, contextual bilevel optimization, robust MDPs, and test-time scaling and distillation for large language models.`
+  - 行长控制在 `34ch`–`56ch`（`.hero-lead` 为 `40ch`，`.hero-secondary` 为 `56ch`）。
+  - 页脚一句话简介：`Optimization, learning, and decision making under uncertainty.`
 - 左侧 Topic 栏严格对齐 4 大新方向；右侧横向滑动卡片顶部小标显示 `Topic · Sub-topic`，并在控制栏低调展示当前筛选数量（如 `4 papers`）。
 - `.topics-head` 左侧说明文字底部与右侧滑动控制条/顶线严格对齐在同一视觉基线上。
 - **News 修正**：
@@ -193,7 +200,7 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
 
 修改完成后，Claude 必须逐项核对并汇报：
 - [ ] 全站 4 大 Topic（`Generative AI` / `Reinforcement Learning` / `Optimization` / `Causality & Statistics`，按此顺序）及子 Topic 在 Home、Research、Publications、News 中 100% 对齐。
-- [ ] 新配色已全面落地，静态日期/年份/venue 均已退回中性黑/灰，`--accent` 仅用于交互信号与高亮态；色块只出现在第二节第 3 条列出的位置。
+- [ ] 方案 1 配色已全面落地，静态日期/年份/venue 均已退回中性黑/灰，`--accent` 仅用于交互信号与高亮态；页面没有浅色底块和粗顶线（第二节第 3 条）。
 - [ ] About 页面保留第三人称，且 `Copy bio` 按钮可正常复制前两段正式学术简介并弹出 Toast。
 - [ ] 已清理所有旧版死 CSS、感叹号、孤立箭头与白底营销卡片；`1024px` 宽度下桌面导航正常显示不折叠。
 - [ ] `1440px`、`1024px`、`390px` 三个断点下，全部 12 个视图无横向溢出、无 sticky 失效、无遮挡。

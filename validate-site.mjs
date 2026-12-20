@@ -112,8 +112,15 @@ if (/[←→↗]/.test(visibleText)) errors.push('index.html: arrow characters i
 if (!index.includes('>About</a>') || !index.includes('Working With Us')) errors.push('index.html: navigation incomplete');
 if (index.includes('>Home</a>')) errors.push('index.html: redundant Home navigation');
 if (/nth-child\(\d/.test(css)) errors.push('styles.css: layout tied to a fixed number of items (nth-child)');
-for (const dead of ['button-primary', 'button-light', 'nav-contact', 'split-section', 'pub-id', 'hero-secondary', 'hero-actions', 'topic-count', 'research-section-count']) {
+for (const dead of ['button-primary', 'button-light', 'nav-contact', 'split-section', 'pub-id', 'hero-actions', 'topic-count', 'research-section-count']) {
   if (css.includes(dead)) errors.push(`styles.css: unused rule ${dead}`);
+}
+// Headings sit on the paper: no tinted blocks behind page heads, section
+// heads, area headings or the featured essay.
+for (const selector of ['.page-hero', '.section-title', '.research-area > h2', '.featured-essay']) {
+  const rule = css.match(new RegExp(`(?:^|\\n)${selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} \\{([^}]*)\\}`));
+  if (!rule) errors.push(`styles.css: no rule for ${selector}`);
+  else if (/var\(--(?:tint|accent-soft|surface-2)\)|2px solid var\(--accent\)/.test(rule[1])) errors.push(`styles.css: ${selector} has a tinted block or a thick accent rule`);
 }
 // The accent marks interaction and the current state only; static dates,
 // years, venues, codes and labels stay ink or grey.
