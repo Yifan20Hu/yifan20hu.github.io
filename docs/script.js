@@ -399,7 +399,12 @@ if (track && timelineBody) {
       }));
       const li = el('li', { class: 'news-item', 'data-kind': item.kind, 'data-topics': item.topics.join(' ') }, [
         el('time', { datetime: item.date, class: hasMonth ? null : 'no-month', 'aria-label': hasMonth ? null : year, text: hasMonth ? MONTHS[Number(item.date.slice(5, 7)) - 1] : '—' }),
-        el('div', {}, [richText(item.text), item.topics.length ? tags : null]),
+        el('div', {}, [
+          richText(item.text),
+          // Several papers or talks in one item: one line each.
+          item.items ? el('ul', { class: 'news-lines' }, item.items.map((line) => el('li', {}, richText(line)))) : null,
+          item.topics.length ? tags : null,
+        ]),
       ]);
       list.append(li);
       newsItems.push(li);

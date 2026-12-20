@@ -21,7 +21,7 @@ Papers, research areas, news, and talks are kept once, in `docs/data.js`, and Ho
 - `PAPERS_DB`: one entry per paper (title, authors, venue, links, TL;DR, BibTeX). Venues print as `Journal, Vol(No): Pages, Year` for journals and `Venue Year` for conferences.
 - `AREAS`: the four research areas, their themes, and which papers each theme shows.
 - `FEATURED`: the papers on the Home research track.
-- `NEWS`: news items. Write `[label](paper-id)` to link a paper.
+- `NEWS`: news items. Write `[label](paper-id)` to link a paper. When an item covers several papers or talks, put the lead sentence in `text` and one line per paper or talk in `items`.
 - `TALKS` and `POSTERS`: talks, newest first, and posters.
 
 To add a paper, add it to `PAPERS_DB`, list its id under a theme in `AREAS`, and it appears on Research and Publications with its links and BibTeX.

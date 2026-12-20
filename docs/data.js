@@ -271,23 +271,41 @@ const FEATURED = ['dropd', 'price', 'grpo', 'mpo', 'robust-mdp', 'landscape', 'c
 
 // News, newest first. kind: 'paper' | 'preprint' | 'award'. date: 'YYYY-MM', or 'YYYY'.
 // topics: area ids. [label](paper-id) links to the paper's main link.
+// An item about several papers or talks puts the lead sentence in text and
+// one line per paper or talk in items.
 const NEWS = [
-  { date: '2026-12', kind: 'paper', topics: ['genai', 'optimization'], text: 'Two papers accepted at ICLR 2027. [Dr. OPD](dropd), with Zhenyu Wang, Tianze Wang, and Linjun Zhang, learns which teacher signals a student model should follow in on-policy distillation of LLMs. [Fully first-order methods for contextual stochastic bilevel optimization](ff-csbo), with Zhichun Yang, Ying Lin, Daniel Kuhn, and Man-Chung Yue, solve contextual bilevel problems with gradients alone.' },
-  { date: '2026-10', kind: 'preprint', topics: ['genai'], text: 'Two preprints on LLMs. [PRICE](price) splits a fixed token budget between test-time rollouts and voting, and [Dr. OPD](dropd) learns which teacher tokens matter in on-policy distillation.' },
+  { date: '2026-12', kind: 'paper', topics: ['genai', 'optimization'], text: 'Two papers accepted at ICLR 2027:', items: [
+    '[Dr. OPD](dropd), with Zhenyu Wang, Tianze Wang, and Linjun Zhang, learns which teacher signals a student model should follow in on-policy distillation of LLMs.',
+    '[Fully first-order methods for contextual stochastic bilevel optimization](ff-csbo), with Zhichun Yang, Ying Lin, Daniel Kuhn, and Man-Chung Yue, solve contextual bilevel problems with gradients alone.',
+  ] },
+  { date: '2026-10', kind: 'preprint', topics: ['genai'], text: 'Two preprints on LLMs:', items: [
+    '[PRICE](price) splits a fixed token budget between test-time rollouts and voting.',
+    '[Dr. OPD](dropd) learns which teacher tokens matter in on-policy distillation.',
+  ] },
   { date: '2026-09', kind: 'paper', topics: ['genai'], text: '[PRICE](price) is accepted as an oral presentation at the NeurIPS 2026 FLLMPT Workshop, and also at the MLxOR, TTCL, and RAAAI workshops.' },
   { date: '2026-06', kind: 'preprint', topics: ['rl'], text: 'New preprint with Mengmeng Li, Daniel Kuhn, and Yan Li on [robust Markov decision processes with continuous state spaces](robust-mdp).' },
   { date: '2026-04', kind: 'preprint', topics: ['optimization'], text: 'New preprint with Buse Şen and Daniel Kuhn on [multistage conditional compositional optimization](multistage-cco), which reduces the scenario cost of nested decisions. It is now a revise and resubmit at Operations Research.' },
   { date: '2026-01', kind: 'award', topics: [], text: 'Received the 2025 Mathematical Programming Meritorious Service Award.' },
   { date: '2025-07', kind: 'preprint', topics: ['causality'], text: 'New preprint with Zijian Guo, Zhenyu Wang, and Francis Bach: a [statistical analysis of conditional group distributionally robust optimization](cgdro) with cross-entropy loss.' },
   { date: '2025', kind: 'paper', topics: ['genai'], text: '[MPO](mpo), with Tianze Wang, Dongnan Gui, Shuhang Lin, and Linjun Zhang, is accepted at ICML 2025. It mixes diverse preference alignments after training through a light post-processing step.' },
-  { date: '2025', kind: 'paper', topics: ['optimization'], text: 'Two papers on hidden convexity appeared in journals: [Stochastic Optimization Under Hidden Convexity](hidden-convexity), with Ilyas Fatkhullin and Niao He, in SIAM Journal on Optimization, and [hidden convex methods for network revenue management](nrm), with Xin Chen, Niao He, and Zikun Ye, in Operations Research.' },
+  { date: '2025', kind: 'paper', topics: ['optimization'], text: 'Two papers on hidden convexity appeared in journals:', items: [
+    '[Stochastic Optimization Under Hidden Convexity](hidden-convexity), with Ilyas Fatkhullin and Niao He, in SIAM Journal on Optimization.',
+    '[Hidden convex methods for network revenue management](nrm), with Xin Chen, Niao He, and Zikun Ye, in Operations Research.',
+  ] },
   { date: '2025', kind: 'paper', topics: ['optimization'], text: 'The ICLR 2025 blog post [Avoid Overclaims](avoid-overclaims), with Siqi Zhang, collects complexity bounds for minimization and minimax optimization together with their assumptions.' },
   { date: '2025', kind: 'paper', topics: ['causality'], text: '[Global group fairness in federated learning via function tracking](fairness), with Yves Rychener and Daniel Kuhn, is accepted at AISTATS 2025.' },
   { date: '2024-12', kind: 'preprint', topics: ['causality', 'optimization'], text: 'New preprint with Zhenyu Wang, Peter Bühlmann, and Zijian Guo on [causal invariance learning](causal-invariance) through efficient nonconvex optimization.' },
   { date: '2024-09', kind: 'preprint', topics: ['rl', 'optimization'], text: 'New preprint with Xin Chen and Minda Zhao on the [landscape of policy optimization for finite-horizon MDPs](landscape) with general states and actions. It is now under minor revision at Operations Research.' },
   { date: '2024-08', kind: 'preprint', topics: ['optimization'], text: 'New preprint with Jie Wang, Xin Chen, and Niao He on [multilevel Monte Carlo gradient methods for stochastic optimization with biased oracles](mlmc). It is now under minor revision at Operations Research.' },
-  { date: '2024', kind: 'paper', topics: ['rl', 'causality', 'genai'], text: 'Three papers accepted at NeurIPS 2024: [contextual bilevel reinforcement learning for incentive alignment](cbrl), [instrumental variable regression with streaming data](streaming-iv), and [group robust preference optimization in reward-free RLHF](grpo).' },
-  { date: '2024', kind: 'paper', topics: ['rl', 'optimization'], text: 'Two papers accepted at AISTATS 2024: [distributionally robust model-based reinforcement learning with large state spaces](dr-mbrl) and [generalization bounds for nonconvex-concave stochastic minimax optimization](minimax-generalization).' },
+  { date: '2024', kind: 'paper', topics: ['rl', 'causality', 'genai'], text: 'Three papers accepted at NeurIPS 2024:', items: [
+    '[Contextual bilevel reinforcement learning for incentive alignment](cbrl)',
+    '[Instrumental variable regression with streaming data](streaming-iv)',
+    '[Group robust preference optimization in reward-free RLHF](grpo)',
+  ] },
+  { date: '2024', kind: 'paper', topics: ['rl', 'optimization'], text: 'Two papers accepted at AISTATS 2024:', items: [
+    '[Distributionally robust model-based reinforcement learning with large state spaces](dr-mbrl)',
+    '[Generalization bounds for nonconvex-concave stochastic minimax optimization](minimax-generalization)',
+  ] },
 ];
 
 // Talks, newest first. `years` is shown; `year` (the latest year given) groups and sorts.

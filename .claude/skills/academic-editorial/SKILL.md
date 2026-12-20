@@ -161,6 +161,7 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
 - **News 修正**：
   - 给 2025 年 AISTATS 公平性论文补上 `causality` 标签，确保所有条目准确映射到 4 大新 Topic。
   - 删除新闻文案中的感叹号，保持冷静、平实的学术语调。
+  - 一条新闻涉及多篇论文或多场报告时（作者 2026-12-20 决定），`text` 只写引导句（如 `Two papers accepted at ICLR 2027:`），每篇论文或每场报告在 `items` 里单独一行，页面上逐行显示（`.news-lines`，左侧 `1px` 细线）。`validate-site.mjs` 会检查一句话里不能链接多篇论文。
   - 对无月份的条目，左侧时间列给统一占位符（如 `—`）或收紧对齐，避免空出 `52px` 断层。
 
 ### 2. Research (`#research`)

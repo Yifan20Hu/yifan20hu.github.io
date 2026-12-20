@@ -46,9 +46,13 @@ if (PAPERS_DB['avoid-overclaims']?.links.paper !== 'https://opt-eng-ana.github.i
 for (const id of FEATURED) if (!PAPERS_DB[id]?.card) errors.push(`data.js: featured paper ${id} needs a card question`);
 for (const item of NEWS) {
   if (!/^\d{4}(-\d{2})?$/.test(item.date)) errors.push(`data.js: news date ${item.date}`);
-  if (item.text.includes('!')) errors.push(`data.js: news item ${item.date} has an exclamation mark`);
+  const lines = [item.text, ...(item.items || [])];
+  if (lines.some((line) => line.includes('!'))) errors.push(`data.js: news item ${item.date} has an exclamation mark`);
   for (const topic of item.topics) if (!areaIds.includes(topic)) errors.push(`data.js: news topic ${topic} is not an area`);
-  for (const [, , id] of item.text.matchAll(/\[([^\]]+)\]\(([\w-]+)\)/g)) if (!PAPERS_DB[id]) errors.push(`data.js: news links unknown paper ${id}`);
+  for (const line of lines) for (const [, , id] of line.matchAll(/\[([^\]]+)\]\(([\w-]+)\)/g)) if (!PAPERS_DB[id]) errors.push(`data.js: news links unknown paper ${id}`);
+  // Several papers or talks in one item go on separate lines (items), one each.
+  if ((item.text.match(/\]\([\w-]+\)/g) || []).length > 1) errors.push(`data.js: news item ${item.date} links several papers in one sentence; put each in items`);
+  if (item.items && (item.items.length < 2 || item.items.some((line) => (line.match(/\]\([\w-]+\)/g) || []).length > 1))) errors.push(`data.js: news item ${item.date} needs one paper or talk per line`);
 }
 for (const talk of TALKS) {
   if (talk.links.paper && !PAPERS_DB[talk.links.paper] && !/^https:/.test(talk.links.paper)) errors.push(`data.js: talk links unknown paper ${talk.links.paper}`);
