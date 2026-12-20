@@ -14,14 +14,19 @@ In the repository **Settings → Pages**, choose **Deploy from a branch**, selec
 
 ## Updating content
 
-- Homepage and news: `docs/index.html`
-- Research areas with expandable publication lists: `docs/research.html`
-- Teaching: `docs/teaching.html`; individual course pages: `docs/course-*.html`
-- Full publication list: `docs/publications.html`
-- People, portraits, and shared papers: `docs/people.html`, `docs/assets/people/`
-- Opportunities and contact: `docs/working-with-us.html`
-- Slides: `docs/talks.html`
-- Biography, awards, and service: `docs/about.html` (`docs/service.html` redirects there)
-- Shared styles and mobile menu: `docs/styles.css`, `docs/script.js`
+Every page lives in one file, `docs/index.html`. Each page is a `<div class="view">` with its own id, and the menu shows one page at a time: `index.html#research` opens Research, `index.html#robustness` opens Research at that theme. Search the file for the comment above each page, for example `<!-- Research (research.html) -->`.
+
+- Home: `#home` (research cards and news come from the lists at the top of `docs/script.js`)
+- Research areas, themes, and papers: `#research`
+- Preprints and publications by year: `#publications`
+- People, portraits, and shared papers: `#team`, photos in `docs/assets/people/`
+- Teaching and the course pages: `#teaching`, `#course-regression-analysis`, `#course-data-mining`, `#course-optimization-for-data-science`
+- Talks and slides: `#talks`
+- Biography, awards, and service: `#about`
+- Blog: `#blog`
+- Opportunities and contact: `#working-with-us`
+- Shared styles and scripts: `docs/styles.css`, `docs/script.js`
+
+The old page addresses (`research.html`, `people.html`, `service.html`, and so on) are short redirects into `index.html`, so existing links keep working. To add a page, add a view with a new id, add its id to the `html[data-view=...]` rule near the end of `docs/styles.css`, and link to it with `#id`. Run `node validate-site.mjs` before publishing.
 
 The older Academic Pages starter files remain in the repository for now; the `/docs` publishing source keeps them separate from the new site.

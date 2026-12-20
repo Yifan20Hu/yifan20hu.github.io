@@ -158,8 +158,8 @@ body{font-variant-numeric:lining-nums}
 .status-line strong{color:var(--ink);font-weight:650}
 .status-line a{color:var(--accent);font-weight:600;white-space:nowrap;margin-left:4px}
 /* Homepage sections */
-.home .section{padding-block:84px}
-.home .section+.section{padding-top:24px}
+#home .section{padding-block:84px}
+#home .section+.section{padding-top:24px}
 .topics-rail h2,.news-head h2{font:400 clamp(36px,3.4vw,50px)/1.05 var(--serif);letter-spacing:-.03em;margin:0}
 .rail-note{font-size:13.5px;color:var(--muted);line-height:1.6;margin:14px 0 22px}
 .rail-link{display:inline-block;margin-top:22px;font-size:13px;font-weight:600;text-decoration-color:var(--line-strong)}
@@ -276,8 +276,8 @@ body{font-variant-numeric:lining-nums}
   :root{--sticky-top:68px}
   .hero{padding-block:56px 44px}
   .hero-links{gap:10px 22px}
-  .home .section{padding-block:60px}
-  .home .section+.section{padding-top:12px}
+  #home .section{padding-block:60px}
+  #home .section+.section{padding-top:12px}
   .topics-layout,.timeline{grid-template-columns:1fr;gap:20px}
   .topics-rail{position:static}
   .rail-note{margin-bottom:16px}
@@ -340,3 +340,28 @@ body{font-variant-numeric:lining-nums}
 
 .portrait-frame,.about-portrait{background:var(--white)}
 .topic-button{justify-content:flex-start}
+
+/* Team page */
+.team-opportunities{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end;padding:24px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.team-opportunities h2{font:normal 30px/1.15 var(--serif);letter-spacing:-.03em;margin:0 0 8px;color:var(--ink)}
+.team-opportunities p{font-size:15px;line-height:1.65;margin:0;max-width:650px;color:var(--text)}
+.team-opportunities .team-opportunities-link{font-size:14px;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+.team-opportunities .team-opportunities-link:hover{color:var(--accent-dark)}
+@media(max-width:640px){.team-opportunities{grid-template-columns:1fr;gap:14px}.team-opportunities h2{font-size:27px}}
+
+/* Pages: index.html holds every page; script.js shows one at a time.
+   Without JavaScript all pages show, one after another. */
+html.js .view{display:none}
+html[data-view="home"] #home,
+html[data-view="research"] #research,
+html[data-view="publications"] #publications,
+html[data-view="team"] #team,
+html[data-view="teaching"] #teaching,
+html[data-view="course-regression-analysis"] #course-regression-analysis,
+html[data-view="course-data-mining"] #course-data-mining,
+html[data-view="course-optimization-for-data-science"] #course-optimization-for-data-science,
+html[data-view="talks"] #talks,
+html[data-view="about"] #about,
+html[data-view="blog"] #blog,
+html[data-view="working-with-us"] #working-with-us{display:block}
+.view [tabindex="-1"]:focus{outline:none}

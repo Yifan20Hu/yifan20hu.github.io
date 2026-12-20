@@ -399,3 +399,80 @@ if (track && timelineBody) {
 
   applyFilters();
 }
+
+/* Pages --------------------------------------------------------------------
+   Every page is a <div class="view"> in index.html. The address hash picks the
+   page (#research) or a place inside one (#optimization). Back and Forward
+   return to where the reader was on that page. */
+{
+  const root = document.documentElement;
+  const views = new Map([...document.querySelectorAll('.view')].map((view) => [view.id, view]));
+  const navLinks = [...document.querySelectorAll('.site-nav a')];
+  const saved = new Map();
+  let current = null;
+  let clicked = false;
+
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+
+  function resolve(id) {
+    if (!id) return { view: views.get('home') };
+    if (views.has(id)) return { view: views.get(id) };
+    const node = document.getElementById(id);
+    const view = node?.closest('.view');
+    return view ? { view, node } : null;
+  }
+
+  function show(id, { focus = false, restore = false } = {}) {
+    const found = resolve(id) ?? (current ? null : { view: views.get('home') });
+    if (!found) return;
+    const { view, node } = found;
+    const changed = view !== current;
+    if (current && changed) saved.set(current.id, window.scrollY);
+    current = view;
+    root.dataset.view = view.id;
+    document.title = view.dataset.title || document.title;
+    const section = view.dataset.nav || view.id;
+    navLinks.forEach((link) => {
+      const on = link.getAttribute('href') === `#${section}`;
+      link.classList.toggle('active', on);
+      if (on) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
+    });
+    if (changed) window.dispatchEvent(new Event('resize'));
+    // A new page starts in place; only moves within one page are animated.
+    const behavior = changed ? 'instant' : scrollBehavior();
+    if (node) node.scrollIntoView({ block: 'start', behavior });
+    else if (changed) window.scrollTo({ top: restore ? saved.get(view.id) || 0 : 0, behavior });
+    window.dispatchEvent(new Event('scroll'));
+    if (focus && changed) {
+      const heading = node ?? view.querySelector('h1');
+      if (heading && !heading.hasAttribute('tabindex') && !heading.matches('a, button, input, textarea, select')) heading.tabIndex = -1;
+      heading?.focus({ preventScroll: true });
+    }
+  }
+
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    const hash = link.getAttribute('href');
+    if (link.classList.contains('skip-link')) {
+      event.preventDefault();
+      const heading = current?.querySelector('h1');
+      if (heading) { heading.tabIndex = -1; heading.focus(); }
+      return;
+    }
+    if (hash === location.hash || (hash === '#home' && !location.hash)) {
+      event.preventDefault();
+      if (views.has(hash.slice(1))) window.scrollTo({ top: 0, behavior: scrollBehavior() });
+      else document.querySelector(hash)?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+      return;
+    }
+    clicked = true;
+  });
+
+  window.addEventListener('hashchange', () => {
+    show(location.hash.slice(1), { focus: clicked, restore: !clicked });
+    clicked = false;
+  });
+
+  show(location.hash.slice(1));
+}
