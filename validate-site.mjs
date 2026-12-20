@@ -122,9 +122,10 @@ for (const selector of ['.page-hero', '.section-title', '.research-area > h2', '
   if (!rule) errors.push(`styles.css: no rule for ${selector}`);
   else if (/var\(--(?:tint|accent-soft|surface-2)\)|2px solid var\(--accent\)/.test(rule[1])) errors.push(`styles.css: ${selector} has a tinted block or a thick accent rule`);
 }
-// The accent marks interaction and the current state only; static dates,
-// years, venues, codes and labels stay ink or grey.
-for (const selector of ['.dated-label', '.paper-venue .venue', '.news-item time', '.course-code', '.card-topic', '.kicker', '.poster-venue', '.route .route-when', '.person-status']) {
+// Burgundy marks key terms (.kw, card topics, kickers, route labels, student
+// status), actions and the current state. Dates, years, venues and course
+// codes stay ink or grey.
+for (const selector of ['.dated-label', '.paper-venue .venue', '.news-item time', '.course-code', '.poster-venue']) {
   const rule = css.match(new RegExp(`(?:^|\\n)${selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} \\{([^}]*)\\}`));
   if (!rule) errors.push(`styles.css: no rule for ${selector}`);
   else if (/color:\s*var\(--accent/.test(rule[1])) errors.push(`styles.css: ${selector} uses the accent colour`);

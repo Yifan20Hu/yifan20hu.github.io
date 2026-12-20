@@ -8,7 +8,7 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
 > **用途**：本文件可直接作为 Claude Code 的项目级 Skill（`.claude/skills/academic-editorial/SKILL.md`）或完整改版 Prompt 使用。
 > **执行前提**：请结合已安装的 `impeccable`、`avoid-ai-design` 和 `emil-design-eng` 规范，对整站全部 12 个页面/视图进行系统性的「配色重构 + 标题与内容对齐 + 风格统一 + 交互补齐」。
 
-> **当前状态（2026-12-20）**：已按本文件落地。数据统一在 `docs/data.js`（`PAPERS_DB`、`AREAS`、`FEATURED`、`NEWS`、`TALKS`、`POSTERS`），页面在 `docs/index.html` 的 12 个视图中。之后的修改以本文件为准，本文件已同步作者后续的决定：配色用方案 1（暖象牙纸 + 深海军蓝墨色 + 罗格斯暗红，见第二节）；不铺任何浅色底块、不用粗顶线（见第二节第 3 条）；Topic 顺序为 Generative AI、Reinforcement Learning、Optimization、Causality & Statistics；Research 的领域标题和子 Topic 标题滚动时吸顶；Team 当前学生分两列（见第五节 Team）；Team、Research、Publications 三页不用悬停变灰（Focus Dimming），沿用原始版本的静态列表，其余页面保留；Team 头像为 96×112（手机 78×94）；首页简介与页脚文案见第五节 Home。改完运行 `node validate-site.mjs`。
+> **当前状态（2026-12-20）**：已按本文件落地。数据统一在 `docs/data.js`（`PAPERS_DB`、`AREAS`、`FEATURED`、`NEWS`、`TALKS`、`POSTERS`），页面在 `docs/index.html` 的 12 个视图中。之后的修改以本文件为准，本文件已同步作者后续的决定：配色用方案 1（暖象牙纸 + 深海军蓝墨色 + 罗格斯暗红，见第二节）；不铺任何浅色底块、不用粗顶线（见第二节第 3 条）；Topic 顺序为 Generative AI、Reinforcement Learning、Optimization、Causality & Statistics；Research 的领域标题和子 Topic 标题滚动时吸顶；Team 当前学生分两列（见第五节 Team）；Team、Research、Publications 三页不用悬停变灰（Focus Dimming），沿用原始版本的静态列表，其余页面保留；Team 头像为 96×112（手机 78×94）；首页简介与页脚文案见第五节 Home；关键词和部分栏目标签用酒红色，可点击的动作做成酒红圆角按钮（见第二节第 4 条）。改完运行 `node validate-site.mjs`。
 
 ---
 
@@ -25,7 +25,7 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
 ## 二、配色系统重构与严格控色约束
 
 ### 1. 默认色板：方案 1（原版暖纸升级版 · 暖象牙纸 + 深海军蓝墨色 + 罗格斯暗红）
-回归原版的暖象牙纸基，墨色与 favicon 同源的深海军蓝，罗格斯暗红只用于交互。此处主动覆盖 `avoid-ai-design` 对暖米白底色的默认限制。`<meta name="theme-color">` 同步为 `#faf9f6`。
+回归原版的暖象牙纸基，墨色与 favicon 同源的深海军蓝，罗格斯暗红用于交互、关键词、少量栏目标签和可点击的动作按钮（见本节第 4 条）。此处主动覆盖 `avoid-ai-design` 对暖米白底色的默认限制。`<meta name="theme-color">` 同步为 `#faf9f6`。
 
 ```css
 :root {
@@ -53,8 +53,8 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
 > - 其他备选：方案 C（冷玉纸 + 深松墨绿 `#1f5c4c`）；`pmichaillat` 极简灰蓝（`--accent:#52658f`）；`minimal-light` 牛津深蓝（`--accent:#043361`）。
 
 ### 2. 控色硬性原则
-- **禁止将静态元信息大面积染成 `--accent`**：月份（`.news-item time`）、非当前年份（`.pub-year`、`.talk-year`）、期刊/会议名（`.venue`）、课程编号（`.course-term`）和普通小标签统一改用 `--ink` 或 `--muted`，依靠字重、`font-variant-numeric: tabular-nums`、字号和 `1px` 细线建立清晰层级。
-- **`--accent` 仅用于有意义的交互信号**：当前选中的 Topic、当前吸顶高亮年份（`aria-current="true"`）、链接 hover、当前激活导航下划线、悬停行左侧 `1px` 指示线，以及极少数重点动作链接。
+- **禁止将静态元信息大面积染成 `--accent`**：月份（`.news-item time`）、非当前年份（`.pub-year`、`.talk-year`）、期刊/会议名（`.venue`、`.poster-venue`）和课程编号（`.course-code`）统一用 `--ink` 或 `--muted`，依靠字重、`font-variant-numeric: tabular-nums`、字号和 `1px` 细线建立清晰层级。
+- **`--accent` 的用途**（作者 2026-12-20 晚放宽，取代之前「仅用于交互」的规定）：交互信号（当前选中的 Topic、当前吸顶高亮年份、链接 hover、当前导航下划线、侧栏当前项）；关键词（见第 4 条）；少量栏目标签；可点击的动作按钮（见第 4 条）。
 - 顶部 `.site-header` 使用半透明纸色底（`--header-bg`）+ `backdrop-filter: blur(8px)`，滚动时干净通透。
 
 ### 3. 不铺色块：纸张 + 墨字 + `1px` 细线（作者 2026-12-20 决定，取代之前试过的浅色色块）
@@ -65,6 +65,16 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
 - `.featured-essay`（Blog）：`background: transparent; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); padding: 28px 0;`。
 - 侧栏当前项和 Home 选中的 Topic 只用 `--accent` 文字色加左侧 `2px` 指示线，不加底色。`--accent-soft` 只出现在新闻标签选中态和搜索框聚焦光圈这类极小的提示上。
 - `validate-site.mjs` 会检查上述选择器没有底色块和 `2px` accent 线。
+
+### 4. 酒红关键词与圆角按钮（作者 2026-12-20 晚追加）
+- **关键词**：首页 `.hero-lead` 的四个领域词（optimization、reinforcement learning、causality、generative AI）和 `.hero-secondary` 的近期方向词（hidden convexity、contextual bilevel optimization、robust MDPs、test-time scaling and distillation）包在 `<span class="kw">` 里，颜色为 `--accent`。只标这些词，正文段落里不再加。
+- **栏目标签用酒红**：首页卡片的 `.card-topic`（Area · Theme）、Team 的 `.person-status`、Blog 的 `.kicker`、Working With Us 的 `.route .route-when`。日期、年份、venue、课程编号仍是墨色或灰色（`validate-site.mjs` 会查）。
+- **可点击的动作做成酒红圆角按钮**（`border-radius: 4px`，`1px` 边框，12.5px 粗体）：
+  - 默认是描边：`--accent` 字色 + `--accent-line` 边框、透明底；hover 填满 `--accent`、白字；按下 `scale(.97)`。
+  - 实心：每篇论文的第一个链接（Paper / Read the post，`.action-primary`）、Blog 的 `Read the updated post`、Prospective students 状态行的 `Working With Us`（状态行左文右钮）。实心 hover 变 `--accent-dark`。
+  - 用到的地方：论文的 Paper/arXiv/Slides/Talk/Poster 链接、`TL;DR`/`BibTeX` 开关（展开态为 `--accent-soft` 底 + `--accent` 边）、`Copy BibTeX`、首页 hero 链接（Research、Publications、Google Scholar、邮箱复制）、首页卡片轨道左右按钮、News 标签、海报 `View poster`、`Copy bio`、`Copy subject`、课程页 `Back to all courses`（通用类名 `.chip`）。
+  - 筛选按钮（Publications 的 Area/Type、手机端 Topic）同为 4px 圆角，未选中是灰边墨字，选中为实心酒红。
+- 导航、页脚链接、正文里的文字链接、侧栏、`Joint papers` 折叠开关保持原来的文字样式，不做成按钮。
 
 ---
 
@@ -128,7 +138,7 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
    - 统一 `Avoid Overclaims` 全站主链接指向更新版 `https://opt-eng-ana.github.io/blog/2025/opt-summary/`（ICLR 存档版作为辅助链接）。
    - 统一全站 venue 标点格式（例如期刊统一为 `Journal Name, Vol(No): Pages, Year`；会议统一为 `Venue Year`）。
 2. **彻底清理旧版叠压 CSS**：
-   - 删除所有废弃样式（`.button-primary`、`.button-light`、`.nav-contact`、`.split-section`、`.pub-id`、`.hero-secondary`、`.hero-actions`、`.topic-count`、`.research-section-count` 等）。
+   - 删除所有废弃样式（`.button-primary`、`.button-light`、`.nav-contact`、`.split-section`、`.pub-id`、`.hero-actions`、`.topic-count`、`.research-section-count` 等）。
    - **修复导航断点 Bug**：将主导航折叠为汉堡菜单的断点从 `1100px` 改为 `880px`，确保 `1024px` 笔记本/平板完整显示桌面导航。
    - 单文件打包时不要重复嵌入同一张头像 Base64（Home 与 About 复用同一资源）；正式部署到 GitHub Pages 时优先维护多页面 HTML + 共享 `data.js` / `styles.css` / `script.js`。
 3. **微交互打磨**：
@@ -141,8 +151,8 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
 
 ### 1. Home (`#home`)
 - **个人简介（作者 2026-12-20 定稿）**：
-  - `.hero-lead`：`I develop mathematical foundations and simple, provable algorithms for reliable decision making—spanning optimization, reinforcement learning, causality, and generative AI.`
-  - `.hero-secondary`（15px，`--muted`）：`Recent work explores hidden convexity, contextual bilevel optimization, robust MDPs, and test-time scaling and distillation for large language models.`
+  - `.hero-lead`：`I develop mathematical foundations and simple, provable algorithms for reliable decision making—spanning optimization, reinforcement learning, causality, and generative AI.`（四个领域词用 `.kw` 酒红）
+  - `.hero-secondary`（15px，`--muted`）：`Recent work explores hidden convexity, contextual bilevel optimization, robust MDPs, and test-time scaling and distillation for large language models.`（四个方向词用 `.kw` 酒红）
   - 行长控制在 `34ch`–`56ch`（`.hero-lead` 为 `40ch`，`.hero-secondary` 为 `56ch`）。
   - 页脚一句话简介：`Optimization, learning, and decision making under uncertainty.`
 - 左侧 Topic 栏严格对齐 4 大新方向；右侧横向滑动卡片顶部小标显示 `Topic · Sub-topic`，并在控制栏低调展示当前筛选数量（如 `4 papers`）。
@@ -163,7 +173,7 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
 - 统一所有论文的 `.pub-links`（不再有的缺链接、有的重复），为全部论文补齐 `BibTeX` 一键复制，重点论文保留 `TL;DR`。
 
 ### 4. Team (`#team`)
-- 统一招聘区块标题与链接文案为 `Working With Us`（与目标页一致）。
+- 统一招聘区块标题与链接文案为 `Working With Us`（与目标页一致），状态行里做成实心酒红圆角按钮，放在右侧。
 - **重写 `.current-students` 布局**：删除脆弱的硬编码 `nth-child(1..4)` 与 `grid-row: 1 / span 3`；改用稳定自适应布局，去掉厚重白底卡片，改用全站一致的 `1px` 细线分割。
 - **当前学生分两列（作者 2026-12-20 决定）**：Zhenyu Wang 单独一列，他的 `Joint papers (4)` 和 `Other papers (3)` 默认展开；另外三位暂时没有论文的学生（Jingxi Wang、Ruoxiao Tang、Yuchen Mao）放在另一列，这一列与 Zhenyu 那一列等高，三行平均分配高度。手机上上下排列，Zhenyu 在前。其他人的联合论文仍默认折叠（如 `Joint paper`）。
 - 补全 UCLA / Nankai 校友的指导身份（如 `Visiting research student` / `Research intern`）。
@@ -182,7 +192,7 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
 - `Conference Posters` 补全年份或改用无年份列的紧凑细线列表，不再留出 `100px` 空白。
 
 ### 10. About (`#about`)
-- **保留第三人称 Biography**，并在 `Biography` 标题同行右侧增加一个低调的 `Copy bio` 按钮（复用 `.email-copy` 与全局 Toast），点击后复制前两段正式学术简介（不含第三段个人兴趣爱好），提示 `Bio copied to clipboard`。
+- **保留第三人称 Biography**，并在 `Biography` 标题同行右侧增加一个 `Copy bio` 描边圆角按钮（`.chip`，复用全局 Toast），点击后复制前两段正式学术简介（不含第三段个人兴趣爱好），提示 `Bio copied to clipboard`。
 - 引入与其他页面一致的**左侧吸顶章节导航**（`Biography` / `Honors & Awards` / `Organization` / `Reviewing`），带 Scroll-Spy 高亮。
 - 删除底部的 `&nbsp;` 占位符，改用 Flex `gap`。
 
@@ -192,7 +202,7 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
 ### 12. Working With Us (`#working-with-us`)
 - **去 SaaS 三栏白底卡片化**：将 `.opportunity-grid` 改为**左侧路径索引（`PhD Admissions` / `Research Internships` / `ETH & EPFL Thesis`）+ 右侧细线排版**。
 - 理顺 `Research Internships` 的时间表述（如 `2027 research internships for prospective Fall 2028 PhD applicants`），与邮件主题 `2027+` 逻辑自洽。
-- 为 3 种申请路径的邮件标题分别增加低调的 `Copy subject` 按钮（复用全局 Toast）。
+- 为 3 种申请路径的邮件标题分别增加 `Copy subject` 描边圆角按钮（`.chip`，复用全局 Toast）。
 
 ---
 
@@ -200,7 +210,7 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
 
 修改完成后，Claude 必须逐项核对并汇报：
 - [ ] 全站 4 大 Topic（`Generative AI` / `Reinforcement Learning` / `Optimization` / `Causality & Statistics`，按此顺序）及子 Topic 在 Home、Research、Publications、News 中 100% 对齐。
-- [ ] 方案 1 配色已全面落地，静态日期/年份/venue 均已退回中性黑/灰，`--accent` 仅用于交互信号与高亮态；页面没有浅色底块和粗顶线（第二节第 3 条）。
+- [ ] 方案 1 配色已全面落地，静态日期/年份/venue/课程编号均为中性黑/灰；关键词、栏目标签和动作按钮按第二节第 4 条用酒红；页面没有浅色底块和粗顶线（第二节第 3 条）。
 - [ ] About 页面保留第三人称，且 `Copy bio` 按钮可正常复制前两段正式学术简介并弹出 Toast。
 - [ ] 已清理所有旧版死 CSS、感叹号、孤立箭头与白底营销卡片；`1024px` 宽度下桌面导航正常显示不折叠。
 - [ ] `1440px`、`1024px`、`390px` 三个断点下，全部 12 个视图无横向溢出、无 sticky 失效、无遮挡。

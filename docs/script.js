@@ -187,7 +187,7 @@ function paperActions(p, { links = true } = {}) {
     const L = p.links;
     [[L.paper, p.kind === 'Blog post' ? 'Read the post' : 'Paper'], [L.arxiv, 'arXiv'], [L.iclr, 'ICLR version'],
       [L.slides, 'Slides'], [L.talk, 'Talk'], [L.poster, 'Poster']]
-      .forEach(([href, label]) => { if (href) row.append(el('a', { href, text: label })); });
+      .forEach(([href, label], i) => { if (href) row.append(el('a', { href, text: label, class: i === 0 ? 'action-primary' : null })); });
   }
   const panels = [];
   const id = `detail-${p.id}-${++panelCount}`;
@@ -308,7 +308,7 @@ if (track && timelineBody) {
   const cards = FEATURED.map(paper).map((p) => {
     const theme = THEMES.get(p.theme);
     const [actions, ...panels] = paperActions(p, { links: false });
-    actions.prepend(el('a', { href: p.links.paper, text: p.kind === 'Blog post' ? 'Read the post' : 'Paper' }));
+    actions.prepend(el('a', { href: p.links.paper, text: p.kind === 'Blog post' ? 'Read the post' : 'Paper', class: 'action-primary' }));
     const card = el('li', { class: 'paper-card', 'data-areas': areasOf(p).join(' ') }, [
       el('p', { class: 'card-topic', text: `${theme.area.label} · ${theme.label}` }),
       el('h3', {}, el('a', { href: p.links.paper, text: p.title })),
