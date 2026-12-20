@@ -3,69 +3,84 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#faf9f6">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Yifan Hu is an assistant professor at Rutgers University researching optimization, learning, operations research, and statistics.">
   <title>Yifan Hu | Rutgers University</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/yifan-hu.jpg" as="image">
-  <link rel="stylesheet" href="styles.css?v=20261220">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261220b">
+  <script src="script.js?v=20261220b" defer></script>
 </head>
-<body>
+<body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header"><div class="shell header-inner"><a class="brand" href="index.html" aria-label="Yifan Hu, home"><span class="brand-mark">YH</span><span>Yifan Hu <span class="brand-chinese" lang="zh">逸凡</span></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu <span aria-hidden="true">☰</span></button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="people.html">Team</a><a href="teaching.html">Teaching</a><a href="talks.html">Talks</a><a href="about.html">About</a><a href="blog.html">Blog</a></nav></div></header>
+  <header class="site-header"><div class="shell header-inner"><a class="brand" href="index.html" aria-label="Yifan Hu, home"><span class="brand-name">Yifan Hu</span><span class="brand-chinese" lang="zh">逸凡</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="site-nav" id="site-nav" aria-label="Main navigation"><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="people.html">Team</a><a href="teaching.html">Teaching</a><a href="talks.html">Talks</a><a href="about.html">About</a><a href="blog.html">Blog</a></nav></div></header>
 
   <main id="main">
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <h1 id="hero-title">Yifan Hu <span lang="zh">逸凡</span></h1>
-        <p class="hero-role">Assistant Professor</p>
-        <p class="hero-affiliation"><a href="https://statistics.rutgers.edu/">Department of Statistics</a> · Rutgers University<br>New Brunswick, New Jersey</p>
+        <!-- avoid-ai-design-ignore: SD5 (the Chinese name is set in a lighter, muted face on purpose) -->
+        <h1 id="hero-title">Yifan Hu <span class="hero-chinese" lang="zh">逸凡</span></h1>
+        <p class="hero-role">Assistant Professor, <a href="https://statistics.rutgers.edu/">Department of Statistics</a>, Rutgers University</p>
         <p class="hero-lead">I study decision making under uncertainty through optimization, learning, operations research, and statistics.</p>
-        <div class="hero-actions">
-          <a class="button button-primary" href="research.html">Explore Research <span aria-hidden="true">→</span></a>
-          <a class="text-link" href="https://scholar.google.com/citations?hl=en&amp;user=rO2s0EEAAAAJ">Google Scholar <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="working-with-us.html#contact">Contact <span aria-hidden="true">→</span></a>
-        </div>
+        <ul class="hero-links" aria-label="Links">
+          <li><a href="research.html">Research</a></li>
+          <li><a href="publications.html">Publications</a></li>
+          <li><a href="https://scholar.google.com/citations?hl=en&amp;user=rO2s0EEAAAAJ">Google Scholar</a></li>
+          <li><button class="email-copy js-copy-email" type="button" aria-label="Copy email address">firstname.lastname@rutgers.edu</button></li>
+        </ul>
       </div>
       <div class="hero-visual">
         <div class="portrait-frame"><img src="assets/yifan-hu.jpg" alt="Portrait of Yifan Hu" width="923" height="713"></div>
       </div>
     </section>
 
-    <div class="shell"><div class="profile-strip" aria-label="Academic profile">
-      <div><span class="strip-label">Focus</span><strong>Reliable and scalable learning and decision making</strong></div>
-      <div><span class="strip-label">Methods</span><ul class="strip-list"><li>Optimization</li><li>Reinforcement Learning</li><li>Generative AI</li></ul></div>
-      <div><span class="strip-label">Applications</span><ul class="strip-list"><li>Causal Discovery</li><li>Scientific Discovery</li><li>Supply Chain</li><li>Learning Systems</li><li>Game Design</li></ul></div>
-      <div><span class="strip-label">Opportunities</span><a class="strip-opportunities" href="working-with-us.html"><span>PhD positions</span><span>Research positions <span aria-hidden="true">→</span></span></a></div>
-    </div></div>
+    <div class="shell"><p class="status-line"><strong>Prospective students.</strong> I welcome PhD applicants, research interns, thesis students, and collaborators interested in optimization, learning, and decision making. <a href="working-with-us.html">Working with us</a></p></div>
 
-    <section class="section shell" id="news" aria-labelledby="news-title">
-      <div class="section-heading"><div><h2 id="news-title">Latest News</h2></div></div>
-      <ol class="news-list">
-        <li><time datetime="2026-12">Dec 2026</time><p>ICLR 2027 accepted two of our papers. <a href="https://arxiv.org/abs/2609.38025">Dr. OPD</a>, with Zhenyu Wang, Tianze Wang, and Linjun Zhang, learns which teacher signals to follow in on-policy distillation of large language models. With Zhichun Yang, Ying Lin, Daniel Kuhn, and Man-Chung Yue, we develop <a href="https://openreview.net/forum?id=GxKb08oD67">fully first-order methods for contextual stochastic bilevel optimization</a>.</p></li>
-        <li><time datetime="2026-10">Oct 2026</time><p>Two new preprints are out: <a href="https://optimization-online.org/wp-content/uploads/2026/10/PRICE-arXiv-Version.pdf">PRICE</a> studies how to allocate test-time rollouts and voting under a token budget, while <a href="https://arxiv.org/abs/2609.38025">Dr. OPD</a> studies which teacher signals improve on-policy distillation.</p></li>
-        <li><time datetime="2026-09">Sep 2026</time><p>The NeurIPS 2026 FLLMPT Workshop selected our <a href="https://optimization-online.org/wp-content/uploads/2026/10/PRICE-arXiv-Version.pdf">PRICE paper</a> for an oral presentation. The MLxOR, TTCL, and RAAAI workshops also accepted it.</p></li>
-        <li><time datetime="2026-06">Jun 2026</time><p>A new preprint with Mengmeng Li, Daniel Kuhn, and Yan Li develops sample-efficient methods for <a href="https://arxiv.org/abs/2605.28706">robust Markov decision processes with continuous state spaces</a>.</p></li>
-        <li><time datetime="2026-04">Apr 2026</time><p>A new preprint with Buse Şen and Daniel Kuhn introduces <a href="https://arxiv.org/abs/2604.14075">multistage conditional compositional optimization</a> and reduces the scenario cost of nested decisions.</p></li>
-        <li><time datetime="2026-01">Jan 2026</time><p>I received the 2025 Mathematical Programming Meritorious Service Award.</p></li>
-      </ol>
+    <section class="section shell topics" id="topics" aria-labelledby="topics-title">
+      <div class="topics-head">
+        <div>
+          <h2 id="topics-title">Research</h2>
+          <p class="rail-note">Representative papers in four topics. Pick a topic to filter these papers and the news below.</p>
+        </div>
+        <div class="track-controls">
+          <div class="track-progress" aria-hidden="true"><span id="track-progress-bar"></span></div>
+          <button class="track-button" type="button" data-step="-1" aria-controls="topic-track" aria-label="Previous papers"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+          <button class="track-button" type="button" data-step="1" aria-controls="topic-track" aria-label="Next papers"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+        </div>
+      </div>
+      <div class="topics-layout">
+        <div class="topics-rail">
+          <div class="topic-list" id="topic-list" role="group" aria-label="Filter by research topic"></div>
+          <p class="filter-status" id="topic-status" aria-live="polite"></p>
+          <button class="filter-reset" id="topic-reset" type="button" hidden>Show all topics</button>
+          <a class="rail-link" href="research.html">All research areas</a>
+        </div>
+        <div class="topics-stage">
+          <div class="track-wrap at-start" id="track-wrap">
+            <ul class="topic-track" id="topic-track" tabindex="0" aria-label="Representative papers, scroll sideways"></ul>
+          </div>
+          <noscript><p class="rail-note">The full list is on the <a href="publications.html">publications page</a>.</p></noscript>
+        </div>
+      </div>
     </section>
 
-    <section class="section shell" id="blog" aria-labelledby="blog-title">
-      <div class="section-heading"><div><h2 id="blog-title">Blog</h2></div><a class="section-link" href="blog.html">All posts →</a></div>
-      <div class="blog-list"><article class="blog-card">
-  <div class="blog-meta"><span>ICLR BLOGPOSTS</span><time datetime="2025">2025</time></div>
-  <div><h3><a href="https://opt-eng-ana.github.io/blog/2025/opt-summary/">Avoid Overclaims — Summary of Complexity Bounds for Algorithms in Minimization and Minimax Optimization</a></h3>
-  <p class="blog-authors">Siqi Zhang and Yifan Hu</p>
-  <p>An overview of upper and lower complexity bounds for first-order optimization methods, covering minimization and minimax problems, their assumptions, and open gaps.</p>
-  <div class="pub-links"><a href="https://opt-eng-ana.github.io/blog/2025/opt-summary/">Read updated post ↗</a><a href="https://d2jud02ci9yv69.cloudfront.net/2025-04-28-opt-summary-185/blog/opt-summary/">ICLR version ↗</a></div></div>
-</article></div>
+    <section class="section shell news" id="news" aria-labelledby="news-title">
+      <div class="news-head">
+        <h2 id="news-title">News</h2>
+        <p class="filter-status" id="news-topic-status" aria-live="polite"></p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-rail">
+          <nav class="timeline-years" id="timeline-years" aria-label="News by year"></nav>
+          <div class="news-filter" id="news-filter" role="group" aria-label="Filter news by type"></div>
+        </div>
+        <div class="timeline-body" id="timeline-body">
+          <noscript><p class="rail-note">News needs JavaScript. Recent papers are on the <a href="publications.html">publications page</a>.</p></noscript>
+        </div>
+      </div>
     </section>
-
-    <section class="section shell" id="join" aria-labelledby="join-title"><div class="join-panel join-panel-brief"><div><h2 id="join-title">Working With Us</h2></div><div><p>I welcome motivated PhD applicants, research interns, thesis students, and collaborators interested in optimization, learning, and decision making.</p><a class="button button-light" href="working-with-us.html">Explore Opportunities <span aria-hidden="true">→</span></a></div></div></section>
   </main>
 
-  <footer class="site-footer"><div class="shell footer-grid"><div><a class="footer-name" href="index.html">Yifan Hu <span lang="zh">逸凡</span></a><p>Decision making under uncertainty.<br>Rutgers University · New Brunswick, NJ</p></div><div><span class="footer-label">EXPLORE</span><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="people.html">Team</a><a href="teaching.html">Teaching</a><a href="talks.html">Talks &amp; Slides</a><a href="about.html">About</a><a href="blog.html">Blog</a><a href="working-with-us.html">Working With Us</a></div><div><span class="footer-label">CONTACT</span><span class="footer-email">firstname.lastname@rutgers.edu</span><a href="https://scholar.google.com/citations?hl=en&amp;user=rO2s0EEAAAAJ">Google Scholar ↗</a><a href="https://www.linkedin.com/in/yifanhu9/">LinkedIn ↗</a></div></div><div class="shell footer-bottom"><span>© 2026 Yifan Hu</span><span>Last updated December 2026</span></div></footer>
+  <footer class="site-footer"><div class="shell footer-grid"><div><a class="footer-name" href="index.html">Yifan Hu <span lang="zh">逸凡</span></a><p>Decision making under uncertainty.<br>Rutgers University, New Brunswick, NJ</p></div><div><span class="footer-label">Pages</span><a href="research.html">Research</a><a href="publications.html">Publications</a><a href="people.html">Team</a><a href="teaching.html">Teaching</a><a href="talks.html">Talks &amp; Slides</a><a href="about.html">About</a><a href="blog.html">Blog</a><a href="working-with-us.html">Working With Us</a></div><div><span class="footer-label">Contact</span><button class="email-copy js-copy-email" type="button" aria-label="Copy email address">firstname.lastname@rutgers.edu</button><a href="https://scholar.google.com/citations?hl=en&amp;user=rO2s0EEAAAAJ">Google Scholar</a><a href="https://www.linkedin.com/in/yifanhu9/">LinkedIn</a></div></div><div class="shell footer-bottom"><span>© 2026 Yifan Hu</span><span>Last updated December 2026</span></div></footer>
 </body>
 </html>
