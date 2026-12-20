@@ -34,21 +34,22 @@ const PAPERS = [
 // News, newest first. kind: 'paper' | 'preprint' | 'award'.
 // date: 'YYYY-MM', or 'YYYY' when only the year matters.
 const NEWS = [
-  { date: '2026-12', kind: 'paper', topics: ['llm', 'optimization'], html: 'ICLR 2027 accepted two of our papers. <a href="https://arxiv.org/abs/2609.38025">Dr. OPD</a>, with Zhenyu Wang, Tianze Wang, and Linjun Zhang, learns which teacher signals to follow in on-policy distillation of large language models. With Zhichun Yang, Ying Lin, Daniel Kuhn, and Man-Chung Yue, we develop <a href="https://openreview.net/forum?id=GxKb08oD67">fully first-order methods for contextual stochastic bilevel optimization</a>.' },
-  { date: '2026-10', kind: 'preprint', topics: ['llm'], html: 'Two new preprints are out: <a href="https://optimization-online.org/wp-content/uploads/2026/10/PRICE-arXiv-Version.pdf">PRICE</a> studies how to allocate test-time rollouts and voting under a token budget, while <a href="https://arxiv.org/abs/2609.38025">Dr. OPD</a> studies which teacher signals improve on-policy distillation.' },
-  { date: '2026-09', kind: 'paper', topics: ['llm'], html: 'The NeurIPS 2026 FLLMPT Workshop selected our <a href="https://optimization-online.org/wp-content/uploads/2026/10/PRICE-arXiv-Version.pdf">PRICE paper</a> for an oral presentation. The MLxOR, TTCL, and RAAAI workshops also accepted it.' },
-  { date: '2026-06', kind: 'preprint', topics: ['rl'], html: 'A new preprint with Mengmeng Li, Daniel Kuhn, and Yan Li develops sample-efficient methods for <a href="https://arxiv.org/abs/2605.28706">robust Markov decision processes with continuous state spaces</a>.' },
-  { date: '2026-04', kind: 'preprint', topics: ['optimization'], html: 'A new preprint with Buse Şen and Daniel Kuhn introduces <a href="https://arxiv.org/abs/2604.14075">multistage conditional compositional optimization</a> and reduces the scenario cost of nested decisions.' },
-  { date: '2026-01', kind: 'award', topics: [], html: 'I received the 2025 Mathematical Programming Meritorious Service Award.' },
-  { date: '2025-07', kind: 'preprint', topics: ['causal'], html: 'A new preprint with Zijian Guo, Zhenyu Wang, and Francis Bach gives a <a href="https://arxiv.org/abs/2507.09905">statistical analysis of conditional group distributionally robust optimization</a> with cross-entropy loss.' },
-  { date: '2025', kind: 'paper', topics: ['llm'], html: 'ICML 2025 accepted <a href="https://arxiv.org/abs/2502.18699">MPO</a>, a post-processing framework for mixing diverse preference alignments, with Tianze Wang, Dongnan Gui, Shuhang Lin, and Linjun Zhang.' },
-  { date: '2025', kind: 'paper', topics: ['optimization'], html: 'SIAM Journal on Optimization published <a href="https://epubs.siam.org/doi/10.1137/22M1708903">Stochastic Optimization Under Hidden Convexity</a> with Ilyas Fatkhullin and Niao He. Operations Research published our <a href="https://pubsonline.informs.org/doi/full/10.1287/opre.2022.0216">hidden convex optimization methods for network revenue management</a> with Xin Chen, Niao He, and Zikun Ye.' },
-  { date: '2025', kind: 'paper', topics: ['optimization'], html: 'The ICLR 2025 Blogpost Track published <a href="https://opt-eng-ana.github.io/blog/2025/opt-summary/">Avoid Overclaims</a>, a summary of complexity bounds for minimization and minimax optimization, with Siqi Zhang.' },
-  { date: '2025', kind: 'paper', topics: [], html: 'AISTATS 2025 accepted <a href="https://arxiv.org/abs/2503.15163">global group fairness in federated learning via function tracking</a> with Yves Rychener and Daniel Kuhn.' },
-  { date: '2024-12', kind: 'preprint', topics: ['causal'], html: 'A new preprint with Zhenyu Wang, Peter Bühlmann, and Zijian Guo develops <a href="https://arxiv.org/abs/2412.11850">causal invariance learning via efficient nonconvex optimization</a>.' },
-  { date: '2024-09', kind: 'preprint', topics: ['rl'], html: 'A new preprint with Xin Chen and Minda Zhao studies the <a href="https://arxiv.org/abs/2409.17138">landscape of policy optimization for finite-horizon MDPs</a> with general state and action spaces.' },
-  { date: '2024', kind: 'paper', topics: ['rl', 'causal', 'llm'], html: 'NeurIPS 2024 accepted three papers: <a href="https://arxiv.org/abs/2406.01575">contextual bilevel reinforcement learning for incentive alignment</a>, <a href="https://arxiv.org/abs/2405.19463">stochastic optimization for instrumental variable regression with streaming data</a>, and <a href="https://arxiv.org/abs/2405.20304">group robust preference optimization in reward-free RLHF</a>.' },
-  { date: '2024', kind: 'paper', topics: ['rl', 'optimization'], html: 'AISTATS 2024 accepted <a href="https://proceedings.mlr.press/v238/sundhar-ramesh24a/sundhar-ramesh24a.pdf">distributionally robust model-based reinforcement learning with large state spaces</a> and <a href="https://arxiv.org/abs/2205.14278">generalization bounds for nonconvex-concave stochastic minimax optimization</a>.' },
+  { date: '2026-12', kind: 'paper', topics: ['llm', 'optimization'], html: 'Two papers accepted at ICLR 2027! <a href="https://arxiv.org/abs/2609.38025">Dr. OPD</a>, with Zhenyu Wang, Tianze Wang, and Linjun Zhang, teaches a student model which teacher signals are worth following in on-policy distillation of LLMs. Our <a href="https://openreview.net/forum?id=GxKb08oD67">fully first-order methods for contextual stochastic bilevel optimization</a>, with Zhichun Yang, Ying Lin, Daniel Kuhn, and Man-Chung Yue, solve contextual bilevel problems using gradients alone.' },
+  { date: '2026-10', kind: 'preprint', topics: ['llm'], html: 'Two new LLM preprints are out! <a href="https://optimization-online.org/wp-content/uploads/2026/10/PRICE-arXiv-Version.pdf">PRICE</a> shows how to split a fixed token budget between test-time rollouts and voting, and <a href="https://arxiv.org/abs/2609.38025">Dr. OPD</a> learns which teacher tokens matter most in on-policy distillation.' },
+  { date: '2026-09', kind: 'paper', topics: ['llm'], html: '<a href="https://optimization-online.org/wp-content/uploads/2026/10/PRICE-arXiv-Version.pdf">PRICE</a> won an oral slot at the NeurIPS 2026 FLLMPT Workshop! It was also accepted at the MLxOR, TTCL, and RAAAI workshops.' },
+  { date: '2026-06', kind: 'preprint', topics: ['rl'], html: 'New preprint with Mengmeng Li, Daniel Kuhn, and Yan Li. We bring sample-efficient methods to <a href="https://arxiv.org/abs/2605.28706">robust Markov decision processes with continuous state spaces</a>.' },
+  { date: '2026-04', kind: 'preprint', topics: ['optimization'], html: 'New preprint with Buse Şen and Daniel Kuhn! <a href="https://arxiv.org/abs/2604.14075">Multistage conditional compositional optimization</a> cuts the scenario cost of nested decisions. It is now a revise and resubmit at Operations Research.' },
+  { date: '2026-01', kind: 'award', topics: [], html: 'Honored to receive the 2025 Mathematical Programming Meritorious Service Award.' },
+  { date: '2025-07', kind: 'preprint', topics: ['causal'], html: 'New preprint with Zijian Guo, Zhenyu Wang, and Francis Bach: a <a href="https://arxiv.org/abs/2507.09905">statistical analysis of conditional group distributionally robust optimization</a> with cross-entropy loss.' },
+  { date: '2025', kind: 'paper', topics: ['llm'], html: '<a href="https://arxiv.org/abs/2502.18699">MPO</a> is accepted at ICML 2025! With Tianze Wang, Dongnan Gui, Shuhang Lin, and Linjun Zhang, we mix diverse preference alignments after training through a light post-processing step.' },
+  { date: '2025', kind: 'paper', topics: ['optimization'], html: 'Hidden convexity reached two journals. <a href="https://epubs.siam.org/doi/10.1137/22M1708903">Stochastic Optimization Under Hidden Convexity</a>, with Ilyas Fatkhullin and Niao He, is out in SIAM Journal on Optimization. Our <a href="https://pubsonline.informs.org/doi/full/10.1287/opre.2022.0216">hidden convex methods for network revenue management</a>, with Xin Chen, Niao He, and Zikun Ye, is out in Operations Research.' },
+  { date: '2025', kind: 'paper', topics: ['optimization'], html: 'Our ICLR 2025 blog post <a href="https://opt-eng-ana.github.io/blog/2025/opt-summary/">Avoid Overclaims</a>, with Siqi Zhang, puts the complexity bounds for minimization and minimax optimization side by side, assumptions included.' },
+  { date: '2025', kind: 'paper', topics: [], html: '<a href="https://arxiv.org/abs/2503.15163">Global group fairness in federated learning via function tracking</a>, with Yves Rychener and Daniel Kuhn, is accepted at AISTATS 2025!' },
+  { date: '2024-12', kind: 'preprint', topics: ['causal'], html: 'New preprint with Zhenyu Wang, Peter Bühlmann, and Zijian Guo. We make <a href="https://arxiv.org/abs/2412.11850">causal invariance learning</a> tractable through efficient nonconvex optimization.' },
+  { date: '2024-09', kind: 'preprint', topics: ['rl'], html: 'New preprint with Xin Chen and Minda Zhao on the <a href="https://arxiv.org/abs/2409.17138">landscape of policy optimization for finite-horizon MDPs</a> with general states and actions. It is now under minor revision at Operations Research.' },
+  { date: '2024-08', kind: 'preprint', topics: ['optimization'], html: 'New preprint with Jie Wang, Xin Chen, and Niao He on <a href="https://arxiv.org/abs/2408.11084">multilevel Monte Carlo gradient methods for stochastic optimization with biased oracles</a>. It is now under minor revision at Operations Research.' },
+  { date: '2024', kind: 'paper', topics: ['rl', 'causal', 'llm'], html: 'Three papers accepted at NeurIPS 2024! <a href="https://arxiv.org/abs/2406.01575">Contextual bilevel reinforcement learning for incentive alignment</a>, <a href="https://arxiv.org/abs/2405.19463">instrumental variable regression with streaming data</a>, and <a href="https://arxiv.org/abs/2405.20304">group robust preference optimization in reward-free RLHF</a>.' },
+  { date: '2024', kind: 'paper', topics: ['rl', 'optimization'], html: 'Two papers accepted at AISTATS 2024: <a href="https://proceedings.mlr.press/v238/sundhar-ramesh24a/sundhar-ramesh24a.pdf">distributionally robust model-based reinforcement learning with large state spaces</a> and <a href="https://arxiv.org/abs/2205.14278">generalization bounds for nonconvex-concave stochastic minimax optimization</a>.' },
 ];
 
 const NEWS_KINDS = [
@@ -216,10 +217,8 @@ if (track && timelineBody) {
   // Topic buttons
   const topicList = document.getElementById('topic-list');
   const topicButtons = TOPICS.map((topic) => {
-    const count = PAPERS.filter((paper) => paper.topic === topic.id).length;
     const button = el('button', { class: 'topic-button', type: 'button', 'aria-pressed': 'false', 'data-topic': topic.id }, [
       el('span', { class: 'topic-name', text: topic.label }),
-      el('span', { class: 'topic-count', text: String(count), 'aria-label': `${count} papers` }),
     ]);
     button.addEventListener('click', () => setTopic(state.topic === topic.id ? null : topic.id));
     topicList.append(button);
@@ -339,20 +338,15 @@ if (track && timelineBody) {
 
   function applyFilters() {
     const { topic, kind } = state;
-    let paperMatches = 0;
     cards.forEach((card) => {
-      const show = !topic || card.dataset.topic === topic;
-      card.hidden = !show;
-      if (show) paperMatches += 1;
+      card.hidden = Boolean(topic) && card.dataset.topic !== topic;
     });
 
     let newsMatches = 0;
-    let topicNews = 0;
     newsItems.forEach((item) => {
       const topicOk = !topic || item.dataset.topics.split(' ').includes(topic);
       const kindOk = kind === 'all' || item.dataset.kind === kind;
       item.hidden = !(topicOk && kindOk);
-      if (topicOk) topicNews += 1;
       if (!item.hidden) newsMatches += 1;
     });
     yearGroups.forEach((group, year) => {
@@ -367,8 +361,7 @@ if (track && timelineBody) {
     kindButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.kind === kind)));
     resetButton.hidden = !topic;
 
-    const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
-    topicStatus.textContent = topic ? `${plural(paperMatches, 'paper')} and ${plural(topicNews, 'news item')} in ${topicLabel(topic)}.` : '';
+    topicStatus.textContent = topic ? `Showing papers and news in ${topicLabel(topic)}.` : '';
     newsStatus.textContent = topic ? `Showing ${topicLabel(topic)}. ` : '';
     if (topic) {
       const clear = el('button', { class: 'filter-reset inline', type: 'button', text: 'Show all topics' });
@@ -394,11 +387,7 @@ if (track && timelineBody) {
   }
   const observer = new IntersectionObserver(spy, { rootMargin: '-35% 0px -60% 0px' });
   yearGroups.forEach((group) => observer.observe(group));
-  let spyFrame = 0;
-  window.addEventListener('scroll', () => {
-    cancelAnimationFrame(spyFrame);
-    spyFrame = requestAnimationFrame(spy);
-  }, { passive: true });
+  window.addEventListener('scroll', spy, { passive: true });
 
   yearNav.addEventListener('click', (event) => {
     const link = event.target.closest('a');
