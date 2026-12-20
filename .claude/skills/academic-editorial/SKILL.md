@@ -8,7 +8,7 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
 > **用途**：本文件可直接作为 Claude Code 的项目级 Skill（`.claude/skills/academic-editorial/SKILL.md`）或完整改版 Prompt 使用。
 > **执行前提**：请结合已安装的 `impeccable`、`avoid-ai-design` 和 `emil-design-eng` 规范，对整站全部 12 个页面/视图进行系统性的「配色重构 + 标题与内容对齐 + 风格统一 + 交互补齐」。
 
-> **当前状态（2026-12-20）**：已按本文件落地。数据统一在 `docs/data.js`（`PAPERS_DB`、`AREAS`、`FEATURED`、`NEWS`、`TALKS`、`POSTERS`），页面在 `docs/index.html` 的 12 个视图中。之后的修改以本文件为准，本文件已同步作者后续的决定：配色用方案 1（暖象牙纸 + 深海军蓝墨色 + 罗格斯暗红，见第二节）；不铺任何浅色底块、不用粗顶线（见第二节第 3 条）；Topic 顺序为 Generative AI、Reinforcement Learning、Optimization、Causality & Statistics；Research 的领域标题和子 Topic 标题滚动时吸顶；Team 当前学生分两列（见第五节 Team）；Team、Research、Publications 三页不用悬停变灰（Focus Dimming），沿用原始版本的静态列表，其余页面保留；Team 头像为 96×112（手机 78×94）；首页简介与页脚文案见第五节 Home；关键词和部分栏目标签用酒红色，可点击的动作做成酒红圆角按钮（见第二节第 4 条）。改完运行 `node validate-site.mjs`。
+> **当前状态（2026-12-20）**：已按本文件落地。数据统一在 `docs/data.js`（`PAPERS_DB`、`AREAS`、`FEATURED`、`NEWS`、`TALKS`、`POSTERS`），页面在 `docs/index.html` 的 12 个视图中。之后的修改以本文件为准，本文件已同步作者后续的决定：配色用方案 1（暖象牙纸 + 深海军蓝墨色 + 罗格斯暗红，见第二节）；不铺任何浅色底块、不用粗顶线（见第二节第 3 条）；Topic 顺序为 Generative AI、Reinforcement Learning、Optimization、Causality & Statistics；Research 的领域标题和子 Topic 标题滚动时吸顶；Team 当前学生分两列（见第五节 Team）；Team、Research、Publications 三页不用悬停变灰（Focus Dimming），沿用原始版本的静态列表，其余页面保留；Team 头像为 96×112（手机 78×94）；首页简介与页脚文案见第五节 Home，简介里不用红字；页头顶部有一条 4px 酒红实线（沿用旧版线上网站）；部分栏目标签用酒红色，可点击的动作做成酒红圆角按钮（见第二节第 4 条）。改完运行 `node validate-site.mjs`。
 
 ---
 
@@ -54,8 +54,8 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
 
 ### 2. 控色硬性原则
 - **禁止将静态元信息大面积染成 `--accent`**：月份（`.news-item time`）、非当前年份（`.pub-year`、`.talk-year`）、期刊/会议名（`.venue`、`.poster-venue`）和课程编号（`.course-code`）统一用 `--ink` 或 `--muted`，依靠字重、`font-variant-numeric: tabular-nums`、字号和 `1px` 细线建立清晰层级。
-- **`--accent` 的用途**（作者 2026-12-20 晚放宽，取代之前「仅用于交互」的规定）：交互信号（当前选中的 Topic、当前吸顶高亮年份、链接 hover、当前导航下划线、侧栏当前项）；关键词（见第 4 条）；少量栏目标签；可点击的动作按钮（见第 4 条）。
-- 顶部 `.site-header` 使用半透明纸色底（`--header-bg`）+ `backdrop-filter: blur(8px)`，滚动时干净通透。
+- **`--accent` 的用途**（作者 2026-12-20 晚放宽，取代之前「仅用于交互」的规定）：交互信号（当前选中的 Topic、当前吸顶高亮年份、链接 hover、当前导航下划线、侧栏当前项）；页头顶部 4px 实线；少量栏目标签；可点击的动作按钮（见第 4 条）。
+- 顶部 `.site-header` 使用半透明纸色底（`--header-bg`）+ `backdrop-filter: blur(8px)`，滚动时干净通透；顶边 `border-top: 4px solid var(--accent)`（作者 2026-12-20 指定，沿用旧版线上网站的那条红线），随页头吸顶。
 
 ### 3. 不铺色块：纸张 + 墨字 + `1px` 细线（作者 2026-12-20 决定，取代之前试过的浅色色块）
 浅蓝底色块加粗蓝顶线会让页面像企业 Wiki，已全部撤掉。分隔只靠留白和 `1px` 细线：
@@ -66,8 +66,8 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
 - 侧栏当前项和 Home 选中的 Topic 只用 `--accent` 文字色加左侧 `2px` 指示线，不加底色。`--accent-soft` 只出现在新闻标签选中态和搜索框聚焦光圈这类极小的提示上。
 - `validate-site.mjs` 会检查上述选择器没有底色块和 `2px` accent 线。
 
-### 4. 酒红关键词与圆角按钮（作者 2026-12-20 晚追加）
-- **关键词**：首页 `.hero-lead` 的四个领域词（optimization、reinforcement learning、causality、generative AI）和 `.hero-secondary` 的近期方向词（hidden convexity、contextual bilevel optimization、robust MDPs、test-time scaling and distillation）包在 `<span class="kw">` 里，颜色为 `--accent`。只标这些词，正文段落里不再加。
+### 4. 酒红栏目标签与圆角按钮（作者 2026-12-20 晚追加）
+- **首页简介不用红字**（作者 2026-12-20 决定）：`.hero-lead` 和 `.hero-secondary` 全部是墨色/灰色，不给关键词上色。正文段落里也不加红色关键词。
 - **栏目标签用酒红**：首页卡片的 `.card-topic`（Area · Theme）、Team 的 `.person-status`、Blog 的 `.kicker`、Working With Us 的 `.route .route-when`。日期、年份、venue、课程编号仍是墨色或灰色（`validate-site.mjs` 会查）。
 - **可点击的动作做成酒红圆角按钮**（`border-radius: 4px`，`1px` 边框，12.5px 粗体）：
   - 默认是描边：`--accent` 字色 + `--accent-line` 边框、透明底；hover 填满 `--accent`、白字；按下 `scale(.97)`。
@@ -151,8 +151,8 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
 
 ### 1. Home (`#home`)
 - **个人简介（作者 2026-12-20 定稿）**：
-  - `.hero-lead`：`I develop mathematical foundations and simple, provable algorithms for reliable decision making—spanning optimization, reinforcement learning, causality, and generative AI.`（四个领域词用 `.kw` 酒红）
-  - `.hero-secondary`（15px，`--muted`）：`Recent work explores hidden convexity, contextual bilevel optimization, robust MDPs, and test-time scaling and distillation for large language models.`（四个方向词用 `.kw` 酒红）
+  - `.hero-lead`：`I develop mathematical foundations and simple, provable algorithms for reliable decision making—spanning optimization, reinforcement learning, causality, and generative AI.`（全为墨色，不上红）
+  - `.hero-secondary`（15px，`--muted`）：`Recent work explores hidden convexity, contextual bilevel optimization, robust MDPs, and test-time scaling and distillation for large language models.`（`--muted`，不上红）
   - 行长控制在 `34ch`–`56ch`（`.hero-lead` 为 `40ch`，`.hero-secondary` 为 `56ch`）。
   - 页脚一句话简介：`Optimization, learning, and decision making under uncertainty.`
 - 左侧 Topic 栏严格对齐 4 大新方向；右侧横向滑动卡片顶部小标显示 `Topic · Sub-topic`，并在控制栏低调展示当前筛选数量（如 `4 papers`）。
@@ -210,7 +210,7 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
 
 修改完成后，Claude 必须逐项核对并汇报：
 - [ ] 全站 4 大 Topic（`Generative AI` / `Reinforcement Learning` / `Optimization` / `Causality & Statistics`，按此顺序）及子 Topic 在 Home、Research、Publications、News 中 100% 对齐。
-- [ ] 方案 1 配色已全面落地，静态日期/年份/venue/课程编号均为中性黑/灰；关键词、栏目标签和动作按钮按第二节第 4 条用酒红；页面没有浅色底块和粗顶线（第二节第 3 条）。
+- [ ] 方案 1 配色已全面落地，静态日期/年份/venue/课程编号均为中性黑/灰；首页简介没有红字；页头顶部有 4px 酒红线；栏目标签和动作按钮按第二节第 4 条用酒红；页面没有浅色底块和粗顶线（第二节第 3 条）。
 - [ ] About 页面保留第三人称，且 `Copy bio` 按钮可正常复制前两段正式学术简介并弹出 Toast。
 - [ ] 已清理所有旧版死 CSS、感叹号、孤立箭头与白底营销卡片；`1024px` 宽度下桌面导航正常显示不折叠。
 - [ ] `1440px`、`1024px`、`390px` 三个断点下，全部 12 个视图无横向溢出、无 sticky 失效、无遮挡。
