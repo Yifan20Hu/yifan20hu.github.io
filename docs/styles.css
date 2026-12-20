@@ -96,7 +96,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); }
 .header-inner { min-height: var(--header-h); display: flex; align-items: center; justify-content: space-between; gap: 28px; }
 .brand { display: flex; align-items: baseline; gap: 9px; text-decoration: none; white-space: nowrap; }
 .brand-name { font-size: 16px; font-weight: 650; letter-spacing: -.01em; color: var(--ink); }
-.brand-chinese { font: 400 15px var(--serif); color: var(--muted); }
+.brand-chinese { font: 400 15px var(--serif); color: var(--accent); }
 .site-nav { display: flex; align-items: center; gap: 26px; }
 .site-nav a { padding: 25px 0 23px; border-bottom: 2px solid transparent; font-size: 13.5px; font-weight: 600; color: var(--text); text-decoration: none; white-space: nowrap; transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out); }
 .site-nav a:hover { color: var(--accent); }
@@ -107,7 +107,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); }
 .site-footer { margin-top: 24px; border-top: 1px solid var(--line); background: var(--surface-2); padding-top: 56px; }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1.2fr; gap: 40px; padding-bottom: 56px; }
 .footer-name { font: 400 30px var(--serif); letter-spacing: -.03em; text-decoration: none; }
-.footer-name span { margin-left: .2em; font-size: 20px; color: var(--muted); }
+.footer-name span { margin-left: .2em; font-size: 20px; color: var(--accent); }
 .footer-grid p { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
 .footer-grid > div:not(:first-child) { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; }
 .footer-grid a:not(.footer-name) { font-size: 13px; text-decoration: none; }
@@ -211,7 +211,7 @@ h1, h2, h3 { font-family: var(--serif); font-weight: 400; color: var(--ink); }
 /* 7. Home ------------------------------------------------------------------- */
 .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, .75fr); gap: 8%; align-items: center; padding-block: 84px 60px; }
 .hero h1 { margin: 0 0 20px; font-size: clamp(60px, 6.2vw, 100px); line-height: .99; letter-spacing: -.04em; }
-.hero h1 span { margin-left: .3em; font: 400 clamp(24px, 2.2vw, 34px)/1 var(--serif); letter-spacing: 0; color: var(--muted); white-space: nowrap; }
+.hero h1 span { margin-left: .3em; font: 400 clamp(24px, 2.2vw, 34px)/1 var(--serif); letter-spacing: 0; color: var(--accent); white-space: nowrap; }
 .hero-role { margin: 0 0 28px; font-size: 17px; font-weight: 500; line-height: 1.55; color: var(--text); }
 .hero-role a { text-decoration-color: var(--line-strong); }
 .hero-lead { max-width: 40ch; margin: 0; font: 400 clamp(22px, 1.9vw, 27px)/1.45 var(--serif); letter-spacing: -.015em; }

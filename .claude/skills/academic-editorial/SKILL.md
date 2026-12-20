@@ -68,6 +68,7 @@ description: Design and alignment rules for Yifan Hu's academic homepage (palett
 
 ### 4. 酒红栏目标签与圆角按钮（作者 2026-12-20 晚追加）
 - **首页简介不用红字**（作者 2026-12-20 决定）：`.hero-lead` 和 `.hero-secondary` 全部是墨色/灰色，不给关键词上色。正文段落里也不加红色关键词。
+- **中文名「逸凡」用酒红**（作者 2026-12-20 决定，与旧版线上网站一致）：页头 `.brand-chinese`、首页大标题里的 `.hero-chinese`、页脚 `.footer-name span` 都是 `--accent`。
 - **栏目标签用酒红**：首页卡片的 `.card-topic`（Area · Theme）、Team 的 `.person-status`、Blog 的 `.kicker`、Working With Us 的 `.route .route-when`。日期、年份、venue、课程编号仍是墨色或灰色（`validate-site.mjs` 会查）。
 - **可点击的动作做成酒红圆角按钮**（`border-radius: 4px`，`1px` 边框，12.5px 粗体）：
   - 默认是描边：`--accent` 字色 + `--accent-line` 边框、透明底；hover 填满 `--accent`、白字；按下 `scale(.97)`。
