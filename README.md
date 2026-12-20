@@ -14,19 +14,28 @@ In the repository **Settings → Pages**, choose **Deploy from a branch**, selec
 
 ## Updating content
 
-Every page lives in one file, `docs/index.html`. Each page is a `<div class="view">` with its own id, and the menu shows one page at a time: `index.html#research` opens Research, `index.html#robustness` opens Research at that theme. Search the file for the comment above each page, for example `<!-- Research (research.html) -->`.
+Every page lives in one file, `docs/index.html`. Each page is a `<div class="view">` with its own id, and the menu shows one page at a time: `index.html#research` opens Research, `index.html#robust-rl` opens Research at that theme. Search the file for the comment above each page, for example `<!-- Research (research.html) -->`.
 
-- Home: `#home` (research cards and news come from the lists at the top of `docs/script.js`)
-- Research areas, themes, and papers: `#research`
-- Preprints and publications by year: `#publications`
-- People, portraits, and shared papers: `#team`, photos in `docs/assets/people/`
+Papers, research areas, news, and talks are kept once, in `docs/data.js`, and Home, Research, Publications, Talks, Team, and Blog are drawn from it:
+
+- `PAPERS_DB`: one entry per paper (title, authors, venue, links, TL;DR, BibTeX). Venues print as `Journal, Vol(No): Pages, Year` for journals and `Venue Year` for conferences.
+- `AREAS`: the four research areas, their themes, and which papers each theme shows.
+- `FEATURED`: the papers on the Home research track.
+- `NEWS`: news items. Write `[label](paper-id)` to link a paper.
+- `TALKS` and `POSTERS`: talks, newest first, and posters.
+
+To add a paper, add it to `PAPERS_DB`, list its id under a theme in `AREAS`, and it appears on Research and Publications with its links and BibTeX.
+
+Page text that is not a list of papers stays in `docs/index.html`:
+
+- Home: `#home`
+- People and portraits: `#team`, photos in `docs/assets/people/`. Joint papers come from `data-papers="id id"` on each person.
 - Teaching and the course pages: `#teaching`, `#course-regression-analysis`, `#course-data-mining`, `#course-optimization-for-data-science`
-- Talks and slides: `#talks`
 - Biography, awards, and service: `#about`
 - Blog: `#blog`
 - Opportunities and contact: `#working-with-us`
 - Shared styles and scripts: `docs/styles.css`, `docs/script.js`
 
-The old page addresses (`research.html`, `people.html`, `service.html`, and so on) are short redirects into `index.html`, so existing links keep working. To add a page, add a view with a new id, add its id to the `html[data-view=...]` rule near the end of `docs/styles.css`, and link to it with `#id`. Run `node validate-site.mjs` before publishing.
+The old page addresses (`research.html`, `people.html`, `service.html`, and so on) are short redirects into `index.html`, so existing links keep working. To add a page, add a view with a new id, add its id to the `html[data-view=...]` rule near the end of `docs/styles.css`, and link to it with `#id`. Run `node validate-site.mjs` before publishing; it checks the data, the ids, and the links.
 
 The older Academic Pages starter files remain in the repository for now; the `/docs` publishing source keeps them separate from the new site.

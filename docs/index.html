@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f5f7">
+  <meta name="theme-color" content="#ffffff">
   <meta name="description" content="Yifan Hu is an assistant professor at Rutgers University researching optimization, learning, operations research, and statistics.">
   <title>Yifan Hu | Rutgers University</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/yifan-hu.jpg" as="image">
   <!-- Pages live in this one file. The hash names the page to show: #research, #publications, ... -->
   <script>document.documentElement.classList.add('js');document.documentElement.dataset.view=location.hash.slice(1)||'home';</script>
-  <link rel="stylesheet" href="styles.css?v=20261220d">
-  <script src="script.js?v=20261220d" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261220e">
+  <script src="data.js?v=20261220e" defer></script>
+  <script src="script.js?v=20261220e" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -38,15 +39,16 @@
       </div>
     </section>
 
-    <div class="shell"><p class="status-line"><strong>Prospective students.</strong> I welcome PhD applicants, research interns, thesis students, and collaborators interested in optimization, learning, and decision making. <a href="#working-with-us">Working with us</a></p></div>
+    <div class="shell"><p class="status-line"><strong>Prospective students.</strong> I welcome PhD applicants, research interns, thesis students, and collaborators interested in optimization, learning, and decision making. <a href="#working-with-us">Working With Us</a></p></div>
 
     <section class="section shell topics" id="topics" aria-labelledby="topics-title">
       <div class="topics-head">
-        <div>
+        <div class="topics-intro">
           <h2 id="topics-title">Research</h2>
-          <p class="rail-note">Representative papers by topic. Pick one to filter these papers and the news below.</p>
+          <p class="rail-note">Representative papers by topic. Pick a topic to filter these papers and the news below.</p>
         </div>
         <div class="track-controls">
+          <span class="track-count" id="track-count"></span>
           <div class="track-progress" aria-hidden="true"><span id="track-progress-bar"></span></div>
           <button class="track-button" type="button" data-step="-1" aria-controls="topic-track" aria-label="Previous papers"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
           <button class="track-button" type="button" data-step="1" aria-controls="topic-track" aria-label="Next papers"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
@@ -54,10 +56,10 @@
       </div>
       <div class="topics-layout">
         <div class="topics-rail">
-          <div class="topic-list" id="topic-list" role="group" aria-label="Filter by research topic"></div>
+          <div class="topic-list filter-group" id="topic-list" role="group" aria-label="Filter by research topic"></div>
           <p class="filter-status" id="topic-status" aria-live="polite"></p>
-          <button class="filter-reset" id="topic-reset" type="button" hidden>Show all topics</button>
-          <a class="rail-link" href="#research">All research areas</a>
+          <button class="text-button" id="topic-reset" type="button" hidden>Show all topics</button>
+          <a class="text-link" href="#research">All research areas</a>
         </div>
         <div class="topics-stage">
           <div class="track-wrap at-start" id="track-wrap">
@@ -76,7 +78,7 @@
       <div class="timeline">
         <div class="timeline-rail">
           <nav class="timeline-years" id="timeline-years" aria-label="News by year"></nav>
-          <div class="news-filter" id="news-filter" role="group" aria-label="Filter news by type"></div>
+          <div class="news-filter filter-group" id="news-filter" role="group" aria-label="Filter news by type"></div>
         </div>
         <div class="timeline-body" id="timeline-body">
           <noscript><p class="rail-note">News needs JavaScript. Recent papers are on the <a href="#publications">publications page</a>.</p></noscript>
@@ -87,297 +89,254 @@
     </div>
     <!-- Research (research.html) -->
     <div class="view" id="research" data-title="Research | Yifan Hu">
-<div class="page-hero shell"><h1>Research</h1><p>Four areas of work on decision making under uncertainty. Each area splits into themes, and each theme lists its papers. The <a href="#publications">publications page</a> lists the same work as preprints and publications, by year.</p></div><div class="shell page-content"><nav class="research-map" aria-label="Research areas and themes"><div class="map-area"><a class="map-area-title" href="#optimization">Stochastic Optimization</a><p>Global structure and biased gradients</p><ul><li><a href="#structured-nonconvexity">Structured nonconvexity</a></li><li><a href="#biased-gradients">Biased stochastic gradients</a></li><li><a href="#complexity">Complexity and generalization</a></li></ul></div><div class="map-area"><a class="map-area-title" href="#reinforcement-learning">Reinforcement Learning</a><p>Robust and aligned decisions</p><ul><li><a href="#landscape-of-rl">Landscape of RL</a></li><li><a href="#robustness">Robustness</a></li><li><a href="#incentive-alignment">Incentive alignment</a></li></ul></div><div class="map-area"><a class="map-area-title" href="#causality">Causality &amp; Statistical Learning</a><p>Inference with tractable structure</p><ul><li><a href="#causal-optimization">Optimization for causality</a></li><li><a href="#robust-inference">Robust inference and fairness</a></li></ul></div><div class="map-area"><a class="map-area-title" href="#learning-systems">Learning Systems</a><p>Reliable models at scale</p><ul><li><a href="#test-time">Test-time computation</a></li><li><a href="#alignment">Alignment</a></li><li><a href="#distillation">Distillation</a></li></ul></div></nav>
-<section class="research-section" id="optimization" aria-labelledby="optimization-title"><div class="research-section-head"><h2 id="optimization-title">Stochastic Optimization</h2></div><p class="research-section-tag">Global structure and biased gradients</p><p class="research-section-lead">I study when hidden convexity, convex recursions, or other structure make global solutions possible in seemingly nonconvex decision problems. I also develop stochastic methods for bilevel, compositional, and multistage optimization when gradient estimates are biased or costly.</p><div class="research-theme" id="structured-nonconvexity"><div class="research-theme-head"><h3>Structured nonconvexity</h3><p>Global guarantees from hidden convexity and benign landscapes in policy and causal optimization.</p></div><ol class="area-publications"><li><div class="research-pub-title"><a href="https://epubs.siam.org/doi/10.1137/22M1708903">Stochastic Optimization Under Hidden Convexity</a></div><p>Ilyas Fatkhullin, Niao He, <strong>Yifan Hu</strong></p><span>SIAM Journal on Optimization · 35(4): 2544–2571 · 2025</span><p class="research-pub-note">Presented at the 25th International Symposium on Mathematical Programming, 2024.</p></li><li><div class="research-pub-title"><a href="https://pubsonline.informs.org/doi/full/10.1287/opre.2022.0216">Efficient Algorithms for a Class of Stochastic Hidden Convex Optimization and Its Applications in Network Revenue Management</a></div><p>Xin Chen, Niao He, <strong>Yifan Hu</strong>, Zikun Ye</p><span>Operations Research · 73(2): 704–719 · 2025</span><p class="research-pub-note">Selected for oral presentations at MSOM Supply Chain SIG 2022 and RMP Conference 2022. Further talks at MIT, the University of Sydney, Frankfurt School, and INFORMS.</p></li><li><div class="research-pub-title"><a href="https://arxiv.org/abs/2409.17138">Landscape of Policy Optimization for Finite Horizon MDPs With General State and Action</a></div><p>Xin Chen, <strong>Yifan Hu</strong>, Minda Zhao</p><span>2024 · Under minor revision at Operations Research</span><p class="research-pub-note">Talk at the SIAM Conference on Optimization, 2026.</p></li><li><div class="research-pub-title"><a href="https://arxiv.org/abs/2412.11850">Causal Invariance Learning via Efficient Nonconvex Optimization</a></div><p>Zhenyu Wang*, <strong>Yifan Hu*</strong>, Peter Bühlmann, Zijian Guo</p><span>2024 · Under review</span><p class="research-pub-note">Presented at the Contextual Stochastic Optimization workshop in Banff (February 2026), ICSDS (December 2025), the UT Dallas Statistics seminar (2025–26), and the Joint Conference on Statistics and Data Science (July 2025).</p></li></ol></div><div class="research-theme" id="biased-gradients"><div class="research-theme-head"><h3>Biased stochastic gradients</h3><p>Methods for bilevel, compositional, and multistage problems when gradient estimates are biased or costly.</p></div><ol class="area-publications"><li><div class="research-pub-title"><a href="https://openreview.net/forum?id=GxKb08oD67">Fully First-Order Methods for Contextual Stochastic Bilevel Optimization</a></div><p>Zhichun Yang, Ying Lin, Daniel Kuhn, <strong>Yifan Hu</strong>, Man-Chung Yue</p><span>ICLR · 2027</span></li><li><div class="research-pub-title"><a href="https://arxiv.org/abs/2604.14075">Multistage Conditional Compositional Optimization</a></div><p>Buse Şen, <strong>Yifan Hu</strong>, Daniel Kuhn</p><span>2026 · Revise and resubmit at Operations Research</span><p class="research-pub-note">Talk on multistage optimization at the SIAM Conference on Optimization, 2026.</p></li><li><div class="research-pub-title"><a href="https://arxiv.org/abs/2408.11084">Multi-Level Monte-Carlo Gradient Methods for Stochastic Optimization With Biased Oracles</a></div><p><strong>Yifan Hu</strong>, Jie Wang, Xin Chen, Niao He</p><span>2024 · Under minor revision at Operations Research</span><p class="research-pub-note">Conference version: “On the Bias-Variance-Cost Tradeoff of Stochastic Optimization,” NeurIPS 2021.</p></li><li><div class="research-pub-title"><a href="https://arxiv.org/abs/2405.19463">Stochastic Optimization Algorithms for Instrumental Variable Regression With Streaming Data</a></div><p>Xuxing Chen*, Abhishek Roy*, <strong>Yifan Hu</strong>, Krishna Balasubramanian</p><span>NeurIPS · 2024</span></li><li><div class="research-pub-title"><a href="https://dx.doi.org/10.1007/978-3-030-54621-2_887-1">Stochastic Biased Gradient Methods</a></div><p><strong>Yifan Hu</strong></p><span>Encyclopedia of Optimization, 3rd edition · 2024</span></li><li><div class="research-pub-title"><a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/f77d9409647c096789067c09455858a2-Paper-Conference.pdf">Contextual Stochastic Bilevel Optimization</a></div><p><strong>Yifan Hu</strong>, Jie Wang, Yao Xie, Andreas Krause, Daniel Kuhn</p><span>NeurIPS · 2023</span><p class="research-pub-note">Talks at Rutgers, Cornell ORIE, INFORMS, and SIAM Optimization, 2023–25.</p></li><li><div class="research-pub-title"><a href="https://proceedings.neurips.cc/paper_files/paper/2021/file/b986700c627db479a4d9460b75de7222-Paper.pdf">On the Bias-Variance-Cost Tradeoff of Stochastic Optimization</a></div><p><strong>Yifan Hu</strong>, Xin Chen, Niao He</p><span>NeurIPS · 2021</span><p class="research-pub-note">Presented at NeurIPS, ETH Zurich, and INFORMS, 2021.</p></li><li><div class="research-pub-title"><a href="https://epubs.siam.org/doi/abs/10.1137/19M1284865">Sample Complexity of Sample Average Approximation for Conditional Stochastic Optimization</a></div><p><strong>Yifan Hu</strong>, Xin Chen, Niao He</p><span>SIAM Journal on Optimization · 2020</span></li><li><div class="research-pub-title"><a href="https://proceedings.neurips.cc/paper/2020/hash/1cdf14d1e3699d61d237cf76ce1c2dca-Abstract.html">Biased Stochastic First-Order Methods for Conditional Stochastic Optimization and Its Applications to Meta-Learning</a></div><p><strong>Yifan Hu*</strong>, Siqi Zhang*, Xin Chen, Niao He</p><span>NeurIPS · 2020</span></li></ol></div><div class="research-theme" id="complexity"><div class="research-theme-head"><h3>Complexity and generalization</h3><p>Generalization bounds for stochastic minimax problems, and a summary of complexity bounds for first-order methods.</p></div><ol class="area-publications"><li><div class="research-pub-title"><a href="https://d2jud02ci9yv69.cloudfront.net/2025-04-28-opt-summary-185/blog/opt-summary/">Avoid Overclaims — Summary of Complexity Bounds for Algorithms in Minimization and Minimax Optimization</a></div><p>Siqi Zhang, <strong>Yifan Hu</strong></p><span>ICLR Blogposts · 2025</span></li><li><div class="research-pub-title"><a href="https://arxiv.org/abs/2205.14278">Generalization Bounds of Nonconvex-(Strongly)-Concave Stochastic Minimax Optimization</a></div><p>Siqi Zhang*, <strong>Yifan Hu*</strong>, Liang Zhang, Niao He</p><span>AISTATS · 2024</span></li></ol></div></section>
-<section class="research-section" id="reinforcement-learning" aria-labelledby="reinforcement-learning-title"><div class="research-section-head"><h2 id="reinforcement-learning-title">Reinforcement Learning</h2></div><p class="research-section-tag">Robust and aligned decisions</p><p class="research-section-lead">I develop methods for sequential decisions that stay reliable under model uncertainty. This includes policy optimization landscapes, robust Markov decision processes, and systems in which an agent’s incentives must align with a designer’s goal.</p><div class="research-theme" id="landscape-of-rl"><div class="research-theme-head"><h3>Landscape of RL</h3><p>When nonconvex policy methods reach globally good decisions.</p></div><ol class="area-publications">
-<li><div class="research-pub-title"><a href="https://arxiv.org/abs/2409.17138">Landscape of Policy Optimization for Finite Horizon MDPs With General State and Action</a></div><p>Xin Chen, <strong>Yifan Hu</strong>, Minda Zhao</p><span>2024 · Under minor revision at Operations Research</span><p class="research-pub-note">Talk at the SIAM Conference on Optimization, 2026.</p></li></ol></div><div class="research-theme" id="robustness"><div class="research-theme-head"><h3>Robustness</h3><p>Policies and preference models that stay reliable when the model or the population is uncertain.</p></div><ol class="area-publications">
-<li><div class="research-pub-title"><a href="https://arxiv.org/abs/2605.28706">Robust Markov Decision Processes on Continuous State Spaces</a></div><p>Mengmeng Li, <strong>Yifan Hu</strong>, Daniel Kuhn, Yan Li</p><span>2026</span></li>
-<li><div class="research-pub-title"><a href="https://arxiv.org/abs/2405.20304">Group Robust Preference Optimization in Reward-Free RLHF</a></div><p>Shyam Sundhar Ramesh, <strong>Yifan Hu</strong>, Iason Chaimalas, Viraj Mehta, Pier Giuseppe Sessa, Haitham Bou Ammar, Ilija Bogunovic</p><span>NeurIPS · 2024</span></li>
-<li><div class="research-pub-title"><a href="https://proceedings.mlr.press/v238/sundhar-ramesh24a/sundhar-ramesh24a.pdf">Distributionally Robust Model-Based Reinforcement Learning With Large State Spaces</a></div><p>Shyam Sundhar Ramesh, Pier Giuseppe Sessa, <strong>Yifan Hu</strong>, Andreas Krause, Ilija Bogunovic</p><span>AISTATS · 2024</span></li></ol></div><div class="research-theme" id="incentive-alignment"><div class="research-theme-head"><h3>Incentive alignment</h3><p>Design incentives so that agents acting in their own contexts serve the designer’s goal.</p></div><ol class="area-publications">
-<li><div class="research-pub-title"><a href="https://arxiv.org/abs/2406.01575">Contextual Bilevel Reinforcement Learning for Incentive Alignment</a></div><p>Vinzenz Thoma*, Barna Pasztor*, Andreas Krause, Giorgia Ramponi, <strong>Yifan Hu</strong></p><span>NeurIPS · 2024</span><p class="research-pub-note">Preliminary version accepted to the ICML Agentic Markets Workshop, 2024. Talks at the Isaac Newton Institute, University of Cambridge, and Rutgers ISE seminar.</p></li></ol></div></section>
-<section class="research-section" id="causality" aria-labelledby="causality-title"><div class="research-section-head"><h2 id="causality-title">Causality &amp; Statistical Learning</h2></div><p class="research-section-tag">Inference with tractable structure</p><p class="research-section-lead">Causal questions and distribution shifts often lead to difficult estimation problems. I formulate them as optimization problems whose structure supports efficient computation, statistical guarantees, and fairer learning across groups.</p><div class="research-theme" id="causal-optimization"><div class="research-theme-head"><h3>Optimization for causality</h3><p>Causal invariance learning for causal discovery, and instrumental-variable regression as optimization problems.</p></div><ol class="area-publications"><li><div class="research-pub-title"><a href="https://arxiv.org/abs/2412.11850">Causal Invariance Learning via Efficient Nonconvex Optimization</a></div><p>Zhenyu Wang*, <strong>Yifan Hu*</strong>, Peter Bühlmann, Zijian Guo</p><span>2024 · Under review</span><p class="research-pub-note">Presented at the Contextual Stochastic Optimization workshop in Banff (February 2026), ICSDS (December 2025), the UT Dallas Statistics seminar (2025–26), and the Joint Conference on Statistics and Data Science (July 2025).</p></li><li><div class="research-pub-title"><a href="https://arxiv.org/abs/2405.19463">Stochastic Optimization Algorithms for Instrumental Variable Regression With Streaming Data</a></div><p>Xuxing Chen*, Abhishek Roy*, <strong>Yifan Hu</strong>, Krishna Balasubramanian</p><span>NeurIPS · 2024</span></li></ol></div><div class="research-theme" id="robust-inference"><div class="research-theme-head"><h3>Robust inference and fairness</h3><p>Group distributional robustness, statistical inference, and fairness in federated learning.</p></div><ol class="area-publications"><li><div class="research-pub-title"><a href="https://arxiv.org/abs/2507.09905">Statistical Analysis of Conditional Group Distributionally Robust Optimization With Cross-Entropy Loss</a></div><p>Zijian Guo, Zhenyu Wang, <strong>Yifan Hu</strong>, Francis Bach</p><span>2025 · Under review</span></li><li><div class="research-pub-title"><a href="https://arxiv.org/abs/2503.15163">Global Group Fairness in Federated Learning via Function Tracking</a></div><p>Yves Rychener, Daniel Kuhn, <strong>Yifan Hu</strong></p><span>AISTATS · 2025</span></li></ol></div></section>
-<section class="research-section" id="learning-systems" aria-labelledby="learning-systems-title"><div class="research-section-head"><h2 id="learning-systems-title">Learning Systems</h2></div><p class="research-section-tag">Reliable models at scale</p><p class="research-section-lead">I use optimization and statistical ideas to allocate test-time computation, improve distillation, and align learning systems to diverse preferences.</p><div class="research-theme" id="test-time"><div class="research-theme-head"><h3>Test-time computation</h3><p>Allocate rollout and voting budgets where an extra token brings the most value.</p></div><ol class="area-publications"><li><div class="research-pub-title"><a href="https://optimization-online.org/wp-content/uploads/2026/10/PRICE-arXiv-Version.pdf">Pareto Frontier of LLM Test-Time Compute: Adaptive Rollouts and Voting Under Token Budgets</a></div><p>Zhenyu Wang, Xiaozhi Zhu, <strong>Yifan Hu</strong></p><span>2026 · NeurIPS FLLMPT oral presentation</span><p class="research-pub-note">Oral presentation at the NeurIPS 2026 FLLMPT Workshop. Also accepted to the NeurIPS 2026 MLxOR, TTCL, and RAAAI workshops. Talks at the INFORMS Annual Meeting 2026, NeurIPS 2026 in Paris, and ICSDS 2026.</p></li></ol></div><div class="research-theme" id="alignment"><div class="research-theme-head"><h3>Alignment</h3><p>Combine diverse preference objectives and keep alignment fair across groups.</p></div><ol class="area-publications">
-<li><div class="research-pub-title"><a href="https://arxiv.org/abs/2502.18699">MPO: An Efficient Post-Processing Framework for Mixing Diverse Preference Alignment</a></div><p>Tianze Wang, Dongnan Gui, <strong>Yifan Hu</strong>, Shuhang Lin, Linjun Zhang</p><span>ICML · 2025</span></li>
-<li><div class="research-pub-title"><a href="https://arxiv.org/abs/2405.20304">Group Robust Preference Optimization in Reward-Free RLHF</a></div><p>Shyam Sundhar Ramesh, <strong>Yifan Hu</strong>, Iason Chaimalas, Viraj Mehta, Pier Giuseppe Sessa, Haitham Bou Ammar, Ilija Bogunovic</p><span>NeurIPS · 2024</span></li></ol></div><div class="research-theme" id="distillation"><div class="research-theme-head"><h3>Distillation</h3><p>Choose which teacher signals a student model should follow.</p></div><ol class="area-publications">
-<li><div class="research-pub-title"><a href="https://arxiv.org/abs/2609.38025">Dr. OPD: Learning What to Follow for Optimal On-Policy Distillation of Large Language Models</a></div><p>Zhenyu Wang, Tianze Wang, Linjun Zhang, <strong>Yifan Hu</strong></p><span>ICLR · 2027</span></li></ol></div></section></div>
+<div class="page-hero shell"><h1>Research</h1><p>Representative papers organized into four areas and their themes. See <a href="#publications">Publications</a> for the full chronological list.</p></div>
+<div class="shell page-content"><div class="rail-layout research-layout" id="research-areas"><noscript><p class="rail-note">The research areas are drawn by JavaScript. The full list is on <a href="https://scholar.google.com/citations?hl=en&amp;user=rO2s0EEAAAAJ">Google Scholar</a>.</p></noscript></div></div>
     </div>
     <!-- Publications (publications.html) -->
     <div class="view" id="publications" data-title="Publications | Yifan Hu">
-<div class="page-hero shell"><h1>Publications</h1><p>An asterisk marks equal contribution. Notes under a paper list its talks and workshop or conference versions.</p><nav class="subnav" aria-label="Publication categories"><a href="#preprints">Preprints</a><a href="#published">Publications</a></nav></div>
-<div class="shell page-content">
-<div class="content-heading" id="preprints"><h2>Preprints</h2><span>2024–2026</span></div><div class="pub-list">
-  <section class="pub-year-group" aria-label="2026 preprints">
-    <p class="pub-year"><time datetime="2026">2026</time></p>
-    <div class="pub-year-items">
-    <article class="pub-item" id="publications-learning-systems" data-paper="price"><div><h3><a href="https://optimization-online.org/wp-content/uploads/2026/10/PRICE-arXiv-Version.pdf">Pareto Frontier of LLM Test-Time Compute: Adaptive Rollouts and Voting Under Token Budgets</a></h3><p>Zhenyu Wang, Xiaozhi Zhu, <strong>Yifan Hu</strong></p><span class="venue">2026 · NeurIPS FLLMPT oral presentation</span><div class="pub-links"><a href="https://optimization-online.org/wp-content/uploads/2026/10/PRICE-arXiv-Version.pdf">Paper</a></div><p class="pub-note">Oral presentation at the NeurIPS 2026 FLLMPT Workshop. Also accepted to the NeurIPS 2026 MLxOR, TTCL, and RAAAI workshops. Talks at the INFORMS Annual Meeting 2026, NeurIPS 2026 in Paris, and ICSDS 2026.</p></div></article>
-    <article class="pub-item" id="publications-reinforcement-learning"><div><h3><a href="https://arxiv.org/abs/2605.28706">Robust Markov Decision Processes on Continuous State Spaces</a></h3><p>Mengmeng Li, <strong>Yifan Hu</strong>, Daniel Kuhn, Yan Li</p><span class="venue">2026</span><div class="pub-links"><a href="https://arxiv.org/abs/2605.28706">Paper</a></div></div></article>
-    <article class="pub-item" id="publications-optimization"><div><h3><a href="https://arxiv.org/abs/2604.14075">Multistage Conditional Compositional Optimization</a></h3><p>Buse Şen, <strong>Yifan Hu</strong>, Daniel Kuhn</p><span class="venue">2026 · Revise and resubmit at Operations Research</span><div class="pub-links"><a href="https://arxiv.org/abs/2604.14075">Paper</a></div><p class="pub-note">Talk on multistage optimization at the SIAM Conference on Optimization, 2026.</p></div></article>
-    </div>
-  </section>
-  <section class="pub-year-group" aria-label="2025 preprints">
-    <p class="pub-year"><time datetime="2025">2025</time></p>
-    <div class="pub-year-items">
-    <article class="pub-item"><div><h3><a href="https://arxiv.org/abs/2507.09905">Statistical Analysis of Conditional Group Distributionally Robust Optimization With Cross-Entropy Loss</a></h3><p>Zijian Guo, Zhenyu Wang, <strong>Yifan Hu</strong>, Francis Bach</p><span class="venue">2025 · Under review</span><div class="pub-links"><a href="https://arxiv.org/abs/2507.09905">Paper</a></div></div></article>
-    </div>
-  </section>
-  <section class="pub-year-group" aria-label="2024 preprints">
-    <p class="pub-year"><time datetime="2024">2024</time></p>
-    <div class="pub-year-items">
-    <article class="pub-item" id="publications-causality"><div><h3><a href="https://arxiv.org/abs/2412.11850">Causal Invariance Learning via Efficient Nonconvex Optimization</a></h3><p>Zhenyu Wang*, <strong>Yifan Hu*</strong>, Peter Bühlmann, Zijian Guo</p><span class="venue">2024 · Under review</span><div class="pub-links"><a href="https://arxiv.org/abs/2412.11850">Paper</a><a href="https://drive.google.com/file/d/1moHPF48Y0EBHkw26vno6JyXnRDL9ByfA/view?usp=sharing">Slides</a></div><p class="pub-note">Presented at the Contextual Stochastic Optimization workshop in Banff (February 2026), ICSDS (December 2025), the UT Dallas Statistics seminar (2025–26), and the Joint Conference on Statistics and Data Science (July 2025).</p></div></article>
-    <article class="pub-item"><div><h3><a href="https://arxiv.org/abs/2409.17138">Landscape of Policy Optimization for Finite Horizon MDPs With General State and Action</a></h3><p>Xin Chen, <strong>Yifan Hu</strong>, Minda Zhao</p><span class="venue">2024 · Under minor revision at Operations Research</span><div class="pub-links"><a href="https://arxiv.org/abs/2409.17138">Paper</a></div><p class="pub-note">Talk at the SIAM Conference on Optimization, 2026.</p></div></article>
-    <article class="pub-item"><div><h3><a href="https://arxiv.org/abs/2408.11084">Multi-Level Monte-Carlo Gradient Methods for Stochastic Optimization With Biased Oracles</a></h3><p><strong>Yifan Hu</strong>, Jie Wang, Xin Chen, Niao He</p><span class="venue">2024 · Under minor revision at Operations Research</span><div class="pub-links"><a href="https://arxiv.org/abs/2408.11084">Paper</a></div><p class="pub-note">Conference version: “On the Bias-Variance-Cost Tradeoff of Stochastic Optimization,” NeurIPS 2021.</p></div></article>
-    </div>
-  </section>
-</div>
-<div class="content-heading" id="published"><h2>Publications</h2><span>2020–2027</span></div><div class="pub-list">
-  <section class="pub-year-group" aria-label="2027 publications">
-    <p class="pub-year"><time datetime="2027">2027</time></p>
-    <div class="pub-year-items">
-    <article class="pub-item" data-paper="dropd"><div><h3><a href="https://arxiv.org/abs/2609.38025">Dr. OPD: Learning What to Follow for Optimal On-Policy Distillation of Large Language Models</a></h3><p>Zhenyu Wang, Tianze Wang, Linjun Zhang, <strong>Yifan Hu</strong></p><span class="venue">ICLR · 2027</span><div class="pub-links"><a href="https://arxiv.org/abs/2609.38025">Paper</a></div></div></article>
-    <article class="pub-item"><div><h3><a href="https://openreview.net/forum?id=GxKb08oD67">Fully First-Order Methods for Contextual Stochastic Bilevel Optimization</a></h3><p>Zhichun Yang, Ying Lin, Daniel Kuhn, <strong>Yifan Hu</strong>, Man-Chung Yue</p><span class="venue">ICLR · 2027</span><div class="pub-links"><a href="https://openreview.net/forum?id=GxKb08oD67">OpenReview</a></div></div></article>
-    </div>
-  </section>
-  <section class="pub-year-group" aria-label="2025 publications">
-    <p class="pub-year"><time datetime="2025">2025</time></p>
-    <div class="pub-year-items">
-    <article class="pub-item"><div><h3><a href="https://www.sciencedirect.com/science/article/abs/pii/S0191261525000037">Real-Time Vehicle Relocation, Personnel Dispatch and Trip Pricing for Carsharing Systems Under Supply and Demand Uncertainties</a></h3><p>Mengjie Li, Haoning Xi, Chi Xie, Zuo-Jun Max Shen, <strong>Yifan Hu</strong></p><span class="venue">Transportation Research Part B: Methodological · 193: Article 103154 (2025)</span></div></article>
-    <article class="pub-item"><div><h3><a href="https://epubs.siam.org/doi/10.1137/22M1708903">Stochastic Optimization Under Hidden Convexity</a></h3><p>Ilyas Fatkhullin, Niao He, <strong>Yifan Hu</strong></p><span class="venue">SIAM Journal on Optimization · 35(4): 2544–2571 (2025)</span><div class="pub-links"><a href="https://arxiv.org/abs/2401.00108">arXiv</a><a href="https://drive.google.com/file/d/1IhNqMVBZf35TSFdMbgN-hRfg325hgZEi/view?usp=sharing">Slides</a></div><p class="pub-note">Presented at the 25th International Symposium on Mathematical Programming, 2024.</p></div></article>
-    <article class="pub-item"><div><h3><a href="https://pubsonline.informs.org/doi/full/10.1287/opre.2022.0216">Efficient Algorithms for a Class of Stochastic Hidden Convex Optimization and Its Applications in Network Revenue Management</a></h3><p>Xin Chen, Niao He, <strong>Yifan Hu</strong>, Zikun Ye</p><span class="venue">Operations Research · 73(2): 704–719 (2025)</span><div class="pub-links"><a href="https://arxiv.org/abs/2205.01774">arXiv</a><a href="https://drive.google.com/file/d/1p0PubXCHPttr5IS55d5uLT7e--WRet-L/view?usp=sharing">Slides</a></div><p class="pub-note">Selected for oral presentations at MSOM Supply Chain SIG 2022 and RMP Conference 2022. Further talks at MIT, the University of Sydney, Frankfurt School, and INFORMS.</p></div></article>
-    <article class="pub-item"><div><h3><a href="https://arxiv.org/abs/2502.18699">MPO: An Efficient Post-Processing Framework for Mixing Diverse Preference Alignment</a></h3><p>Tianze Wang, Dongnan Gui, <strong>Yifan Hu</strong>, Shuhang Lin, Linjun Zhang</p><span class="venue">ICML · 2025</span></div></article>
-    <article class="pub-item"><div><h3><a href="https://arxiv.org/abs/2503.15163">Global Group Fairness in Federated Learning via Function Tracking</a></h3><p>Yves Rychener, Daniel Kuhn, <strong>Yifan Hu</strong></p><span class="venue">AISTATS · 2025</span></div></article>
-    <article class="pub-item"><div><h3><a href="https://d2jud02ci9yv69.cloudfront.net/2025-04-28-opt-summary-185/blog/opt-summary/">Avoid Overclaims — Summary of Complexity Bounds for Algorithms in Minimization and Minimax Optimization</a></h3><p>Siqi Zhang, <strong>Yifan Hu</strong></p><span class="venue">ICLR Blogposts · 2025</span><div class="pub-links"><a href="https://opt-eng-ana.github.io/blog/2025/opt-summary/">Updated version</a></div></div></article>
-    </div>
-  </section>
-  <section class="pub-year-group" aria-label="2024 publications">
-    <p class="pub-year"><time datetime="2024">2024</time></p>
-    <div class="pub-year-items">
-    <article class="pub-item"><div><h3><a href="https://arxiv.org/abs/2406.01575">Contextual Bilevel Reinforcement Learning for Incentive Alignment</a></h3><p>Vinzenz Thoma*, Barna Pasztor*, Andreas Krause, Giorgia Ramponi, <strong>Yifan Hu</strong></p><span class="venue">NeurIPS · 2024</span><div class="pub-links"><a href="https://drive.google.com/file/d/1bW8SP05s3YLHB_Ldx1ehdKgzzBMOmXQp/view?usp=drive_link">Slides</a><a href="https://www.newton.ac.uk/seminar/48891/">Talk</a></div><p class="pub-note">Preliminary version accepted to the ICML Agentic Markets Workshop, 2024. Talks at the Isaac Newton Institute, University of Cambridge, and Rutgers ISE seminar.</p></div></article>
-    <article class="pub-item"><div><h3><a href="https://arxiv.org/abs/2405.19463">Stochastic Optimization Algorithms for Instrumental Variable Regression With Streaming Data</a></h3><p>Xuxing Chen*, Abhishek Roy*, <strong>Yifan Hu</strong>, Krishna Balasubramanian</p><span class="venue">NeurIPS · 2024</span></div></article>
-    <article class="pub-item"><div><h3><a href="https://arxiv.org/abs/2405.20304">Group Robust Preference Optimization in Reward-Free RLHF</a></h3><p>Shyam Sundhar Ramesh, <strong>Yifan Hu</strong>, Iason Chaimalas, Viraj Mehta, Pier Giuseppe Sessa, Haitham Bou Ammar, Ilija Bogunovic</p><span class="venue">NeurIPS · 2024</span></div></article>
-    <article class="pub-item"><div><h3><a href="https://proceedings.mlr.press/v238/sundhar-ramesh24a/sundhar-ramesh24a.pdf">Distributionally Robust Model-Based Reinforcement Learning With Large State Spaces</a></h3><p>Shyam Sundhar Ramesh, Pier Giuseppe Sessa, <strong>Yifan Hu</strong>, Andreas Krause, Ilija Bogunovic</p><span class="venue">AISTATS · 2024</span></div></article>
-    <article class="pub-item"><div><h3><a href="https://arxiv.org/abs/2205.14278">Generalization Bounds of Nonconvex-(Strongly)-Concave Stochastic Minimax Optimization</a></h3><p>Siqi Zhang*, <strong>Yifan Hu*</strong>, Liang Zhang, Niao He</p><span class="venue">AISTATS · 2024</span></div></article>
-    <article class="pub-item"><div><h3><a href="https://dx.doi.org/10.1007/978-3-030-54621-2_887-1">Stochastic Biased Gradient Methods</a></h3><p><strong>Yifan Hu</strong></p><span class="venue">Encyclopedia of Optimization, 3rd edition · 2024</span></div></article>
-    </div>
-  </section>
-  <section class="pub-year-group" aria-label="2023 publications">
-    <p class="pub-year"><time datetime="2023">2023</time></p>
-    <div class="pub-year-items">
-    <article class="pub-item" data-paper="csbo"><div><h3><a href="https://proceedings.neurips.cc/paper_files/paper/2023/file/f77d9409647c096789067c09455858a2-Paper-Conference.pdf">Contextual Stochastic Bilevel Optimization</a></h3><p><strong>Yifan Hu</strong>, Jie Wang, Yao Xie, Andreas Krause, Daniel Kuhn</p><span class="venue">NeurIPS · 2023</span><div class="pub-links"><a href="https://drive.google.com/file/d/1729gi0WbZVRC34wkuj974j08zJL-pzKy/view?usp=sharing">Slides</a></div><p class="pub-note">Talks at Rutgers, Cornell ORIE, INFORMS, and SIAM Optimization, 2023–25.</p></div></article>
-    </div>
-  </section>
-  <section class="pub-year-group" aria-label="2021 publications">
-    <p class="pub-year"><time datetime="2021">2021</time></p>
-    <div class="pub-year-items">
-    <article class="pub-item"><div><h3><a href="https://proceedings.neurips.cc/paper_files/paper/2021/file/b986700c627db479a4d9460b75de7222-Paper.pdf">On the Bias-Variance-Cost Tradeoff of Stochastic Optimization</a></h3><p><strong>Yifan Hu</strong>, Xin Chen, Niao He</p><span class="venue">NeurIPS · 2021</span><p class="pub-note">Presented at NeurIPS, ETH Zurich, and INFORMS, 2021.</p></div></article>
-    </div>
-  </section>
-  <section class="pub-year-group" aria-label="2020 publications">
-    <p class="pub-year"><time datetime="2020">2020</time></p>
-    <div class="pub-year-items">
-    <article class="pub-item"><div><h3><a href="https://epubs.siam.org/doi/abs/10.1137/19M1284865">Sample Complexity of Sample Average Approximation for Conditional Stochastic Optimization</a></h3><p><strong>Yifan Hu</strong>, Xin Chen, Niao He</p><span class="venue">SIAM Journal on Optimization · 30(3): 2103–2133 (2020)</span><div class="pub-links"><a href="https://arxiv.org/abs/1905.11957">arXiv</a></div></div></article>
-    <article class="pub-item"><div><h3><a href="https://proceedings.neurips.cc/paper/2020/hash/1cdf14d1e3699d61d237cf76ce1c2dca-Abstract.html">Biased Stochastic First-Order Methods for Conditional Stochastic Optimization and Its Applications to Meta-Learning</a></h3><p><strong>Yifan Hu*</strong>, Siqi Zhang*, Xin Chen, Niao He</p><span class="venue">NeurIPS · 2020</span></div></article>
-    </div>
-  </section>
-</div>
-</div>
+<div class="page-hero shell"><h1>Publications</h1><p>An asterisk marks equal contribution. Notes under a paper list its talks and workshop or conference versions.</p></div>
+<div class="shell page-content"><div class="rail-layout" id="publication-list"><noscript><p class="rail-note">The list is drawn by JavaScript. All papers are also on <a href="https://scholar.google.com/citations?hl=en&amp;user=rO2s0EEAAAAJ">Google Scholar</a>.</p></noscript></div></div>
     </div>
     <!-- Team (people.html) -->
     <div class="view" id="team" data-title="Team | Yifan Hu">
-<div class="page-hero shell"><h1>Team</h1><p>Current PhD students, PhD students I have mentored, and alumni of bachelor and master projects.</p></div><div class="shell page-content"><section class="team-opportunities" aria-labelledby="work-with-us-heading"><div><h2 id="work-with-us-heading">Work With Us</h2><p>I welcome motivated students and research collaborators interested in optimization, learning, and decision making.</p></div><a class="team-opportunities-link" href="#working-with-us">Prospective students</a></section><div class="content-heading"><h2>Current PhD Students</h2></div><div class="people-grid current-students">
-<article class="person"><div class="person-head"><img class="person-photo" src="assets/people/jingxi-wang.png" alt="Portrait of Jingxi Wang" width="96" height="112" loading="lazy"><div><h3><a href="https://stat.rutgers.edu/people-pages/graduate-students/second-year-graduate-student/806-wang-jingxi">Jingxi Wang</a></h3><p>Rutgers University</p><p class="person-note">PhD student · since 2025</p></div></div></article>
-<article class="person"><div class="person-head"><img class="person-photo" src="assets/people/ruoxiao-tang.jpg" alt="Portrait of Ruoxiao Tang" width="96" height="112" loading="lazy"><div><h3><a href="https://statistics.sas.rutgers.edu/people-pages/graduate-students/second-year-graduate-student/804-tang-ruoxiao">Ruoxiao Tang</a></h3><p>Rutgers University</p><p class="person-note">PhD student · since 2025</p></div></div></article>
-<article class="person"><div class="person-head"><img class="person-photo" src="assets/people/yuchen-mao.jpg" alt="Portrait of Yuchen Mao" width="96" height="112" loading="lazy"><div><h3><a href="https://yuchenmao98.github.io/">Yuchen Mao</a></h3><p>Rutgers University</p><p class="person-note">PhD student · since 2025</p></div></div></article>
-<article class="person"><div class="person-head"><img class="person-photo" src="assets/people/zhenyu-wang.jpeg" alt="Portrait of Zhenyu Wang" width="96" height="112" loading="lazy"><div><h3><a href="https://zywang0701.github.io/">Zhenyu Wang</a></h3><p>Rutgers University · co-advised with Zijian Guo</p><p class="person-note">PhD student · since 2022</p><p class="person-status">Seeking a postdoctoral position</p></div></div><div class="shared-work"><h4>Joint papers</h4><ul><li><a href="https://optimization-online.org/wp-content/uploads/2026/10/PRICE-arXiv-Version.pdf">Pareto Frontier of LLM Test-Time Compute: Adaptive Rollouts and Voting Under Token Budgets</a> <span>Preprint · 2026 · accepted to NeurIPS 2026 workshops: FLLMPT (oral), MLxOR, TTCL, and RAAAI</span></li><li><a href="https://arxiv.org/abs/2609.38025">Dr. OPD: Learning What to Follow for Optimal On-Policy Distillation of Large Language Models</a> <span>Accepted at ICLR · 2027</span></li><li><a href="https://arxiv.org/abs/2507.09905">Statistical Analysis of Conditional Group Distributionally Robust Optimization With Cross-Entropy Loss</a> <span>Under review · 2025</span></li><li><a href="https://arxiv.org/abs/2412.11850">Causal Invariance Learning via Efficient Nonconvex Optimization</a> <span>Under review · 2024</span></li></ul></div><div class="shared-work"><h4>Other papers</h4><ul>
-<li><a href="https://doi.org/10.1214/25-AOS2578">Distributionally Robust Learning for Multi-Source Unsupervised Domain Adaptation</a><span>Published in The Annals of Statistics · 2026 · 54(2): 570–596</span></li>
-<li><a href="https://arxiv.org/abs/2505.00940">StablePCA: Distributionally Robust Learning of Shared Representations from Multi-Source Data</a><span>Preprint · 2025</span></li>
-<li><a href="https://journal.r-project.org/articles/RJ-2024-028/">SIHR: Statistical Inference in High-Dimensional Linear and Logistic Regression Models</a><span>Published in The R Journal · 2024</span></li>
-</ul></div></article>
-</div><div class="content-heading"><h2>Research Fellows</h2></div><p class="area-intro">PhD students at other universities whom I have mentored.</p><div class="people-grid">
-<article class="person"><div class="person-head"><img class="person-photo" src="assets/people/mengmeng-lain.jpg" alt="Portrait of Mengmeng Li" width="96" height="112" loading="lazy"><div><h3><a href="https://mengmenglain.com/">Mengmeng Li</a></h3><p>EPFL · 2023–2026</p><p class="person-note">Incoming Assistant Professor<br><a href="https://bschool.nus.edu.sg/analytics-operations/">Department of Analytics and Operations</a>, NUS Business School</p><p class="person-status">Publishes as Mengmeng Lain</p></div></div><div class="shared-work"><h4>Joint paper</h4><ul><li><a href="https://arxiv.org/abs/2605.28706">Robust Markov Decision Processes on Continuous State Spaces</a> <span>arXiv preprint · 2026</span></li></ul></div></article>
-<article class="person"><div class="person-head"><img class="person-photo" src="assets/people/buse-sen.jpg" alt="Portrait of Buse Şen" width="96" height="112" loading="lazy"><div><h3><a href="https://busesen.github.io/">Buse Şen</a></h3><p>EPFL · 2023–2026</p></div></div><div class="shared-work"><h4>Joint paper</h4><ul><li><a href="https://arxiv.org/abs/2604.14075">Multistage Conditional Compositional Optimization</a> <span>Revise and resubmit at Operations Research · 2026</span></li></ul></div></article>
-<article class="person"><div class="person-head"><img class="person-photo" src="assets/people/minda-zhao.png" alt="Portrait of Minda Zhao" width="96" height="112" loading="lazy"><div><h3><a href="https://minda-zhao.github.io/Personal-Website/">Minda Zhao</a></h3><p>Georgia Tech · 2022–2024</p><p class="person-status">On the 2026–27 job market</p></div></div><div class="shared-work"><h4>Joint paper</h4><ul><li><a href="https://arxiv.org/abs/2409.17138">Landscape of Policy Optimization for Finite Horizon MDPs With General State and Action</a> <span>Under minor revision at Operations Research · 2024</span></li></ul></div></article>
-<article class="person"><div class="person-head"><img class="person-photo" src="assets/people/vinzenz-thoma.jpg" alt="Portrait of Vinzenz Thoma" width="96" height="112" loading="lazy"><div><h3><a href="https://vinzenzthoma.com/">Vinzenz Thoma</a></h3><p>ETH Zurich and University of Zurich · 2023–2024</p></div></div><div class="shared-work"><h4>Joint paper</h4><ul><li><a href="https://arxiv.org/abs/2406.01575">Contextual Bilevel Reinforcement Learning for Incentive Alignment</a> <span>Published at NeurIPS · 2024</span></li></ul></div></article>
-<article class="person"><div class="person-head"><img class="person-photo" src="assets/people/yves-rychener.jpg" alt="Portrait of Yves Rychener" width="96" height="112" loading="lazy"><div><h3><a href="https://uk.linkedin.com/in/y-rychener">Yves Rychener</a></h3><p>EPFL · 2023–2025</p></div></div><div class="shared-work"><h4>Joint paper</h4><ul><li><a href="https://arxiv.org/abs/2503.15163">Global Group Fairness in Federated Learning via Function Tracking</a> <span>Published at AISTATS · 2025</span></li></ul></div></article>
-</div><div class="content-heading"><h2>Bachelor/Master Alumni</h2></div><ul class="simple-list">
-<li><strong><a href="https://baiting0522.github.io/">Baiting Chen</a></strong> <span>· UCLA, 2025–2026</span><span class="alumni-placement">First placement: PhD student at UCLA Statistics</span></li>
-<li><strong>Yanbo Qiao</strong> <span>· Nankai University, 2025–2026</span><span class="alumni-placement">First placement: PhD student at University of Wisconsin–Madison ISyE</span></li>
-<li><strong>Filip Ilic</strong> <span>· ETH Zurich master's thesis, 2025</span><span class="alumni-placement">First placement: Employee at Psychiatrische Dienste Aargau AG (PDAG)</span></li>
-<li><strong>Jie-Ming Li</strong> <span>· ETH Zurich master's thesis, 2024</span><span class="alumni-placement">First placement: Research Assistant at ETH Zurich</span></li>
-<li><strong>Xiaoshuang Wang</strong> <span>· ETH Zurich master's thesis, 2023</span><span class="alumni-placement">First placement: PhD student at Georgia Tech ISyE</span></li>
-<li><strong><a href="https://liang137.github.io/">Liang Zhang</a></strong> <span>· ETH Zurich master's thesis, 2021</span><span class="alumni-placement">First placement: PhD student at ETH Zurich Computer Science</span></li>
-</ul></div>
+<div class="page-hero shell"><h1>Team</h1><p>Current PhD students, PhD students I have mentored, and alumni of bachelor and master projects.</p></div>
+<div class="shell page-content">
+<p class="status-line"><strong>Prospective students.</strong> I welcome motivated students and research collaborators interested in optimization, learning, and decision making. <a href="#working-with-us">Working With Us</a></p>
+<section class="team-group" aria-labelledby="team-current"><div class="section-title"><h2 id="team-current">Current PhD Students</h2></div>
+<ul class="people-list dim-list">
+<li class="person"><img class="person-photo" src="assets/people/jingxi-wang.png" alt="Portrait of Jingxi Wang" width="72" height="84" loading="lazy"><div class="person-body"><h3><a href="https://stat.rutgers.edu/people-pages/graduate-students/second-year-graduate-student/806-wang-jingxi">Jingxi Wang</a></h3><p class="person-meta">Rutgers University. PhD student since 2025.</p></div></li>
+<li class="person"><img class="person-photo" src="assets/people/ruoxiao-tang.jpg" alt="Portrait of Ruoxiao Tang" width="72" height="84" loading="lazy"><div class="person-body"><h3><a href="https://statistics.sas.rutgers.edu/people-pages/graduate-students/second-year-graduate-student/804-tang-ruoxiao">Ruoxiao Tang</a></h3><p class="person-meta">Rutgers University. PhD student since 2025.</p></div></li>
+<li class="person"><img class="person-photo" src="assets/people/yuchen-mao.jpg" alt="Portrait of Yuchen Mao" width="72" height="84" loading="lazy"><div class="person-body"><h3><a href="https://yuchenmao98.github.io/">Yuchen Mao</a></h3><p class="person-meta">Rutgers University. PhD student since 2025.</p></div></li>
+<li class="person"><img class="person-photo" src="assets/people/zhenyu-wang.jpeg" alt="Portrait of Zhenyu Wang" width="72" height="84" loading="lazy"><div class="person-body"><h3><a href="https://zywang0701.github.io/">Zhenyu Wang</a></h3><p class="person-meta">Rutgers University, co-advised with Zijian Guo. PhD student since 2022.</p><p class="person-status">Seeking a postdoctoral position</p><details class="joint" data-papers="price dropd cgdro causal-invariance"><summary>Joint papers</summary><ul></ul></details><details class="joint"><summary>Other papers (3)</summary><ul><li><a href="https://doi.org/10.1214/25-AOS2578">Distributionally Robust Learning for Multi-Source Unsupervised Domain Adaptation</a><span>The Annals of Statistics, 54(2): 570–596, 2026</span></li><li><a href="https://arxiv.org/abs/2505.00940">StablePCA: Distributionally Robust Learning of Shared Representations from Multi-Source Data</a><span>Preprint, 2025</span></li><li><a href="https://journal.r-project.org/articles/RJ-2024-028/">SIHR: Statistical Inference in High-Dimensional Linear and Logistic Regression Models</a><span>The R Journal, 2024</span></li></ul></details></div></li>
+</ul></section>
+<section class="team-group" aria-labelledby="team-fellows"><div class="section-title"><h2 id="team-fellows">Research Fellows</h2></div>
+<p class="group-intro">PhD students at other universities whom I have mentored.</p>
+<ul class="people-list dim-list">
+<li class="person"><img class="person-photo" src="assets/people/mengmeng-lain.jpg" alt="Portrait of Mengmeng Li" width="72" height="84" loading="lazy"><div class="person-body"><h3><a href="https://mengmenglain.com/">Mengmeng Li</a></h3><p class="person-meta">EPFL, 2023–2026.</p><p class="person-meta">Incoming Assistant Professor, <a href="https://bschool.nus.edu.sg/analytics-operations/">Department of Analytics and Operations</a>, NUS Business School.</p><p class="person-status">Publishes as Mengmeng Lain</p><details class="joint" data-papers="robust-mdp"><summary>Joint papers</summary><ul></ul></details></div></li>
+<li class="person"><img class="person-photo" src="assets/people/buse-sen.jpg" alt="Portrait of Buse Şen" width="72" height="84" loading="lazy"><div class="person-body"><h3><a href="https://busesen.github.io/">Buse Şen</a></h3><p class="person-meta">EPFL, 2023–2026.</p><details class="joint" data-papers="multistage-cco"><summary>Joint papers</summary><ul></ul></details></div></li>
+<li class="person"><img class="person-photo" src="assets/people/minda-zhao.png" alt="Portrait of Minda Zhao" width="72" height="84" loading="lazy"><div class="person-body"><h3><a href="https://minda-zhao.github.io/Personal-Website/">Minda Zhao</a></h3><p class="person-meta">Georgia Tech, 2022–2024.</p><p class="person-status">On the 2026–27 job market</p><details class="joint" data-papers="landscape"><summary>Joint papers</summary><ul></ul></details></div></li>
+<li class="person"><img class="person-photo" src="assets/people/vinzenz-thoma.jpg" alt="Portrait of Vinzenz Thoma" width="72" height="84" loading="lazy"><div class="person-body"><h3><a href="https://vinzenzthoma.com/">Vinzenz Thoma</a></h3><p class="person-meta">ETH Zurich and University of Zurich, 2023–2024.</p><details class="joint" data-papers="cbrl"><summary>Joint papers</summary><ul></ul></details></div></li>
+<li class="person"><img class="person-photo" src="assets/people/yves-rychener.jpg" alt="Portrait of Yves Rychener" width="72" height="84" loading="lazy"><div class="person-body"><h3><a href="https://uk.linkedin.com/in/y-rychener">Yves Rychener</a></h3><p class="person-meta">EPFL, 2023–2025.</p><details class="joint" data-papers="fairness"><summary>Joint papers</summary><ul></ul></details></div></li>
+</ul></section>
+<section class="team-group" aria-labelledby="team-alumni"><div class="section-title"><h2 id="team-alumni">Bachelor/Master Alumni</h2></div>
+<ul class="alumni-list dim-list">
+<li><span class="alum-name"><a href="https://baiting0522.github.io/">Baiting Chen</a></span><span class="alum-meta">UCLA, 2025–2026</span><span class="alum-placement">First placement: PhD student at UCLA Statistics</span></li>
+<li><span class="alum-name">Yanbo Qiao</span><span class="alum-meta">Nankai University, 2025–2026</span><span class="alum-placement">First placement: PhD student at University of Wisconsin–Madison ISyE</span></li>
+<li><span class="alum-name">Filip Ilic</span><span class="alum-meta">ETH Zurich master’s thesis, 2025</span><span class="alum-placement">First placement: Employee at Psychiatrische Dienste Aargau AG (PDAG)</span></li>
+<li><span class="alum-name">Jie-Ming Li</span><span class="alum-meta">ETH Zurich master’s thesis, 2024</span><span class="alum-placement">First placement: Research Assistant at ETH Zurich</span></li>
+<li><span class="alum-name">Xiaoshuang Wang</span><span class="alum-meta">ETH Zurich master’s thesis, 2023</span><span class="alum-placement">First placement: PhD student at Georgia Tech ISyE</span></li>
+<li><span class="alum-name"><a href="https://liang137.github.io/">Liang Zhang</a></span><span class="alum-meta">ETH Zurich master’s thesis, 2021</span><span class="alum-placement">First placement: PhD student at ETH Zurich Computer Science</span></li>
+</ul></section>
+</div>
     </div>
     <!-- Teaching (teaching.html) -->
     <div class="view" id="teaching" data-title="Teaching | Yifan Hu">
-    <div class="page-hero shell"><h1>Teaching</h1><p>Graduate courses in regression analysis, data mining, and optimization for data science at Rutgers University.</p></div>
-    <div class="shell page-content teaching-content">
-      <div class="content-heading"><h2>Fall 2026</h2></div>
-      <div class="teaching-grid">
-        <article class="teaching-card">
-          <p class="course-term">16:960:563</p>
-          <h3>Regression Analysis</h3>
-          <p>A rigorous introduction to regression theory and practice, with connections to modern machine learning.</p>
-          <a class="section-link" href="#course-regression-analysis">Course details</a>
-        </article>
-        <article class="teaching-card">
-          <p class="course-term">16:960:588</p>
-          <h3>Data Mining</h3>
-          <p>Probabilistic foundations of modern data mining, from uncertainty quantification to generative and representation learning.</p>
-          <a class="section-link" href="#course-data-mining">Course details</a>
-        </article>
-      </div>
-      <div class="content-heading"><h2>Spring 2026</h2></div>
-      <div class="teaching-grid">
-        <article class="teaching-card">
-          <p class="course-term">16:960:690:01 / 16:954:694:02</p>
-          <h3>Optimization for Data Science</h3>
-          <p>Convex and nonconvex optimization, stochastic algorithms, and applications across statistics, machine learning, and data science.</p>
-          <a class="section-link" href="#course-optimization-for-data-science">Course details</a>
-        </article>
-      </div>
-    </div>
-  
+<div class="page-hero shell"><h1>Teaching</h1><p>Graduate courses in regression analysis, data mining, and optimization for data science at Rutgers University.</p></div>
+<div class="shell page-content">
+<section class="dated-group" aria-label="Fall 2026"><p class="dated-label">Fall 2026</p>
+<ol class="course-list dim-list">
+<li class="course-item"><p class="course-code">16:960:563</p><h3><a href="#course-regression-analysis">Regression Analysis</a></h3><p>A rigorous introduction to regression theory and practice, with connections to modern machine learning.</p></li>
+<li class="course-item"><p class="course-code">16:960:588</p><h3><a href="#course-data-mining">Data Mining</a></h3><p>Probabilistic foundations of modern data mining, from uncertainty quantification to generative and representation learning.</p></li>
+</ol></section>
+<section class="dated-group" aria-label="Spring 2026"><p class="dated-label">Spring 2026</p>
+<ol class="course-list dim-list">
+<li class="course-item"><p class="course-code">16:960:690:01 / 16:954:694:02</p><h3><a href="#course-optimization-for-data-science">Optimization for Data Science</a></h3><p>Convex and nonconvex optimization, stochastic algorithms, and applications across statistics, machine learning, and data science.</p></li>
+</ol></section>
+</div>
     </div>
     <!-- Regression Analysis (course-regression-analysis.html) -->
     <div class="view" id="course-regression-analysis" data-title="Regression Analysis | Yifan Hu" data-nav="teaching">
-  <div class="page-hero shell"><h1>Regression Analysis</h1><p>16:960:563 · Rutgers University · Fall 2026</p></div>
-  <div class="shell page-content"><div class="course-detail prose">
-    <p class="course-intro">A rigorous graduate introduction to regression analysis that develops statistical understanding alongside practical modeling skills.</p>
-    <h2>Course Overview</h2>
-    <p>The course covers the foundations of regression and shows how classical statistical ideas continue to inform modern machine learning and data science. Students looking for a more systematic treatment of advanced machine learning can also take <a href="#course-data-mining">Data Mining</a>.</p>
-    <h2>Assessment</h2>
-    <ul><li>Midterm examination: 30%.</li><li>Final examination: 40%.</li><li>Course project: 30%.</li><li>Homework: up to 25% bonus credit.</li></ul>
-    <p>Both examinations begin with a two-hour closed-book written portion. A one-hour problem-solving portion follows, in which students may use LLM tools. Homework is the recommended preparation for the examinations.</p>
-    <h2>Course Project</h2>
-    <p>Groups of up to three students may analyze a real-world dataset with regression and related statistical models, or pursue a more theoretical open problem. The main deliverable is a poster presentation explaining the question, methods, findings, and conclusions. Each group member should contribute and participate in the presentation.</p>
-    <p>Students may use LLM tools for learning, homework, and the project. Students remain responsible for understanding their work and must disclose tool use in the project.</p>
-    <p class="course-back"><a class="section-link" href="#teaching">← All Courses</a></p>
-  </div></div>
+<div class="page-hero shell"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="#teaching">Teaching</a><span class="breadcrumb-sep" aria-hidden="true">/</span><span aria-current="page">Regression Analysis</span></nav><h1>Regression Analysis</h1><p>16:960:563, Rutgers University, Fall 2026</p></div>
+<div class="shell page-content"><div class="course-detail prose">
+<p class="course-intro">A rigorous graduate introduction to regression analysis that develops statistical understanding alongside practical modeling skills.</p>
+
+<h2>Overview</h2>
+<p>The course covers the foundations of regression and shows how classical statistical ideas continue to inform modern machine learning and data science. Students looking for a more systematic treatment of advanced machine learning can also take <a href="#course-data-mining">Data Mining</a>.</p>
+<h2>Course Information</h2>
+<ul><li>Course number 16:960:563, Fall 2026.</li><li>Students may use LLM tools for learning, homework, and the project. Students remain responsible for understanding their work and must disclose tool use in the project.</li></ul>
+<h2>Assessment</h2>
+<ul><li>Midterm examination: 30%.</li><li>Final examination: 40%.</li><li>Course project: 30%.</li><li>Homework: up to 25% bonus credit.</li></ul>
+<p>Both examinations begin with a two-hour closed-book written portion. A one-hour problem-solving portion follows, in which students may use LLM tools. Homework is the recommended preparation for the examinations.</p>
+<h2>Course Project</h2>
+<p>Groups of up to three students may analyze a real-world dataset with regression and related statistical models, or pursue a more theoretical open problem. The main deliverable is a poster presentation explaining the question, methods, findings, and conclusions. Each group member should contribute and participate in the presentation.</p>
+<p class="course-back"><a class="text-link" href="#teaching">Back to all courses</a></p>
+</div></div>
     </div>
     <!-- Data Mining (course-data-mining.html) -->
     <div class="view" id="course-data-mining" data-title="Data Mining | Yifan Hu" data-nav="teaching">
-  <div class="page-hero shell"><h1>Data Mining</h1><p>16:960:588 · Rutgers University · Fall 2026</p></div>
-  <div class="shell page-content"><div class="course-detail prose">
-    <p class="course-intro">An introduction to modern machine learning and data mining, grounded in the probabilistic methods behind contemporary AI.</p>
-    <h2>Course Focus</h2>
-    <p>Students study probabilistic modeling, uncertainty quantification, deep learning, generative models, and representation learning. The course connects mathematical and statistical principles to generative AI, multimodal learning, and foundation models. It also develops critical, effective use of AI tools in problem solving.</p>
-    <h2>Assessment</h2>
-    <ul><li>Midterm examination: 40%.</li><li>Course project: 60%.</li><li>Bonus homework: up to 20%.</li></ul>
-    <p>The October 19 midterm starts with a two-hour closed-book written examination. A one-hour LLM-supported problem-solving portion follows, allowing students to revisit unsolved questions and tackle new ones. The course requires LLM use. Students may not use LLMs in the closed-book portion, may use them in the final hour, and must disclose every use.</p>
-    <h2>Course Project</h2>
-    <p>Teams of up to four use modern AI tools for a substantial technical project, such as investigating a research question or building a data-to-decisions pipeline. Evaluation emphasizes understanding the problem, identifying obstacles, and reaching concrete milestones rather than fully solving the question. The final written deliverable is a technical blog post, with project presentations at the end of the term.</p>
-    <p>Bonus homework offers challenging questions for students to explore with any suitable methods.</p>
-    <h2>Tentative Weekly Outline</h2>
-    <p>The first lecture is Tuesday, September 8, using the Monday class schedule. Subsequent meetings are on Mondays.</p>
-    <div class="course-table-wrap"><table class="course-table"><thead><tr><th>Date</th><th>Topic</th></tr></thead><tbody>
-      <tr><td>Tue, Sep 8</td><td>Modern machine learning and probabilistic AI; Bayesian linear regression</td></tr>
-      <tr><td>Sep 14</td><td>Gaussian processes</td></tr>
-      <tr><td>Sep 21</td><td>Bayesian optimization</td></tr>
-      <tr><td>Sep 28</td><td>Variational inference</td></tr>
-      <tr><td>Oct 5</td><td>Bayesian deep learning</td></tr>
-      <tr><td>Oct 12</td><td>Active learning and uncertainty quantification</td></tr>
-      <tr><td>Oct 19</td><td>Midterm: two hours closed-book, followed by one hour of LLM-supported problem solving</td></tr>
-      <tr><td>Oct 26</td><td>Hands-on tutorial: LLMs for problem solving</td></tr>
-      <tr><td>Nov 2</td><td>Latent-variable generative models, VAEs, and diffusion</td></tr>
-      <tr><td>Nov 9</td><td>Representation learning I: embeddings and autoencoders</td></tr>
-      <tr><td>Nov 16</td><td>Representation learning II: self-supervised and predictive methods</td></tr>
-      <tr><td>Nov 23</td><td>Contrastive learning, negative sampling, and current methods</td></tr>
-      <tr><td>Nov 30</td><td>Multimodal representation learning and foundation models</td></tr>
-      <tr><td>Dec 7</td><td>Project presentations and posters</td></tr>
-    </tbody></table></div>
-    <p class="course-back"><a class="section-link" href="#teaching">← All Courses</a></p>
-  </div></div>
+<div class="page-hero shell"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="#teaching">Teaching</a><span class="breadcrumb-sep" aria-hidden="true">/</span><span aria-current="page">Data Mining</span></nav><h1>Data Mining</h1><p>16:960:588, Rutgers University, Fall 2026</p></div>
+<div class="shell page-content"><div class="course-detail prose">
+<p class="course-intro">An introduction to modern machine learning and data mining, grounded in the probabilistic methods behind contemporary AI.</p>
+
+<h2>Overview</h2>
+<p>Students study probabilistic modeling, uncertainty quantification, deep learning, generative models, and representation learning. The course connects mathematical and statistical principles to generative AI, multimodal learning, and foundation models. It also develops critical, effective use of AI tools in problem solving.</p>
+<h2>Course Information</h2>
+<ul><li>Course number 16:960:588, Fall 2026.</li><li>The first lecture is Tuesday, September 8, using the Monday class schedule. Later meetings are on Mondays.</li><li>The course requires LLM use. Students may not use LLMs in the closed-book portion of the midterm, may use them in its final hour, and must disclose every use.</li></ul>
+<h2>Assessment</h2>
+<ul><li>Midterm examination: 40%.</li><li>Course project: 60%.</li><li>Bonus homework: up to 20%.</li></ul>
+<p>The October 19 midterm starts with a two-hour closed-book written examination. A one-hour LLM-supported problem-solving portion follows, allowing students to revisit unsolved questions and tackle new ones. Bonus homework offers challenging questions for students to explore with any suitable methods.</p>
+<h2>Course Project</h2>
+<p>Teams of up to four use modern AI tools for a substantial technical project, such as investigating a research question or building a data-to-decisions pipeline. Evaluation emphasizes understanding the problem, identifying obstacles, and reaching concrete milestones rather than fully solving the question. The final written deliverable is a technical blog post, with project presentations at the end of the term.</p>
+<h2>Weekly Outline</h2>
+<div class="course-table-wrap"><table class="course-table"><thead><tr><th scope="col">Week / Date</th><th scope="col">Topic</th></tr></thead><tbody>
+<tr><td><span class="week-no">1</span>Tue, Sep 8</td><td>Modern machine learning and probabilistic AI; Bayesian linear regression</td></tr>
+<tr><td><span class="week-no">2</span>Sep 14</td><td>Gaussian processes</td></tr>
+<tr><td><span class="week-no">3</span>Sep 21</td><td>Bayesian optimization</td></tr>
+<tr><td><span class="week-no">4</span>Sep 28</td><td>Variational inference</td></tr>
+<tr><td><span class="week-no">5</span>Oct 5</td><td>Bayesian deep learning</td></tr>
+<tr><td><span class="week-no">6</span>Oct 12</td><td>Active learning and uncertainty quantification</td></tr>
+<tr><td><span class="week-no">7</span>Oct 19</td><td>Midterm: two hours closed-book, followed by one hour of LLM-supported problem solving</td></tr>
+<tr><td><span class="week-no">8</span>Oct 26</td><td>Hands-on tutorial: LLMs for problem solving</td></tr>
+<tr><td><span class="week-no">9</span>Nov 2</td><td>Latent-variable generative models, VAEs, and diffusion</td></tr>
+<tr><td><span class="week-no">10</span>Nov 9</td><td>Representation learning I: embeddings and autoencoders</td></tr>
+<tr><td><span class="week-no">11</span>Nov 16</td><td>Representation learning II: self-supervised and predictive methods</td></tr>
+<tr><td><span class="week-no">12</span>Nov 23</td><td>Contrastive learning, negative sampling, and current methods</td></tr>
+<tr><td><span class="week-no">13</span>Nov 30</td><td>Multimodal representation learning and foundation models</td></tr>
+<tr><td><span class="week-no">14</span>Dec 7</td><td>Project presentations and posters</td></tr>
+</tbody></table></div>
+<p class="course-back"><a class="text-link" href="#teaching">Back to all courses</a></p>
+</div></div>
     </div>
     <!-- Optimization for Data Science (course-optimization-for-data-science.html) -->
     <div class="view" id="course-optimization-for-data-science" data-title="Optimization for Data Science | Yifan Hu" data-nav="teaching">
-  <div class="page-hero shell"><h1>Optimization for Data Science</h1><p>16:960:690:01 / 16:954:694:02 · Rutgers University · Spring 2026</p></div>
-  <div class="shell page-content"><div class="course-detail prose">
-    <p class="course-intro">An in-depth graduate course on classical and modern optimization methods for statistics, machine learning, and data science.</p>
-    <h2>Course Overview</h2>
-    <p>The course begins with optimization models for learning from data and the theory of convex optimization. It then studies stochastic gradient methods, modern nonconvex optimization, and optimizers used in deep learning and reinforcement learning. Applications include statistical modeling, causal learning, robust optimization, and generative systems.</p>
-    <p>The course emphasizes modeling intuition, algorithm design, mathematical analysis, performance guarantees, and the limits of each method. Students learn to choose and assess optimization approaches for different applications.</p>
-    <h2>Course Information</h2>
-    <ul><li>Cross-listed as 16:960:690:01 and 16:954:694:02.</li><li>Thursdays, 12:10–3:10 p.m., PH-111.</li><li>Prerequisites: solid analysis and linear algebra, familiarity with algorithms and computational complexity, and comfort with mathematical proofs.</li></ul>
-    <h2>Assessment and Project</h2>
-    <p>One quiz contributes 20% of the grade and the course project contributes 80%. Five optional take-home questions can each add up to 5% bonus credit.</p>
-    <p>Students may work alone or in a group of two or three. Projects may develop an optimization algorithm, analyze one theoretically, or implement methods for an application. Students may select an instructor-provided topic or propose their own after discussion with the course team.</p>
-    <h2>Tentative Weekly Outline</h2>
-    <div class="course-table-wrap"><table class="course-table"><thead><tr><th>Week / Date</th><th>Topic</th></tr></thead><tbody>
-      <tr><td>1 · Jan 22</td><td>Optimization models, examples, and constrained versus unconstrained problems</td></tr>
-      <tr><td>2 · Jan 29</td><td>Convexity: sets, functions, strong convexity, smoothness, and geometry</td></tr>
-      <tr><td>3 · Feb 5</td><td>Stochastic optimization, empirical risk minimization, stability, and generalization</td></tr>
-      <tr><td>4 · Feb 12</td><td>Stochastic gradient descent: convergence, sample complexity, stability, and implementation</td></tr>
-      <tr><td>5 · Feb 19</td><td>Coordinate descent and Frank–Wolfe methods</td></tr>
-      <tr><td>6 · Feb 26</td><td>Mirror descent, Bregman divergence, nonsmoothness, and hidden convexity</td></tr>
-      <tr><td>7 · Mar 5</td><td>Deep-learning optimizers and variance-reduced gradients: Adam-mini, SARAH, SPIDER, STORM, and PAGE</td></tr>
-      <tr><td>8 · Mar 12</td><td>Matrix optimizers, including Muon variants</td></tr>
-      <tr><td>9 · Mar 19</td><td>Spring break</td></tr>
-      <tr><td>10 · Mar 26</td><td>Nonconvex optimization landscapes and convergence to stationary points</td></tr>
-      <tr><td>11 · Apr 2</td><td>Stochastic minimax, bilevel, and contextual optimization; biased gradients</td></tr>
-      <tr><td>12 · Apr 9</td><td>Distributionally robust optimization, dual formulations, computation, and generalization</td></tr>
-      <tr><td>13 · Apr 16</td><td>Causal learning as optimization: invariance, instrumental variables, and DAG learning</td></tr>
-      <tr><td>14 · Apr 23</td><td>Policy optimization in reinforcement learning and function approximation</td></tr>
-      <tr><td>15 · Apr 30</td><td>Variational inference, reinforcement learning from human feedback, and fine-tuning</td></tr>
-    </tbody></table></div>
-    <h2>Reading Material</h2>
-    <ul><li><a href="https://github.com/epfml/OptML_course/tree/main/lecture_notes">Optimization course lecture notes</a>, by Zebang Shen, Niao He, Bernd Gärtner, and Martin Jaggi.</li><li><a href="https://stanford.edu/~boyd/cvxbook/">Convex Optimization</a>, by Stephen Boyd and Lieven Vandenberghe.</li><li><a href="https://arxiv.org/abs/1405.4980">Convex Optimization: Algorithms and Complexity</a>, by Sébastien Bubeck.</li><li><a href="https://doi.org/10.1017/9781108627771">High-Dimensional Statistics</a>, by Martin J. Wainwright.</li><li><a href="https://arxiv.org/abs/1606.04838">Optimization Methods for Large-Scale Machine Learning</a>, by Léon Bottou, Frank E. Curtis, and Jorge Nocedal.</li></ul>
-    <p class="course-back"><a class="section-link" href="#teaching">← All Courses</a></p>
-  </div></div>
+<div class="page-hero shell"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="#teaching">Teaching</a><span class="breadcrumb-sep" aria-hidden="true">/</span><span aria-current="page">Optimization for Data Science</span></nav><h1>Optimization for Data Science</h1><p>16:960:690:01 / 16:954:694:02, Rutgers University, Spring 2026</p></div>
+<div class="shell page-content"><div class="course-detail prose">
+<p class="course-intro">An in-depth graduate course on classical and modern optimization methods for statistics, machine learning, and data science.</p>
+
+<h2>Overview</h2>
+<p>The course begins with optimization models for learning from data and the theory of convex optimization. It then studies stochastic gradient methods, modern nonconvex optimization, and optimizers used in deep learning and reinforcement learning. Applications include statistical modeling, causal learning, robust optimization, and generative systems.</p>
+<p>The course emphasizes modeling intuition, algorithm design, mathematical analysis, performance guarantees, and the limits of each method. Students learn to choose and assess optimization approaches for different applications.</p>
+<h2>Course Information</h2>
+<ul><li>Cross-listed as 16:960:690:01 and 16:954:694:02, Spring 2026.</li><li>Thursdays, 12:10–3:10 p.m., PH-111.</li><li>Prerequisites: solid analysis and linear algebra, familiarity with algorithms and computational complexity, and comfort with mathematical proofs.</li></ul>
+<h2>Assessment</h2>
+<ul><li>Quiz: 20%.</li><li>Course project: 80%.</li><li>Five optional take-home questions: up to 5% bonus credit each.</li></ul>
+<h2>Course Project</h2>
+<p>Students may work alone or in a group of two or three. Projects may develop an optimization algorithm, analyze one theoretically, or implement methods for an application. Students may select an instructor-provided topic or propose their own after discussion with the course team.</p>
+<h2>Weekly Outline</h2>
+<div class="course-table-wrap"><table class="course-table"><thead><tr><th scope="col">Week / Date</th><th scope="col">Topic</th></tr></thead><tbody>
+<tr><td><span class="week-no">1</span>Jan 22</td><td>Optimization models, examples, and constrained versus unconstrained problems</td></tr>
+<tr><td><span class="week-no">2</span>Jan 29</td><td>Convexity: sets, functions, strong convexity, smoothness, and geometry</td></tr>
+<tr><td><span class="week-no">3</span>Feb 5</td><td>Stochastic optimization, empirical risk minimization, stability, and generalization</td></tr>
+<tr><td><span class="week-no">4</span>Feb 12</td><td>Stochastic gradient descent: convergence, sample complexity, stability, and implementation</td></tr>
+<tr><td><span class="week-no">5</span>Feb 19</td><td>Coordinate descent and Frank–Wolfe methods</td></tr>
+<tr><td><span class="week-no">6</span>Feb 26</td><td>Mirror descent, Bregman divergence, nonsmoothness, and hidden convexity</td></tr>
+<tr><td><span class="week-no">7</span>Mar 5</td><td>Deep-learning optimizers and variance-reduced gradients: Adam-mini, SARAH, SPIDER, STORM, and PAGE</td></tr>
+<tr><td><span class="week-no">8</span>Mar 12</td><td>Matrix optimizers, including Muon variants</td></tr>
+<tr><td><span class="week-no">9</span>Mar 19</td><td>Spring break</td></tr>
+<tr><td><span class="week-no">10</span>Mar 26</td><td>Nonconvex optimization landscapes and convergence to stationary points</td></tr>
+<tr><td><span class="week-no">11</span>Apr 2</td><td>Stochastic minimax, bilevel, and contextual optimization; biased gradients</td></tr>
+<tr><td><span class="week-no">12</span>Apr 9</td><td>Distributionally robust optimization, dual formulations, computation, and generalization</td></tr>
+<tr><td><span class="week-no">13</span>Apr 16</td><td>Causal learning as optimization: invariance, instrumental variables, and DAG learning</td></tr>
+<tr><td><span class="week-no">14</span>Apr 23</td><td>Policy optimization in reinforcement learning and function approximation</td></tr>
+<tr><td><span class="week-no">15</span>Apr 30</td><td>Variational inference, reinforcement learning from human feedback, and fine-tuning</td></tr>
+</tbody></table></div>
+<h2>Reading Material</h2>
+<ul><li><a href="https://github.com/epfml/OptML_course/tree/main/lecture_notes">Optimization course lecture notes</a>, by Zebang Shen, Niao He, Bernd Gärtner, and Martin Jaggi.</li><li><a href="https://stanford.edu/~boyd/cvxbook/">Convex Optimization</a>, by Stephen Boyd and Lieven Vandenberghe.</li><li><a href="https://arxiv.org/abs/1405.4980">Convex Optimization: Algorithms and Complexity</a>, by Sébastien Bubeck.</li><li><a href="https://doi.org/10.1017/9781108627771">High-Dimensional Statistics</a>, by Martin J. Wainwright.</li><li><a href="https://arxiv.org/abs/1606.04838">Optimization Methods for Large-Scale Machine Learning</a>, by Léon Bottou, Frank E. Curtis, and Jorge Nocedal.</li></ul>
+<p class="course-back"><a class="text-link" href="#teaching">Back to all courses</a></p>
+</div></div>
     </div>
-    <!-- Talks &amp; Slides (talks.html) -->
-    <div class="view" id="talks" data-title="Talks &amp; Slides | Yifan Hu">
-<div class="page-hero shell"><h1>Talks &amp; Slides</h1><p>Selected presentations on decision making, optimization, reinforcement learning, and causality.</p></div><div class="shell page-content"><div class="content-heading"><h2>Selected Invited Talks &amp; Conference Presentations</h2></div><div class="talk-list">
-<article class="talk"><span class="talk-year">2026</span><div><h3>Pareto Frontier of LLM Test-Time Compute: Adaptive Rollouts and Voting Under Token Budgets</h3><p>ICSDS (December 2026); NeurIPS 2026 in Paris (December 2026); INFORMS Annual Meeting (November 2026).</p></div><a href="https://optimization-online.org/wp-content/uploads/2026/10/PRICE-arXiv-Version.pdf">Paper</a></article>
-<article class="talk"><span class="talk-year">2026</span><div><h3>Landscape of Policy Optimization for Finite Horizon MDPs With General State and Action</h3><p>SIAM Conference on Optimization (June 2026).</p></div><a href="https://arxiv.org/abs/2409.17138">Paper</a></article>
-<article class="talk"><span class="talk-year">2025–26</span><div><h3>Contextual Bilevel Reinforcement Learning for Incentive Alignment</h3><p>Isaac Newton Institute for Mathematical Sciences, University of Cambridge (November 2025); Rutgers ISE seminar (2025–26). · <a href="https://www.newton.ac.uk/seminar/48891/">Talk recording</a></p></div><a href="https://drive.google.com/file/d/1bW8SP05s3YLHB_Ldx1ehdKgzzBMOmXQp/view">Slides</a></article>
-<article class="talk"><span class="talk-year">2025–26</span><div><h3>Causal Invariance Learning via Efficient Nonconvex Optimization</h3><p>Contextual Stochastic Optimization workshop, Banff International Research Station (February 2026); ICSDS (December 2025); UT Dallas Statistics seminar (2025–26); Joint Conference on Statistics and Data Science (July 2025). · <a href="https://www.birs.ca/events/2026/5-day-workshops/26w5614/videos/watch/202602270850-Hu.html">Talk recording</a></p></div><a href="https://drive.google.com/file/d/1moHPF48Y0EBHkw26vno6JyXnRDL9ByfA/view">Slides</a></article>
-<article class="talk"><span class="talk-year">2025–26</span><div><h3>Approximation Methods for Multistage Stochastic Programming</h3><p>INFORMS Annual Meeting (October 2025); ICSP and ICCOPT (July 2025). Related multistage optimization presentation at the SIAM Conference on Optimization (2026).</p></div></article>
-<article class="talk"><span class="talk-year">2024–25</span><div><h3>Global Optimality for Nonconvex Optimization in Operations, Learning, and Causality</h3><p>Queens College, CUNY (November 2025); Rutgers MSIS, University of Minnesota, and UNC–Chapel Hill (February 2025); Rutgers Statistics (October 2024).</p></div><a href="https://drive.google.com/file/d/1JLQworjhB5Gu-aOjNd-q7lvaj1gVd787/view">Slides</a></article>
-<article class="talk"><span class="talk-year">2023–25</span><div><h3>Contextual Stochastic Bilevel Optimization</h3><p>Rutgers Statistics (January 2025); Cornell ORIE Young Researchers Workshop and Rutgers MSIS (October 2024); INFORMS (2023–24); ISMP (July 2024); INFORMS Optimization Society (March 2024); ICSP (July 2023); SIAM Conference on Optimization (May 2023).</p></div><a href="https://drive.google.com/file/d/1729gi0WbZVRC34wkuj974j08zJL-pzKy/view">Slides</a></article>
-<article class="talk"><span class="talk-year">2022–24</span><div><h3>Global Convergence via Hidden Convexity in Network Revenue Management</h3><p>Frankfurt School and University of Sydney (November 2023); University of Zurich (May 2023); MIT (September 2022); EPFL (March 2022). German Operations Research Conference (September 2024); Swiss OR Day (June 2023); INFORMS and ICCOPT (2022).</p></div><a href="https://drive.google.com/file/d/1p0PubXCHPttr5IS55d5uLT7e--WRet-L/view">Slides</a></article>
-<article class="talk"><span class="talk-year">2024</span><div><h3>Summary of SGD and Biased Gradient Methods</h3><p>Guest lectures · Rutgers Department of Statistics</p></div><a href="https://drive.google.com/file/d/10DDCPmjYOYGINY0mpZ7OoqGfzBFwaUpj/view?usp=sharing">Slides</a></article>
-<article class="talk"><span class="talk-year">2024</span><div><h3>Stochastic Optimization Under Hidden Convexity</h3><p>25th International Symposium on Mathematical Programming</p></div><a href="https://drive.google.com/file/d/1IhNqMVBZf35TSFdMbgN-hRfg325hgZEi/view?usp=sharing">Slides</a></article>
-<article class="talk"><span class="talk-year">2022</span><div><h3>Generalization Bounds of Nonconvex-(Strongly)-Concave Stochastic Minimax Optimization</h3><p>EPFL CIS Poster NeurIPS event</p></div><a href="https://drive.google.com/file/d/1RQa1woIl18-g7W51rhalUnlaXopBgem_/view?usp=sharing">Slides</a></article>
-<article class="talk"><span class="talk-year">2021</span><div><h3>On the Bias-Variance-Cost Tradeoff of Gradient Methods for Stochastic Optimization With Biased Oracles</h3><p>NeurIPS, ETH Zurich, INFORMS</p></div><a href="https://drive.google.com/file/d/1iIXPoB-D4R1mY4a5L0Wj3zpgd5CTK1Br/view?usp=sharing">Slides</a></article>
-</div><div class="content-heading"><h2>Conference Posters</h2></div><div class="talk-list"><article class="talk"><span class="talk-year"></span><div><h3>Contextual Stochastic Bilevel Optimization</h3></div><a href="https://drive.google.com/file/d/137Z_X_7PR0rgXHWcouRgQzZMWivnI8Ja/view?usp=sharing">View</a></article><article class="talk"><span class="talk-year"></span><div><h3>Stochastic Bilevel Optimization With Lower-Level Contextual Markov Decision Processes</h3></div><a href="https://drive.google.com/file/d/1087ViFE1xFlYhFbPwCFClexMjOPziyJJ/view?usp=drive_link">View</a></article></div></div>
+    <!-- Talks (talks.html) -->
+    <div class="view" id="talks" data-title="Talks | Yifan Hu">
+<div class="page-hero shell"><h1>Talks</h1><p>Invited talks and conference presentations on decision making, optimization, reinforcement learning, and causality, with slides and recordings where available.</p></div>
+<div class="shell page-content">
+<div class="talk-list" id="talk-list"></div>
+<section class="posters" aria-labelledby="posters-title"><div class="section-title"><h2 id="posters-title">Conference Posters</h2></div><ul class="poster-list dim-list" id="poster-list"></ul></section>
+</div>
     </div>
     <!-- About (about.html) -->
     <div class="view" id="about" data-title="About | Yifan Hu">
-<div class="page-hero shell"><h1>About</h1><p>Biography, awards, and service to the research community.</p></div><div class="shell page-content"><div class="about-layout"><div class="about-portrait"><img src="assets/yifan-hu.jpg" width="923" height="713" alt="Portrait of Yifan Hu"></div><div class="prose about-copy"><h2>Biography</h2><p>Yifan Hu is an Assistant Professor at Rutgers University in New Brunswick, New Jersey. His research spans optimization, learning, operations research, and statistics, with a focus on decision making under uncertainty. He develops models and simple methods with provable guarantees.</p><p>Before joining Rutgers, he was a postdoctoral researcher at EPFL and ETH Zurich. He earned his PhD in Operations Research from the University of Illinois Urbana-Champaign and a bachelor's degree in mathematics from Nankai University.</p><p>Outside research, he enjoys skiing, swimming, hiking, and tennis.</p><p><a class="section-link" href="#research">Research</a> &nbsp; <a class="section-link" href="#publications">Publications</a></p></div></div><section class="about-service prose" id="awards-services">
-<h2>Honors &amp; Awards</h2><ul><li>Mathematical Programming Meritorious Service Award, 2025.</li><li>Cornell ORIE Young Researcher oral presentation, 2024.</li><li>William A. Chittenden II Award, Grainger College of Engineering, UIUC, 2022.</li><li>Yee Memorial Fund Fellowship, Grainger College of Engineering, UIUC, 2020–2021.</li><li>Best Presentation Award, Decision, Control and Optimization session, 15th CSL Student Conference, 2020.</li></ul>
-<h2>Workshop &amp; Session Organization</h2><p>Co-organizer of <a href="https://sites.google.com/view/ot-opt-2026/workshop">Computational Optimization Meets Gradient Flows and Optimal Transport</a>, Les Diablerets, Switzerland, May 24–29, 2026, with Niao He, Daniel Kuhn, and Jia-Jie Zhu.</p><p>Session organizer at these meetings:</p><ul><li>SIAM Conference on Optimization, 2023 and 2026.</li><li>INFORMS Annual Meeting, 2022–2025.</li><li>International Conference on Stochastic Programming, 2023 and 2025.</li><li>International Conference on Continuous Optimization, 2025.</li><li>INFORMS Optimization Society Conference, 2024.</li><li>CSL Student Conference, UIUC, 2021.</li></ul>
-<h2>Conference Area Chair</h2><p>ICLR (2025–2027) and ICML (2026–2027).</p>
-<h2>Journal Reviewing</h2><ul>
-<li>Operations Research; Management Science; Manufacturing &amp; Service Operations Management.</li>
-<li>Mathematical Programming; SIAM Journal on Optimization; Mathematics of Operations Research.</li>
-<li>Journal of Machine Learning Research; Journal of the American Statistical Association; Journal of the Royal Statistical Society: Series B.</li>
-<li>Journal of Optimization Theory and Applications; IEEE Transactions on Signal Processing; IEEE Journal on Selected Areas in Information Theory.</li>
-<li>Optimization Methods and Software; Optimization Letters.</li>
-</ul>
-<h2>Conference Reviewing</h2><p>NeurIPS (2021–2025); AISTATS (2022–2024); ICML (2022, 2024); ICLR (2024); L4DC (2023).</p>
-</section></div>
+<div class="page-hero shell"><h1>About</h1><p>Biography, awards, and service to the research community.</p></div>
+<div class="shell page-content"><div class="rail-layout">
+<div class="rail"><nav class="rail-nav toc js-spy" aria-label="On this page"><a href="#biography">Biography</a><a href="#awards-services">Honors &amp; Awards</a><a href="#organization">Organization</a><a href="#reviewing">Reviewing</a></nav></div>
+<div class="rail-body">
+<section class="about-section" id="biography" aria-labelledby="biography-title">
+<div class="section-title"><h2 id="biography-title">Biography</h2><button class="text-button" type="button" data-copy="#bio-text" data-copied="Short bio copied">Copy short bio</button></div>
+<div class="bio-layout"><div class="prose"><div id="bio-text"><p>Yifan Hu is an Assistant Professor at Rutgers University in New Brunswick, New Jersey. His research spans optimization, learning, operations research, and statistics, with a focus on decision making under uncertainty. He develops models and simple methods with provable guarantees.</p><p>Before joining Rutgers, he was a postdoctoral researcher at EPFL and ETH Zurich. He earned his PhD in Operations Research from the University of Illinois Urbana-Champaign and a bachelor’s degree in mathematics from Nankai University.</p></div><p>Outside research, he enjoys skiing, swimming, hiking, and tennis.</p><p class="link-row"><a class="text-link" href="#research">Research</a><a class="text-link" href="#publications">Publications</a></p></div>
+<div class="about-portrait"><img src="assets/yifan-hu.jpg" width="923" height="713" alt="Portrait of Yifan Hu" loading="lazy"></div></div>
+</section>
+<section class="about-section prose" id="awards-services" aria-labelledby="awards-title">
+<div class="section-title"><h2 id="awards-title">Honors &amp; Awards</h2></div>
+<ul class="rule-list"><li>Mathematical Programming Meritorious Service Award, 2025.</li><li>Cornell ORIE Young Researcher oral presentation, 2024.</li><li>William A. Chittenden II Award, Grainger College of Engineering, UIUC, 2022.</li><li>Yee Memorial Fund Fellowship, Grainger College of Engineering, UIUC, 2020–2021.</li><li>Best Presentation Award, Decision, Control and Optimization session, 15th CSL Student Conference, 2020.</li></ul>
+</section>
+<section class="about-section prose" id="organization" aria-labelledby="organization-title">
+<div class="section-title"><h2 id="organization-title">Organization</h2></div>
+<h3>Workshops</h3>
+<p>Co-organizer of <a href="https://sites.google.com/view/ot-opt-2026/workshop">Computational Optimization Meets Gradient Flows and Optimal Transport</a>, Les Diablerets, Switzerland, May 24–29, 2026, with Niao He, Daniel Kuhn, and Jia-Jie Zhu.</p>
+<h3>Conference sessions</h3>
+<ul class="rule-list"><li>SIAM Conference on Optimization, 2023 and 2026.</li><li>INFORMS Annual Meeting, 2022–2025.</li><li>International Conference on Stochastic Programming, 2023 and 2025.</li><li>International Conference on Continuous Optimization, 2025.</li><li>INFORMS Optimization Society Conference, 2024.</li><li>CSL Student Conference, UIUC, 2021.</li></ul>
+</section>
+<section class="about-section prose" id="reviewing" aria-labelledby="reviewing-title">
+<div class="section-title"><h2 id="reviewing-title">Reviewing</h2></div>
+<h3>Conference area chair</h3>
+<p>ICLR (2025–2027) and ICML (2026–2027).</p>
+<h3>Journals</h3>
+<ul class="rule-list"><li>Operations Research; Management Science; Manufacturing &amp; Service Operations Management.</li><li>Mathematical Programming; SIAM Journal on Optimization; Mathematics of Operations Research.</li><li>Journal of Machine Learning Research; Journal of the American Statistical Association; Journal of the Royal Statistical Society: Series B.</li><li>Journal of Optimization Theory and Applications; IEEE Transactions on Signal Processing; IEEE Journal on Selected Areas in Information Theory.</li><li>Optimization Methods and Software; Optimization Letters.</li></ul>
+<h3>Conferences</h3>
+<p>NeurIPS (2021–2025); AISTATS (2022–2024); ICML (2022, 2024); ICLR (2024); L4DC (2023).</p>
+</section>
+</div></div></div>
     </div>
     <!-- Blog (blog.html) -->
     <div class="view" id="blog" data-title="Blog | Yifan Hu">
-<div class="page-hero shell"><h1>Blog</h1><p>Expository writing on optimization and learning.</p></div>
-<div class="shell page-content"><div class="blog-list"><article class="blog-card">
-  <div class="blog-meta"><span>ICLR Blogposts</span><time datetime="2025">2025</time></div>
-  <div><h3><a href="https://opt-eng-ana.github.io/blog/2025/opt-summary/">Avoid Overclaims — Summary of Complexity Bounds for Algorithms in Minimization and Minimax Optimization</a></h3>
-  <p class="blog-authors">Siqi Zhang and Yifan Hu</p>
-  <p>An overview of upper and lower complexity bounds for first-order optimization methods, covering minimization and minimax problems, their assumptions, and open gaps.</p>
-  <div class="pub-links"><a href="https://opt-eng-ana.github.io/blog/2025/opt-summary/">Read updated post</a><a href="https://d2jud02ci9yv69.cloudfront.net/2025-04-28-opt-summary-185/blog/opt-summary/">ICLR version</a></div></div>
-</article></div></div>
+<div class="page-hero shell"><h1>Blog</h1><p>Expository writing and notes on optimization and learning.</p></div>
+<div class="shell page-content">
+<article class="featured-essay" aria-labelledby="essay-title">
+<div class="essay-main">
+<p class="kicker">Featured essay, ICLR Blogposts 2025</p>
+<h2 id="essay-title"><a href="https://opt-eng-ana.github.io/blog/2025/opt-summary/">Avoid Overclaims — Summary of Complexity Bounds for Algorithms in Minimization and Minimax Optimization</a></h2>
+<p class="paper-authors">Siqi Zhang and <strong>Yifan Hu</strong></p>
+<p class="essay-summary">Upper and lower complexity bounds for first-order methods, set side by side with the assumptions each bound needs, so that a claimed improvement can be checked against the right baseline.</p>
+<div class="paper-actions"><a href="https://opt-eng-ana.github.io/blog/2025/opt-summary/">Read the updated post</a><a href="https://d2jud02ci9yv69.cloudfront.net/2025-04-28-opt-summary-185/blog/opt-summary/">ICLR version</a></div>
+</div>
+<div class="essay-topics"><h3>What it covers</h3><ul class="rule-list">
+<li>The oracle complexity framework, and what it leaves out.</li>
+<li>Deterministic, finite-sum, and stochastic minimization.</li>
+<li>Convex-concave and nonconvex-concave minimax optimization, deterministic and stochastic.</li>
+<li>Open directions: richer problem structure, landscape analysis, unified lower bounds, and models beyond the classical oracle.</li>
+</ul></div>
+</article>
+<section class="notes" aria-labelledby="notes-title"><div class="section-title"><h2 id="notes-title">Expository Chapters &amp; Notes</h2></div>
+<ol class="paper-list dim-list" data-paper-list="sbgm">
+<li class="paper"><h3 class="paper-title"><a href="https://drive.google.com/file/d/10DDCPmjYOYGINY0mpZ7OoqGfzBFwaUpj/view">Summary of SGD and Biased Gradient Methods</a></h3><p class="paper-venue"><span class="venue">Lecture slides, 2024</span></p><p class="paper-note">Guest lectures, Rutgers Department of Statistics.</p><div class="paper-actions"><a href="https://drive.google.com/file/d/10DDCPmjYOYGINY0mpZ7OoqGfzBFwaUpj/view">Slides</a></div></li>
+</ol>
+</section>
+</div>
     </div>
     <!-- Working With Us (working-with-us.html) -->
     <div class="view" id="working-with-us" data-title="Working With Us | Yifan Hu">
-<div class="page-hero shell"><h1>Working With Us</h1><p>Information for prospective PhD students, research interns, and thesis students.</p></div><div class="shell page-content"><div class="work-intro prose"><h2>Join the Group</h2><p>I welcome motivated students and research collaborators interested in optimization, learning, and decision making. Pick the route that matches your plans.</p></div><div class="opportunity-grid">
-<article class="opportunity-card"><h2>Rutgers Statistics PhD</h2><p>For Fall 2027 admission, complete the <a href="https://forms.gle/6j3xW2Zgf6mMUQET6">PhD applicant form</a> and email me with the subject <strong>“PhD applicant 2027+ Your name.”</strong> Please include a paper or blog post showing your research or practice.</p></article>
-<article class="opportunity-card"><h2>Research Internships</h2><p>Prospective Fall 2028 PhD applicants may complete the <a href="https://forms.gle/x3MgFhhGHB9S2Vwq9">RA form</a> and email me with the subject <strong>“RA applicant 2027+ Your name.”</strong></p></article>
-<article class="opportunity-card"><h2>ETH &amp; EPFL Thesis Projects</h2><p>ETH and EPFL master's students interested in a thesis project may complete the <a href="https://forms.gle/x3MgFhhGHB9S2Vwq9">RA form</a> and email me with the subject <strong>“Master thesis ETH/EPFL 2027+ Your name.”</strong></p></article>
-</div><section class="contact-panel" id="contact"><h2>Contact</h2><p>For applications, research collaborations, or other inquiries, write to:</p><p><button class="contact-address email-copy js-copy-email" type="button" aria-label="Copy email address">firstname.lastname@rutgers.edu</button></p><p>Department of Statistics, Rutgers University, New Brunswick, New Jersey</p></section></div>
+<div class="page-hero shell"><h1>Working With Us</h1><p>Information for prospective PhD students, research interns, and thesis students.</p></div>
+<div class="shell page-content"><div class="rail-layout">
+<div class="rail"><nav class="rail-nav toc js-spy" aria-label="Application routes"><a href="#phd-admissions">PhD Admissions</a><a href="#research-internships">Research Internships</a><a href="#thesis-projects">ETH &amp; EPFL Thesis</a><a href="#contact">Contact</a></nav></div>
+<div class="rail-body">
+<p class="wwu-intro">I welcome motivated students and research collaborators interested in optimization, learning, and decision making. Pick the route that matches your plans.</p>
+<section class="route" id="phd-admissions" aria-labelledby="phd-title">
+<div class="section-title"><h2 id="phd-title">PhD Admissions</h2></div>
+<p class="route-when">Rutgers Statistics PhD, Fall 2027 admission</p>
+<p>Complete the <a href="https://forms.gle/6j3xW2Zgf6mMUQET6">PhD applicant form</a>, then email me. Please include a paper or blog post showing your research or practice.</p>
+<div class="subject-line"><span class="rail-label">Email subject</span><code>PhD applicant 2027+ Your name</code><button class="text-button" type="button" data-copy="PhD applicant 2027+ Your name" data-copied="Subject copied">Copy subject</button></div>
+</section>
+<section class="route" id="research-internships" aria-labelledby="ra-title">
+<div class="section-title"><h2 id="ra-title">Research Internships</h2></div>
+<p class="route-when">2027 research internships, for prospective Fall 2028 PhD applicants</p>
+<p>Complete the <a href="https://forms.gle/x3MgFhhGHB9S2Vwq9">RA form</a>, then email me.</p>
+<div class="subject-line"><span class="rail-label">Email subject</span><code>RA applicant 2027+ Your name</code><button class="text-button" type="button" data-copy="RA applicant 2027+ Your name" data-copied="Subject copied">Copy subject</button></div>
+</section>
+<section class="route" id="thesis-projects" aria-labelledby="thesis-title">
+<div class="section-title"><h2 id="thesis-title">ETH &amp; EPFL Thesis Projects</h2></div>
+<p class="route-when">Master’s thesis projects for ETH Zurich and EPFL students, 2027 and later</p>
+<p>Complete the <a href="https://forms.gle/x3MgFhhGHB9S2Vwq9">RA form</a>, then email me.</p>
+<div class="subject-line"><span class="rail-label">Email subject</span><code>Master thesis ETH/EPFL 2027+ Your name</code><button class="text-button" type="button" data-copy="Master thesis ETH/EPFL 2027+ Your name" data-copied="Subject copied">Copy subject</button></div>
+</section>
+<section class="route contact-panel" id="contact" aria-labelledby="contact-title">
+<div class="section-title"><h2 id="contact-title">Contact</h2></div>
+<p>For applications, research collaborations, or other inquiries, write to:</p>
+<p><button class="contact-address email-copy js-copy-email" type="button" aria-label="Copy email address">firstname.lastname@rutgers.edu</button></p>
+<p>Department of Statistics, Rutgers University, New Brunswick, New Jersey</p>
+</section>
+</div></div></div>
     </div>
   </main>
 
-  <footer class="site-footer"><div class="shell footer-grid"><div><a class="footer-name" href="#home">Yifan Hu <span lang="zh">逸凡</span></a><p>Decision making under uncertainty.<br>Rutgers University, New Brunswick, NJ</p></div><div><span class="footer-label">Pages</span><a href="#research">Research</a><a href="#publications">Publications</a><a href="#team">Team</a><a href="#teaching">Teaching</a><a href="#talks">Talks &amp; Slides</a><a href="#about">About</a><a href="#blog">Blog</a><a href="#working-with-us">Working With Us</a></div><div><span class="footer-label">Contact</span><button class="email-copy js-copy-email" type="button" aria-label="Copy email address">firstname.lastname@rutgers.edu</button><a href="https://scholar.google.com/citations?hl=en&amp;user=rO2s0EEAAAAJ">Google Scholar</a><a href="https://www.linkedin.com/in/yifanhu9/">LinkedIn</a></div></div><div class="shell footer-bottom"><span>© 2026 Yifan Hu</span><span>Last updated December 2026</span></div></footer>
+  <footer class="site-footer"><div class="shell footer-grid"><div><a class="footer-name" href="#home">Yifan Hu <span lang="zh">逸凡</span></a><p>Decision making under uncertainty.<br>Rutgers University, New Brunswick, NJ</p></div><div><span class="footer-label">Pages</span><a href="#research">Research</a><a href="#publications">Publications</a><a href="#team">Team</a><a href="#teaching">Teaching</a><a href="#talks">Talks</a><a href="#about">About</a><a href="#blog">Blog</a><a href="#working-with-us">Working With Us</a></div><div><span class="footer-label">Contact</span><button class="email-copy js-copy-email" type="button" aria-label="Copy email address">firstname.lastname@rutgers.edu</button><a href="https://scholar.google.com/citations?hl=en&amp;user=rO2s0EEAAAAJ">Google Scholar</a><a href="https://www.linkedin.com/in/yifanhu9/">LinkedIn</a></div></div><div class="shell footer-bottom"><span>© 2026 Yifan Hu</span><span>Last updated December 2026</span></div></footer>
 </body>
 </html>

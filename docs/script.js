@@ -1,133 +1,39 @@
 /* ==========================================================================
-   Homepage data. Edit these arrays to update the Research and News sections;
-   the markup is generated from them.
-   ========================================================================== */
-
-// Research topics. `id` links papers and news items to a topic.
-const TOPICS = [
-  { id: 'optimization', label: 'Optimization & Bilevel' },
-  { id: 'llm', label: 'LLM Distillation & Test-Time Scaling' },
-  { id: 'rl', label: 'Robust RL & MDP' },
-  { id: 'causal', label: 'Causal & Scientific Discovery' },
-];
-
-// Representative papers shown on the sideways track.
-// `details` points to an entry in PAPER_DETAILS (TL;DR and BibTeX).
-const PAPERS = [
-  { topic: 'llm', title: 'Dr. OPD: Learning What to Follow for Optimal On-Policy Distillation of Large Language Models', url: 'https://arxiv.org/abs/2609.38025', venue: 'ICLR 2027', question: 'Which teacher signals should a student model follow during on-policy distillation?', details: 'dropd' },
-  { topic: 'llm', title: 'Pareto Frontier of LLM Test-Time Compute: Adaptive Rollouts and Voting Under Token Budgets', url: 'https://optimization-online.org/wp-content/uploads/2026/10/PRICE-arXiv-Version.pdf', venue: 'Preprint, 2026. Oral at the NeurIPS 2026 FLLMPT workshop', question: 'Under a fixed token budget, how many rollouts should each query get, and how should they vote?', details: 'price' },
-  { topic: 'llm', title: 'Group Robust Preference Optimization in Reward-Free RLHF', url: 'https://arxiv.org/abs/2405.20304', venue: 'NeurIPS 2024', question: 'How can preference alignment serve every group of users, not only the average one?' },
-  { topic: 'llm', title: 'MPO: An Efficient Post-Processing Framework for Mixing Diverse Preference Alignment', url: 'https://arxiv.org/abs/2502.18699', venue: 'ICML 2025', question: 'Can diverse preference alignments be mixed after training instead of retraining one model?' },
-  { topic: 'optimization', title: 'Fully First-Order Methods for Contextual Stochastic Bilevel Optimization', url: 'https://openreview.net/forum?id=GxKb08oD67', venue: 'ICLR 2027', question: 'Can contextual bilevel problems be solved with gradients alone, without second-order information?' },
-  { topic: 'optimization', title: 'Contextual Stochastic Bilevel Optimization', url: 'https://proceedings.neurips.cc/paper_files/paper/2023/file/f77d9409647c096789067c09455858a2-Paper-Conference.pdf', venue: 'NeurIPS 2023', question: 'How do we optimize when the lower-level problem also depends on random context, as with many followers and side information?', details: 'csbo' },
-  { topic: 'optimization', title: 'Stochastic Optimization Under Hidden Convexity', url: 'https://epubs.siam.org/doi/10.1137/22M1708903', venue: 'SIAM Journal on Optimization, 2025', question: 'When does a nonconvex stochastic problem hide a convex one that gradient methods can solve globally?' },
-  { topic: 'optimization', title: 'Multistage Conditional Compositional Optimization', url: 'https://arxiv.org/abs/2604.14075', venue: 'Revise and resubmit at Operations Research', question: 'How can nested, multistage decisions be optimized without the scenario count exploding?' },
-  { topic: 'optimization', kind: 'Blog post', title: 'Avoid Overclaims: Summary of Complexity Bounds for Algorithms in Minimization and Minimax Optimization', url: 'https://opt-eng-ana.github.io/blog/2025/opt-summary/', linkLabel: 'Read the post', venue: 'ICLR Blogposts, 2025. With Siqi Zhang', question: 'Which complexity bounds hold for first-order methods in minimization and minimax problems, and under which assumptions?' },
-  { topic: 'rl', title: 'Robust Markov Decision Processes on Continuous State Spaces', url: 'https://arxiv.org/abs/2605.28706', venue: 'Preprint, 2026', question: 'How can robust policies be learned sample-efficiently when the state space is continuous?' },
-  { topic: 'rl', title: 'Landscape of Policy Optimization for Finite Horizon MDPs With General State and Action', url: 'https://arxiv.org/abs/2409.17138', venue: 'Minor revision at Operations Research', question: 'When does policy optimization reach a global optimum in finite-horizon MDPs with general states and actions?' },
-  { topic: 'rl', title: 'Contextual Bilevel Reinforcement Learning for Incentive Alignment', url: 'https://arxiv.org/abs/2406.01575', venue: 'NeurIPS 2024', question: 'How should a leader design incentives when each follower’s environment depends on context?' },
-  { topic: 'causal', title: 'Causal Invariance Learning via Efficient Nonconvex Optimization', url: 'https://arxiv.org/abs/2412.11850', venue: 'Preprint, 2024', question: 'Can invariant causal relationships be found with efficient nonconvex optimization?' },
-  { topic: 'causal', title: 'Stochastic Optimization Algorithms for Instrumental Variable Regression With Streaming Data', url: 'https://arxiv.org/abs/2405.19463', venue: 'NeurIPS 2024', question: 'How can instrumental-variable regression be solved as data arrives in a stream?' },
-  { topic: 'causal', title: 'Statistical Analysis of Conditional Group Distributionally Robust Optimization With Cross-Entropy Loss', url: 'https://arxiv.org/abs/2507.09905', venue: 'Preprint, 2025', question: 'What statistical guarantees hold for conditional group DRO trained with cross-entropy loss?' },
-];
-
-// News, newest first. kind: 'paper' | 'preprint' | 'award'.
-// date: 'YYYY-MM', or 'YYYY' when only the year matters.
-const NEWS = [
-  { date: '2026-12', kind: 'paper', topics: ['llm', 'optimization'], html: 'Two papers accepted at ICLR 2027! <a href="https://arxiv.org/abs/2609.38025">Dr. OPD</a>, with Zhenyu Wang, Tianze Wang, and Linjun Zhang, teaches a student model which teacher signals are worth following in on-policy distillation of LLMs. Our <a href="https://openreview.net/forum?id=GxKb08oD67">fully first-order methods for contextual stochastic bilevel optimization</a>, with Zhichun Yang, Ying Lin, Daniel Kuhn, and Man-Chung Yue, solve contextual bilevel problems using gradients alone.' },
-  { date: '2026-10', kind: 'preprint', topics: ['llm'], html: 'Two new LLM preprints are out! <a href="https://optimization-online.org/wp-content/uploads/2026/10/PRICE-arXiv-Version.pdf">PRICE</a> shows how to split a fixed token budget between test-time rollouts and voting, and <a href="https://arxiv.org/abs/2609.38025">Dr. OPD</a> learns which teacher tokens matter most in on-policy distillation.' },
-  { date: '2026-09', kind: 'paper', topics: ['llm'], html: '<a href="https://optimization-online.org/wp-content/uploads/2026/10/PRICE-arXiv-Version.pdf">PRICE</a> won an oral slot at the NeurIPS 2026 FLLMPT Workshop! It was also accepted at the MLxOR, TTCL, and RAAAI workshops.' },
-  { date: '2026-06', kind: 'preprint', topics: ['rl'], html: 'New preprint with Mengmeng Li, Daniel Kuhn, and Yan Li. We bring sample-efficient methods to <a href="https://arxiv.org/abs/2605.28706">robust Markov decision processes with continuous state spaces</a>.' },
-  { date: '2026-04', kind: 'preprint', topics: ['optimization'], html: 'New preprint with Buse Şen and Daniel Kuhn! <a href="https://arxiv.org/abs/2604.14075">Multistage conditional compositional optimization</a> cuts the scenario cost of nested decisions. It is now a revise and resubmit at Operations Research.' },
-  { date: '2026-01', kind: 'award', topics: [], html: 'Honored to receive the 2025 Mathematical Programming Meritorious Service Award.' },
-  { date: '2025-07', kind: 'preprint', topics: ['causal'], html: 'New preprint with Zijian Guo, Zhenyu Wang, and Francis Bach: a <a href="https://arxiv.org/abs/2507.09905">statistical analysis of conditional group distributionally robust optimization</a> with cross-entropy loss.' },
-  { date: '2025', kind: 'paper', topics: ['llm'], html: '<a href="https://arxiv.org/abs/2502.18699">MPO</a> is accepted at ICML 2025! With Tianze Wang, Dongnan Gui, Shuhang Lin, and Linjun Zhang, we mix diverse preference alignments after training through a light post-processing step.' },
-  { date: '2025', kind: 'paper', topics: ['optimization'], html: 'Hidden convexity reached two journals. <a href="https://epubs.siam.org/doi/10.1137/22M1708903">Stochastic Optimization Under Hidden Convexity</a>, with Ilyas Fatkhullin and Niao He, is out in SIAM Journal on Optimization. Our <a href="https://pubsonline.informs.org/doi/full/10.1287/opre.2022.0216">hidden convex methods for network revenue management</a>, with Xin Chen, Niao He, and Zikun Ye, is out in Operations Research.' },
-  { date: '2025', kind: 'paper', topics: ['optimization'], html: 'Our ICLR 2025 blog post <a href="https://opt-eng-ana.github.io/blog/2025/opt-summary/">Avoid Overclaims</a>, with Siqi Zhang, puts the complexity bounds for minimization and minimax optimization side by side, assumptions included.' },
-  { date: '2025', kind: 'paper', topics: [], html: '<a href="https://arxiv.org/abs/2503.15163">Global group fairness in federated learning via function tracking</a>, with Yves Rychener and Daniel Kuhn, is accepted at AISTATS 2025!' },
-  { date: '2024-12', kind: 'preprint', topics: ['causal'], html: 'New preprint with Zhenyu Wang, Peter Bühlmann, and Zijian Guo. We make <a href="https://arxiv.org/abs/2412.11850">causal invariance learning</a> tractable through efficient nonconvex optimization.' },
-  { date: '2024-09', kind: 'preprint', topics: ['rl'], html: 'New preprint with Xin Chen and Minda Zhao on the <a href="https://arxiv.org/abs/2409.17138">landscape of policy optimization for finite-horizon MDPs</a> with general states and actions. It is now under minor revision at Operations Research.' },
-  { date: '2024-08', kind: 'preprint', topics: ['optimization'], html: 'New preprint with Jie Wang, Xin Chen, and Niao He on <a href="https://arxiv.org/abs/2408.11084">multilevel Monte Carlo gradient methods for stochastic optimization with biased oracles</a>. It is now under minor revision at Operations Research.' },
-  { date: '2024', kind: 'paper', topics: ['rl', 'causal', 'llm'], html: 'Three papers accepted at NeurIPS 2024! <a href="https://arxiv.org/abs/2406.01575">Contextual bilevel reinforcement learning for incentive alignment</a>, <a href="https://arxiv.org/abs/2405.19463">instrumental variable regression with streaming data</a>, and <a href="https://arxiv.org/abs/2405.20304">group robust preference optimization in reward-free RLHF</a>.' },
-  { date: '2024', kind: 'paper', topics: ['rl', 'optimization'], html: 'Two papers accepted at AISTATS 2024: <a href="https://proceedings.mlr.press/v238/sundhar-ramesh24a/sundhar-ramesh24a.pdf">distributionally robust model-based reinforcement learning with large state spaces</a> and <a href="https://arxiv.org/abs/2205.14278">generalization bounds for nonconvex-concave stochastic minimax optimization</a>.' },
-];
-
-const NEWS_KINDS = [
-  { id: 'all', label: 'All' },
-  { id: 'paper', label: 'Papers' },
-  { id: 'preprint', label: 'Preprints' },
-  { id: 'award', label: 'Awards' },
-];
-
-// TL;DR and BibTeX, used by the homepage track and the publications page
-// (an <article data-paper="key"> there gets the same panels).
-const PAPER_DETAILS = {
-  dropd: {
-    tldr: 'Vanilla on-policy distillation treats every teacher token the same. Dr. OPD casts distillation as a bilevel problem and learns token weights that maximize the student’s expected reward, with a closed-form weight update followed by one gradient step. In strong-to-weak distillation on math, it raises average accuracy by 9.7 points over vanilla OPD.',
-    bibtex: `@inproceedings{wang2027dropd,
-  title     = {Dr. {OPD}: Learning What to Follow for Optimal On-Policy Distillation of Large Language Models},
-  author    = {Wang, Zhenyu and Wang, Tianze and Zhang, Linjun and Hu, Yifan},
-  booktitle = {International Conference on Learning Representations},
-  year      = {2027}
-}`,
-  },
-  price: {
-    tldr: 'Test-time compute should adapt both the number of rollouts and the voting rule to each query. Self-consistency and best-of-n are special cases of one temperature-weighted vote, and no fixed rule is best at every budget. PRICE follows the resulting Pareto frontier and matches six baselines on MATH-500 with about 2.8 to 3.5 times fewer tokens.',
-    bibtex: `@misc{wang2026price,
-  title        = {Pareto Frontier of {LLM} Test-Time Compute: Adaptive Rollouts and Voting Under Token Budgets},
-  author       = {Wang, Zhenyu and Zhu, Xiaozhi and Hu, Yifan},
-  year         = {2026},
-  howpublished = {Optimization Online},
-  url          = {https://optimization-online.org/wp-content/uploads/2026/10/PRICE-arXiv-Version.pdf}
-}`,
-  },
-  csbo: {
-    tldr: 'In contextual stochastic bilevel optimization the lower-level problem depends on random context as well as the upper-level decision, which covers many followers and side information. Single-loop methods fail to converge here. A double-loop gradient method built on multilevel Monte Carlo matches the lower bound for stochastic nonconvex optimization, and its meta-learning cost does not grow with the number of tasks.',
-    bibtex: `@inproceedings{hu2023contextual,
-  title     = {Contextual Stochastic Bilevel Optimization},
-  author    = {Hu, Yifan and Wang, Jie and Xie, Yao and Krause, Andreas and Kuhn, Daniel},
-  booktitle = {Advances in Neural Information Processing Systems},
-  volume    = {36},
-  year      = {2023}
-}`,
-  },
-};
-
-/* ==========================================================================
-   Behaviour
+   Behaviour for index.html. Content comes from data.js (papers, research
+   areas, news, talks); this file turns it into Home, Research, Publications,
+   Talks, and Team, and adds filters, copy buttons, and page switching.
    ========================================================================== */
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const scrollBehavior = () => (reduceMotion.matches ? 'auto' : 'smooth');
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const ME = 'Yifan Hu';
 
 function el(tag, attrs = {}, children = []) {
   const node = document.createElement(tag);
   for (const [key, value] of Object.entries(attrs)) {
     if (value === undefined || value === null || value === false) continue;
     if (key === 'text') node.textContent = value;
-    else if (key === 'html') node.innerHTML = value;
     else node.setAttribute(key, value === true ? '' : value);
   }
-  for (const child of [].concat(children)) if (child) node.append(child);
+  for (const child of [].concat(children)) if (child !== null && child !== undefined && child !== false) node.append(child);
   return node;
 }
 
 /* Menu ------------------------------------------------------------------- */
-const toggle = document.querySelector('.menu-toggle');
-const nav = document.querySelector('.site-nav');
-
-if (toggle && nav) {
+const menuToggle = document.querySelector('.menu-toggle');
+const siteNav = document.querySelector('.site-nav');
+if (menuToggle && siteNav) {
   const close = () => {
-    toggle.setAttribute('aria-expanded', 'false');
-    nav.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    siteNav.classList.remove('open');
   };
-  toggle.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') !== 'true';
-    toggle.setAttribute('aria-expanded', String(open));
-    nav.classList.toggle('open', open);
+  menuToggle.addEventListener('click', () => {
+    const open = menuToggle.getAttribute('aria-expanded') !== 'true';
+    menuToggle.setAttribute('aria-expanded', String(open));
+    siteNav.classList.toggle('open', open);
   });
-  nav.addEventListener('click', (event) => { if (event.target.closest('a')) close(); });
+  siteNav.addEventListener('click', (event) => { if (event.target.closest('a')) close(); });
   document.addEventListener('keydown', (event) => { if (event.key === 'Escape') close(); });
 }
 
@@ -163,90 +69,251 @@ async function copyText(text) {
 // The address is assembled here so it never appears in the page source.
 const emailAddress = () => ['yifan', 'hu'].join('.') + '@' + ['rutgers', 'edu'].join('.');
 
-document.querySelectorAll('.js-copy-email').forEach((button) => {
-  button.addEventListener('click', async () => {
-    toast((await copyText(emailAddress())) ? 'Copied to clipboard' : emailAddress());
-  });
+// .js-copy-email copies the address. [data-copy] copies its value, or, for
+// data-copy="#id", the paragraphs inside that element.
+document.addEventListener('click', async (event) => {
+  const button = event.target.closest('.js-copy-email, [data-copy]');
+  if (!button) return;
+  const source = button.classList.contains('js-copy-email') ? 'email' : button.dataset.copy;
+  const text = source === 'email' ? emailAddress()
+    : source.startsWith('#') ? [...document.querySelectorAll(`${source} p`)].map((p) => p.textContent.trim()).join('\n\n')
+      : source;
+  const ok = await copyText(text);
+  toast(ok ? (button.dataset.copied || 'Copied to clipboard') : text);
 });
 
-/* TL;DR and BibTeX panels ------------------------------------------------ */
-let panelCount = 0;
-function detailControls(key) {
-  const details = PAPER_DETAILS[key];
-  if (!details) return null;
-  const id = `paper-${key}-${++panelCount}`;
-  const tldrPanel = el('div', { class: 'detail-panel', id: `${id}-tldr`, hidden: true }, el('p', { text: details.tldr }));
-  const copyButton = el('button', { class: 'detail-copy', type: 'button', text: 'Copy BibTeX' });
-  const bibPanel = el('div', { class: 'detail-panel', id: `${id}-bib`, hidden: true }, [el('pre', { text: details.bibtex }), copyButton]);
-  copyButton.addEventListener('click', async () => {
-    if (await copyText(details.bibtex)) toast('Copied to clipboard');
-  });
+/* Papers ----------------------------------------------------------------- */
+const THEMES = new Map();
+const AREA_OF = new Map();
+AREAS.forEach((area) => {
+  AREA_OF.set(area.id, area);
+  area.themes.forEach((theme) => THEMES.set(theme.id, { ...theme, area }));
+});
+const paper = (id) => ({ id, ...PAPERS_DB[id] });
+const ALL_PAPERS = Object.keys(PAPERS_DB).map(paper);
 
-  const makeToggle = (label, panel) => {
+// Areas a paper is listed under, its home area first.
+function areasOf(p) {
+  const home = THEMES.get(p.theme)?.area.id;
+  const listed = AREAS.filter((area) => area.themes.some((theme) => theme.papers.includes(p.id))).map((area) => area.id);
+  return [...new Set([home, ...listed].filter(Boolean))];
+}
+
+function venueText(p) {
+  switch (p.type) {
+    case 'journal': return `${p.venue}, ${p.volume}${p.issue ? `(${p.issue})` : ''}: ${p.pages}, ${p.year}`;
+    case 'conference': return `${p.venue} ${p.year}`;
+    case 'chapter': return `${p.venue}, ${p.edition}, ${p.year}`;
+    default: return `Preprint, ${p.year}`;
+  }
+}
+const venueWithStatus = (p) => (p.status ? `${venueText(p)}. ${p.status}` : venueText(p));
+
+function authorLine(p) {
+  const line = el('p', { class: 'paper-authors' });
+  p.authors.forEach((name, i) => {
+    if (i) line.append(', ');
+    line.append(name.replace('*', '') === ME ? el('strong', { text: name }) : name);
+  });
+  return line;
+}
+
+function venueLine(p) {
+  return el('p', { class: 'paper-venue' }, [
+    el('span', { class: 'venue', text: venueText(p) }),
+    p.status ? el('span', { class: 'status', text: p.status }) : null,
+  ]);
+}
+
+// BibTeX: handwritten entries in data.js win; the rest are built from the data.
+const BIB_NAMES = { 'Shyam Sundhar Ramesh': 'Sundhar Ramesh, Shyam', 'Haitham Bou Ammar': 'Bou Ammar, Haitham', 'Zuo-Jun Max Shen': 'Shen, Zuo-Jun Max' };
+const BOOKTITLE = {
+  NeurIPS: 'Advances in Neural Information Processing Systems',
+  ICML: 'International Conference on Machine Learning',
+  AISTATS: 'International Conference on Artificial Intelligence and Statistics',
+  ICLR: 'International Conference on Learning Representations',
+  'ICLR Blogposts': 'ICLR Blogposts',
+};
+const NEURIPS_VOLUME = { 2020: '33', 2021: '34', 2022: '35', 2023: '36', 2024: '37' };
+const STOP = new Set(['a', 'an', 'the', 'on', 'of', 'for', 'and', 'in', 'to', 'with', 'via', 'under']);
+
+function bibName(name) {
+  const bare = name.replace('*', '').trim();
+  if (BIB_NAMES[bare]) return BIB_NAMES[bare];
+  const parts = bare.split(' ');
+  return `${parts.pop()}, ${parts.join(' ')}`;
+}
+function bibKey(p) {
+  const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z]/g, '');
+  const first = plain(bibName(p.authors[0]).split(',')[0]);
+  const word = p.title.split(/[\s:—-]+/).map(plain).find((w) => w && !STOP.has(w)) || 'paper';
+  return `${first}${p.year}${word}`;
+}
+function bibtexFor(p) {
+  if (p.bibtex) return p.bibtex;
+  const protect = (t) => t
+    .replace(/\b([A-Za-z]*[A-Z][a-z]*[A-Z][A-Za-z]*)\b/g, '{$1}')
+    .replace(/\b(Markov|Monte-Carlo|Pareto)\b/g, '{$1}');
+  const arxivId = (p.links.arxiv || p.links.paper || '').match(/arxiv\.org\/abs\/([\d.]+)/)?.[1];
+  const fields = [['title', protect(p.title)], ['author', p.authors.map(bibName).join(' and ')]];
+  let type = 'article';
+  if (p.type === 'journal') {
+    fields.push(['journal', p.venue], ['volume', p.volume], ['number', p.issue], ['pages', p.pages?.replace('–', '--')]);
+  } else if (p.type === 'conference') {
+    type = 'inproceedings';
+    fields.push(['booktitle', BOOKTITLE[p.venue] || p.venue]);
+    if (p.venue === 'NeurIPS') fields.push(['volume', NEURIPS_VOLUME[p.year]]);
+  } else if (p.type === 'chapter') {
+    type = 'incollection';
+    fields.push(['booktitle', p.venue], ['edition', p.edition?.replace(/\D/g, '')], ['publisher', p.publisher]);
+  } else if (arxivId) {
+    fields.push(['journal', `arXiv preprint arXiv:${arxivId}`]);
+  } else {
+    type = 'misc';
+  }
+  fields.push(['year', String(p.year)]);
+  if (p.doi) fields.push(['doi', p.doi]);
+  else if (!(p.type === 'preprint' && arxivId)) fields.push(['url', p.links.paper]);
+  const used = fields.filter(([, value]) => value);
+  const width = Math.max(...used.map(([key]) => key.length));
+  return `@${type}{${bibKey(p)},\n${used.map(([key, value]) => `  ${key.padEnd(width)} = {${value}}`).join(',\n')}\n}`;
+}
+
+// Links, then TL;DR and BibTeX toggles. Returns [row, ...panels].
+let panelCount = 0;
+function paperActions(p, { links = true } = {}) {
+  const row = el('div', { class: 'paper-actions' });
+  if (links) {
+    const L = p.links;
+    [[L.paper, p.kind === 'Blog post' ? 'Read the post' : 'Paper'], [L.arxiv, 'arXiv'], [L.iclr, 'ICLR version'],
+      [L.slides, 'Slides'], [L.talk, 'Talk'], [L.poster, 'Poster']]
+      .forEach(([href, label]) => { if (href) row.append(el('a', { href, text: label })); });
+  }
+  const panels = [];
+  const id = `detail-${p.id}-${++panelCount}`;
+  const toggle = (label, panel) => {
     const button = el('button', { class: 'detail-toggle', type: 'button', 'aria-expanded': 'false', 'aria-controls': panel.id, text: label });
     button.addEventListener('click', () => {
       const open = button.getAttribute('aria-expanded') !== 'true';
       button.setAttribute('aria-expanded', String(open));
       panel.hidden = !open;
+      const holder = button.closest('.paper, .paper-card');
+      holder?.classList.toggle('has-open-panel', !!holder.querySelector('.detail-panel:not([hidden])'));
     });
     return button;
   };
-  return { toggles: [makeToggle('TL;DR', tldrPanel), makeToggle('BibTeX', bibPanel)], panels: [tldrPanel, bibPanel] };
+  if (p.tldr) {
+    const panel = el('div', { class: 'detail-panel', id: `${id}-tldr`, hidden: true }, el('p', { text: p.tldr }));
+    row.append(toggle('TL;DR', panel));
+    panels.push(panel);
+  }
+  const bibtex = bibtexFor(p);
+  const copy = el('button', { class: 'detail-copy', type: 'button', 'data-copy': bibtex, 'data-copied': 'BibTeX copied', text: 'Copy BibTeX' });
+  const bibPanel = el('div', { class: 'detail-panel', id: `${id}-bib`, hidden: true }, [el('pre', { text: bibtex }), copy]);
+  row.append(toggle('BibTeX', bibPanel));
+  panels.push(bibPanel);
+  return [row, ...panels];
 }
 
-document.querySelectorAll('article[data-paper]').forEach((article) => {
-  const controls = detailControls(article.dataset.paper);
-  if (!controls) return;
-  let links = article.querySelector('.pub-links');
-  if (!links) {
-    links = el('div', { class: 'pub-links' });
-    article.querySelector('.venue')?.after(links);
-  }
-  links.append(...controls.toggles);
-  links.after(...controls.panels);
-});
+// One paper as a list item, used by Research and Publications.
+function paperEntry(p, { id, crossFrom } = {}) {
+  return el('li', { class: 'paper', id }, [
+    el('h3', { class: 'paper-title' }, el('a', { href: p.links.paper, text: p.title })),
+    authorLine(p),
+    venueLine(p),
+    crossFrom ? el('p', { class: 'paper-cross', text: `Also listed under ${crossFrom}` }) : null,
+    p.note ? el('p', { class: 'paper-note', text: p.note }) : null,
+    ...paperActions(p),
+  ]);
+}
 
-/* Homepage: topics track and news timeline ------------------------------- */
+// "[label](paper-id)" in news text becomes a link to the paper.
+function richText(text) {
+  const p = el('p');
+  let last = 0;
+  for (const match of text.matchAll(/\[([^\]]+)\]\(([\w-]+)\)/g)) {
+    p.append(text.slice(last, match.index));
+    const target = PAPERS_DB[match[2]];
+    p.append(target ? el('a', { href: target.links.paper, text: match[1] }) : match[1]);
+    last = match.index + match[0].length;
+  }
+  p.append(text.slice(last));
+  return p;
+}
+
+/* Rails: scroll-spy, and links that scroll without adding history -------- */
+const spies = [];
+function addSpy(nav, line = 0.35) {
+  const links = [...nav.querySelectorAll('a[href^="#"]')];
+  const spy = () => {
+    if (!nav.getClientRects().length) return;
+    const y = window.innerHeight * line;
+    let current = null;
+    for (const link of links) {
+      if (link.closest('[hidden]')) continue;
+      const target = document.getElementById(link.getAttribute('href').slice(1));
+      if (!target || !target.getClientRects().length) continue;
+      if (current === null || target.getBoundingClientRect().top <= y) current = link;
+    }
+    links.forEach((link) => { if (link === current) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current'); });
+    // The area (or section) holding the current link is marked as well.
+    nav.querySelectorAll('.map-area, .index-section').forEach((group) => group.classList.toggle('is-current', Boolean(current && group.contains(current))));
+  };
+  nav.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    event.preventDefault();
+    document.getElementById(link.getAttribute('href').slice(1))?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
+    history.replaceState(null, '', link.getAttribute('href'));
+  });
+  spies.push(spy);
+  return spy;
+}
+const runSpies = () => spies.forEach((spy) => spy());
+window.addEventListener('scroll', runSpies, { passive: true });
+window.addEventListener('resize', runSpies);
+
+function filterButton(label, pressed, onClick, attrs = {}) {
+  const button = el('button', { class: 'filter-button', type: 'button', 'aria-pressed': String(pressed), text: label, ...attrs });
+  button.addEventListener('click', onClick);
+  return button;
+}
+
+/* Home: research track and news ----------------------------------------- */
 const track = document.getElementById('topic-track');
 const timelineBody = document.getElementById('timeline-body');
 
 if (track && timelineBody) {
   const state = { topic: null, kind: 'all' };
-  const topicLabel = (id) => TOPICS.find((topic) => topic.id === id)?.label ?? '';
+  const areaLabel = (id) => AREA_OF.get(id)?.label ?? '';
 
-  // Topic buttons
   const topicList = document.getElementById('topic-list');
-  const topicButtons = TOPICS.map((topic) => {
-    const button = el('button', { class: 'topic-button', type: 'button', 'aria-pressed': 'false', 'data-topic': topic.id }, [
-      el('span', { class: 'topic-name', text: topic.label }),
-    ]);
-    button.addEventListener('click', () => setTopic(state.topic === topic.id ? null : topic.id));
+  const topicButtons = AREAS.map((area) => {
+    const button = filterButton(area.label, false, () => setTopic(state.topic === area.id ? null : area.id), { 'data-topic': area.id });
+    button.classList.add('topic-button');
     topicList.append(button);
     return button;
   });
 
-  // Paper cards
-  const cards = PAPERS.map((paper) => {
-    const actions = el('div', { class: 'card-actions' }, el('a', { href: paper.url, text: paper.linkLabel ?? 'Paper' }));
-    const card = el('li', { class: 'paper-card', 'data-topic': paper.topic }, [
-      el('p', { class: 'card-topic', text: paper.kind ? `${paper.kind} · ${topicLabel(paper.topic)}` : topicLabel(paper.topic) }),
-      el('h3', {}, el('a', { href: paper.url, text: paper.title })),
-      el('p', { class: 'card-question', text: paper.question }),
-      el('p', { class: 'card-venue', text: paper.venue }),
+  const cards = FEATURED.map(paper).map((p) => {
+    const theme = THEMES.get(p.theme);
+    const [actions, ...panels] = paperActions(p, { links: false });
+    actions.prepend(el('a', { href: p.links.paper, text: p.kind === 'Blog post' ? 'Read the post' : 'Paper' }));
+    const card = el('li', { class: 'paper-card', 'data-areas': areasOf(p).join(' ') }, [
+      el('p', { class: 'card-topic', text: `${theme.area.label} · ${theme.label}` }),
+      el('h3', {}, el('a', { href: p.links.paper, text: p.title })),
+      el('p', { class: 'card-question', text: p.card }),
+      el('p', { class: 'card-venue', text: venueWithStatus(p) }),
       actions,
+      ...panels,
     ]);
-    const controls = paper.details && detailControls(paper.details);
-    if (controls) {
-      actions.append(...controls.toggles);
-      card.append(...controls.panels);
-    }
     track.append(card);
     return card;
   });
 
-  // Track controls, progress and edge fades
   const wrap = document.getElementById('track-wrap');
   const bar = document.getElementById('track-progress-bar');
+  const count = document.getElementById('track-count');
   const stepButtons = document.querySelectorAll('.track-button');
   function updateTrack() {
     const max = track.scrollWidth - track.clientWidth;
@@ -258,9 +325,7 @@ if (track && timelineBody) {
     bar.style.marginLeft = `${position * (1 - share) * 100}%`;
     wrap.classList.toggle('at-start', atStart);
     wrap.classList.toggle('at-end', atEnd);
-    stepButtons.forEach((button) => {
-      button.disabled = Number(button.dataset.step) < 0 ? atStart : atEnd;
-    });
+    stepButtons.forEach((button) => { button.disabled = Number(button.dataset.step) < 0 ? atStart : atEnd; });
   }
   stepButtons.forEach((button) => {
     button.addEventListener('click', () => {
@@ -272,7 +337,35 @@ if (track && timelineBody) {
   track.addEventListener('scroll', updateTrack, { passive: true });
   window.addEventListener('resize', updateTrack);
 
-  // News timeline
+  // Drag sideways with a mouse; touch screens and trackpads scroll natively.
+  let drag = null;
+  let suppressClick = false;
+  track.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('button, pre')) return;
+    drag = { x: event.clientX, left: track.scrollLeft, moved: false };
+  });
+  window.addEventListener('pointermove', (event) => {
+    if (!drag) return;
+    const dx = event.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) > 5) {
+      drag.moved = true;
+      track.classList.add('is-dragging');
+    }
+    if (drag.moved) track.scrollLeft = drag.left - dx;
+  });
+  window.addEventListener('pointerup', () => {
+    if (!drag) return;
+    if (drag.moved) {
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 0);
+    }
+    drag = null;
+    track.classList.remove('is-dragging');
+  });
+  track.addEventListener('click', (event) => { if (suppressClick) { event.preventDefault(); event.stopPropagation(); } }, true);
+  track.addEventListener('dragstart', (event) => event.preventDefault());
+
+  // News
   const years = [...new Set(NEWS.map((item) => item.date.slice(0, 4)))];
   const yearNav = document.getElementById('timeline-years');
   const yearLinks = new Map();
@@ -282,43 +375,39 @@ if (track && timelineBody) {
     const link = el('a', { href: `#news-${year}`, class: 'year-link', text: year });
     yearNav.append(link);
     yearLinks.set(year, link);
-
-    const list = el('ol', { class: 'news-items' });
+    const list = el('ol', { class: 'news-items dim-list' });
     const group = el('section', { class: 'year-group', id: `news-${year}`, 'aria-label': `News from ${year}` }, [
       el('h3', { class: 'year-heading', text: year }),
       list,
     ]);
     for (const item of NEWS.filter((entry) => entry.date.startsWith(year))) {
-      const month = item.date.length > 4 ? MONTHS[Number(item.date.slice(5, 7)) - 1] : '';
+      const hasMonth = item.date.length > 4;
       const tags = el('div', { class: 'news-tags' }, item.topics.map((id) => {
-        const tag = el('button', { class: 'news-tag', type: 'button', 'data-topic': id, 'aria-pressed': 'false', text: topicLabel(id) });
+        const tag = el('button', { class: 'news-tag', type: 'button', 'data-topic': id, 'aria-pressed': 'false', text: areaLabel(id) });
         tag.addEventListener('click', () => setTopic(state.topic === id ? null : id));
         return tag;
       }));
-      const li = el('li', { class: 'news-item', 'data-kind': item.kind }, [
-        el('time', { datetime: item.date, text: month }),
-        el('div', {}, [el('p', { html: item.html }), item.topics.length ? tags : null]),
+      const li = el('li', { class: 'news-item', 'data-kind': item.kind, 'data-topics': item.topics.join(' ') }, [
+        el('time', { datetime: item.date, class: hasMonth ? null : 'no-month', 'aria-label': hasMonth ? null : year, text: hasMonth ? MONTHS[Number(item.date.slice(5, 7)) - 1] : '—' }),
+        el('div', {}, [richText(item.text), item.topics.length ? tags : null]),
       ]);
-      li.dataset.topics = item.topics.join(' ');
       list.append(li);
       newsItems.push(li);
     }
     timelineBody.append(group);
     yearGroups.set(year, group);
   }
-  const empty = el('p', { class: 'news-empty', hidden: true }, [
+  const empty = el('p', { class: 'empty-state', hidden: true }, [
     'No news matches these filters. ',
-    el('button', { class: 'filter-reset inline', type: 'button', text: 'Show all news' }),
+    el('button', { class: 'text-button', type: 'button', text: 'Show all news' }),
   ]);
   empty.querySelector('button').addEventListener('click', () => { state.kind = 'all'; setTopic(null); });
   timelineBody.append(empty);
 
-  // Type filter
+  const KINDS = [['all', 'All'], ['paper', 'Papers'], ['preprint', 'Preprints'], ['award', 'Awards']];
   const filterGroup = document.getElementById('news-filter');
-  const kindButtons = NEWS_KINDS.map((kind) => {
-    const button = el('button', { class: 'kind-button', type: 'button', 'aria-pressed': String(kind.id === 'all'), text: kind.label });
-    button.dataset.kind = kind.id;
-    button.addEventListener('click', () => { state.kind = kind.id; applyFilters(); });
+  const kindButtons = KINDS.map(([id, label]) => {
+    const button = filterButton(label, id === 'all', () => { state.kind = id; applyFilters(); }, { 'data-kind': id });
     filterGroup.append(button);
     return button;
   });
@@ -336,11 +425,16 @@ if (track && timelineBody) {
     updateTrack();
   }
 
+  const spyYears = addSpy(yearNav);
+
   function applyFilters() {
     const { topic, kind } = state;
+    let shown = 0;
     cards.forEach((card) => {
-      card.hidden = Boolean(topic) && card.dataset.topic !== topic;
+      card.hidden = Boolean(topic) && !card.dataset.areas.split(' ').includes(topic);
+      if (!card.hidden) shown += 1;
     });
+    count.textContent = `${shown} ${shown === 1 ? 'paper' : 'papers'}`;
 
     let newsMatches = 0;
     newsItems.forEach((item) => {
@@ -361,48 +455,221 @@ if (track && timelineBody) {
     kindButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.kind === kind)));
     resetButton.hidden = !topic;
 
-    topicStatus.textContent = topic ? `Showing papers and news in ${topicLabel(topic)}.` : '';
-    newsStatus.textContent = topic ? `Showing ${topicLabel(topic)}. ` : '';
+    topicStatus.textContent = topic ? `Showing ${areaLabel(topic)} in the papers and the news.` : '';
+    newsStatus.textContent = topic ? `Showing ${areaLabel(topic)}. ` : '';
     if (topic) {
-      const clear = el('button', { class: 'filter-reset inline', type: 'button', text: 'Show all topics' });
+      const clear = el('button', { class: 'text-button', type: 'button', text: 'Show all topics' });
       clear.addEventListener('click', () => setTopic(null));
       newsStatus.append(clear);
     }
     updateTrack();
-    spy();
+    spyYears();
   }
-
-  // Scroll-spy: the year whose group has crossed the reading line is current.
-  function spy() {
-    const line = window.innerHeight * 0.35;
-    let current = null;
-    yearGroups.forEach((group, year) => {
-      if (group.hidden) return;
-      if (current === null || group.getBoundingClientRect().top <= line) current = year;
-    });
-    yearLinks.forEach((link, year) => {
-      if (year === current) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
-    });
-  }
-  const observer = new IntersectionObserver(spy, { rootMargin: '-35% 0px -60% 0px' });
-  yearGroups.forEach((group) => observer.observe(group));
-  window.addEventListener('scroll', spy, { passive: true });
-
-  yearNav.addEventListener('click', (event) => {
-    const link = event.target.closest('a');
-    if (!link) return;
-    event.preventDefault();
-    document.querySelector(link.getAttribute('href'))?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
-    history.replaceState(null, '', link.getAttribute('href'));
-  });
 
   applyFilters();
 }
 
+/* Research: areas, themes, papers ---------------------------------------- */
+const researchRoot = document.getElementById('research-areas');
+if (researchRoot) {
+  const map = el('nav', { class: 'rail-nav research-map', 'aria-label': 'Research areas and themes' });
+  const body = el('div', { class: 'rail-body' });
+  for (const area of AREAS) {
+    map.append(el('div', { class: 'map-area' }, [
+      el('a', { class: 'map-area-title', href: `#${area.id}`, text: area.label }),
+      el('ul', {}, area.themes.map((theme) => el('li', {}, el('a', { href: `#${theme.id}`, text: theme.label })))),
+    ]));
+    const section = el('section', { class: 'research-area', id: area.id, 'aria-labelledby': `${area.id}-title` }, [
+      el('h2', { id: `${area.id}-title`, text: area.label }),
+      el('p', { class: 'area-lead', text: area.lead }),
+    ]);
+    for (const theme of area.themes) {
+      const list = el('ol', { class: 'paper-list dim-list' }, theme.papers.map(paper).map((p) => {
+        const home = THEMES.get(p.theme)?.area;
+        return paperEntry(p, { crossFrom: home && home.id !== area.id ? home.label : null });
+      }));
+      section.append(el('div', { class: 'research-theme', id: theme.id }, [
+        el('div', { class: 'theme-head' }, [el('h3', { text: theme.label }), el('p', { text: theme.blurb })]),
+        list,
+      ]));
+    }
+    body.append(section);
+  }
+  researchRoot.replaceChildren(el('div', { class: 'rail' }, map), body);
+  addSpy(map);
+}
+
+/* Publications: index, filters, search ----------------------------------- */
+const pubRoot = document.getElementById('publication-list');
+if (pubRoot) {
+  const SECTIONS = [
+    { id: 'preprints', label: 'Preprints', test: (p) => p.type === 'preprint' },
+    { id: 'published', label: 'Published & Accepted', test: (p) => p.type !== 'preprint' },
+  ];
+  const state = { area: 'all', type: 'all', query: '' };
+  const entries = [];
+  const groups = [];
+  const index = el('nav', { class: 'rail-nav pub-index', 'aria-label': 'Publications by section and year' });
+  const body = el('div', { class: 'rail-body' });
+
+  for (const section of SECTIONS) {
+    const papers = ALL_PAPERS.filter(section.test).sort((a, b) => b.year - a.year);
+    const years = [...new Set(papers.map((p) => p.year))];
+    const sectionNode = el('section', { class: 'pub-section', id: section.id, 'aria-labelledby': `${section.id}-title` }, [
+      el('div', { class: 'section-title' }, [
+        el('h2', { id: `${section.id}-title`, text: section.label }),
+        el('span', { class: 'section-range', text: `${years.at(-1)}–${years[0]}` }),
+      ]),
+    ]);
+    const yearLinks = el('ul', { class: 'index-years' });
+    const indexSection = el('div', { class: 'index-section' }, [el('a', { class: 'index-title', href: `#${section.id}`, text: section.label }), yearLinks]);
+    index.append(indexSection);
+    for (const year of years) {
+      const list = el('ol', { class: 'paper-list dim-list' });
+      for (const p of papers.filter((item) => item.year === year)) {
+        const item = paperEntry(p, { id: `pub-${p.id}` });
+        item.dataset.areas = areasOf(p).join(' ');
+        item.dataset.type = p.type;
+        item.dataset.search = [p.title, p.authors.join(' '), venueText(p), p.status, p.note].join(' ').toLowerCase();
+        list.append(item);
+        entries.push(item);
+      }
+      const group = el('section', { class: 'dated-group', id: `${section.id}-${year}`, 'aria-label': `${section.label}, ${year}` }, [
+        el('p', { class: 'dated-label' }, el('time', { datetime: String(year), text: String(year) })),
+        list,
+      ]);
+      const link = el('li', {}, el('a', { href: `#${section.id}-${year}`, text: String(year) }));
+      yearLinks.append(link);
+      groups.push({ group, link });
+      sectionNode.append(group);
+    }
+    body.append(sectionNode);
+    section.node = sectionNode;
+    section.indexNode = indexSection;
+  }
+  const empty = el('p', { class: 'empty-state', hidden: true }, [
+    'No papers match. ',
+    el('button', { class: 'text-button', type: 'button', text: 'Clear filters' }),
+  ]);
+  body.append(empty);
+
+  const search = el('input', { class: 'pub-search', type: 'search', id: 'pub-search', placeholder: 'Title, author, venue', 'aria-describedby': 'pub-search-hint', autocomplete: 'off' });
+  const status = el('p', { class: 'filter-status', 'aria-live': 'polite' });
+  const areaButtons = [['all', 'All areas'], ...AREAS.map((area) => [area.id, area.label])].map(([id, label]) =>
+    filterButton(label, id === 'all', () => { state.area = id; apply(); }, { 'data-value': id }));
+  const typeButtons = [['all', 'All types'], ['journal', 'Journal'], ['conference', 'Conference'], ['preprint', 'Preprint'], ['chapter', 'Book chapter']].map(([id, label]) =>
+    filterButton(label, id === 'all', () => { state.type = id; apply(); }, { 'data-value': id }));
+
+  const rail = el('div', { class: 'rail pub-rail' }, [
+    el('div', { class: 'rail-group' }, [
+      el('label', { class: 'rail-label', for: 'pub-search', text: 'Search' }),
+      search,
+      el('p', { class: 'rail-hint', id: 'pub-search-hint', text: 'Press / to search' }),
+    ]),
+    el('div', { class: 'rail-group' }, [el('p', { class: 'rail-label', text: 'Area' }), el('div', { class: 'filter-group', role: 'group', 'aria-label': 'Filter by research area' }, areaButtons)]),
+    el('div', { class: 'rail-group' }, [el('p', { class: 'rail-label', text: 'Type' }), el('div', { class: 'filter-group', role: 'group', 'aria-label': 'Filter by type' }, typeButtons)]),
+    status,
+    el('div', { class: 'rail-group rail-index' }, [el('p', { class: 'rail-label', text: 'Jump to' }), index]),
+  ]);
+  pubRoot.replaceChildren(rail, body);
+  const spyIndex = addSpy(index);
+
+  function apply() {
+    const words = state.query.toLowerCase().split(/\s+/).filter(Boolean);
+    let shown = 0;
+    for (const item of entries) {
+      const ok = (state.area === 'all' || item.dataset.areas.split(' ').includes(state.area))
+        && (state.type === 'all' || item.dataset.type === state.type)
+        && words.every((word) => item.dataset.search.includes(word));
+      item.hidden = !ok;
+      if (ok) shown += 1;
+    }
+    for (const { group, link } of groups) {
+      const visible = [...group.querySelectorAll('.paper')].some((item) => !item.hidden);
+      group.hidden = !visible;
+      link.hidden = !visible;
+    }
+    for (const section of SECTIONS) {
+      section.node.hidden = ![...section.node.querySelectorAll('.paper')].some((item) => !item.hidden);
+      section.indexNode.hidden = section.node.hidden;
+    }
+    areaButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.value === state.area)));
+    typeButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.value === state.type)));
+    const filtered = state.area !== 'all' || state.type !== 'all' || words.length;
+    status.textContent = filtered ? `Showing ${shown} of ${entries.length} papers.` : `${entries.length} papers.`;
+    empty.hidden = shown > 0;
+    spyIndex();
+  }
+  const clear = () => { state.area = 'all'; state.type = 'all'; state.query = ''; search.value = ''; apply(); };
+  empty.querySelector('button').addEventListener('click', clear);
+  search.addEventListener('input', () => { state.query = search.value; apply(); });
+  search.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && search.value) { event.stopPropagation(); search.value = ''; state.query = ''; apply(); }
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (document.documentElement.dataset.view !== 'publications') return;
+    if (event.target.closest('input, textarea, select, [contenteditable="true"]')) return;
+    event.preventDefault();
+    search.focus();
+  });
+  apply();
+}
+
+/* Talks and posters ------------------------------------------------------ */
+const talksRoot = document.getElementById('talk-list');
+if (talksRoot) {
+  const years = [...new Set(TALKS.map((talk) => talk.year))].sort((a, b) => b - a);
+  for (const year of years) {
+    const list = el('ol', { class: 'talk-items dim-list' }, TALKS.filter((talk) => talk.year === year).map((talk) => {
+      const row = el('div', { class: 'paper-actions' });
+      const paperLink = talk.links.paper && (PAPERS_DB[talk.links.paper]?.links.paper || talk.links.paper);
+      [[talk.links.slides, 'Slides'], [talk.links.recording, 'Recording'], [paperLink, 'Paper']].forEach(([href, label]) => {
+        if (href) row.append(el('a', { href, text: label }));
+      });
+      return el('li', { class: 'talk' }, [
+        el('h3', { class: 'paper-title', text: talk.title }),
+        el('p', { class: 'paper-venue' }, el('span', { class: 'venue', text: talk.years })),
+        el('p', { class: 'paper-note', text: talk.where }),
+        row.childElementCount ? row : null,
+      ]);
+    }));
+    talksRoot.append(el('section', { class: 'dated-group', id: `talks-${year}`, 'aria-label': `Talks, ${year}` }, [
+      el('p', { class: 'dated-label' }, el('time', { datetime: String(year), text: String(year) })),
+      list,
+    ]));
+  }
+  const posters = document.getElementById('poster-list');
+  POSTERS.forEach((poster) => {
+    posters.append(el('li', {}, [
+      el('span', { class: 'poster-title', text: poster.title }),
+      poster.paper ? el('span', { class: 'poster-venue', text: venueText(paper(poster.paper)) }) : null,
+      el('a', { href: poster.url, text: 'View poster' }),
+    ]));
+  });
+}
+
+/* Team: joint papers from the same paper data ---------------------------- */
+document.querySelectorAll('details[data-papers]').forEach((box) => {
+  const ids = box.dataset.papers.split(' ').filter((id) => PAPERS_DB[id]);
+  box.querySelector('summary').textContent = ids.length === 1 ? 'Joint paper' : `Joint papers (${ids.length})`;
+  box.querySelector('ul').replaceChildren(...ids.map(paper).map((p) => el('li', {}, [
+    el('a', { href: p.links.paper, text: p.title }),
+    el('span', { text: venueWithStatus(p) }),
+  ])));
+});
+
+// Any list marked data-paper-list="id id" shows those papers ahead of its own items (Blog uses this).
+document.querySelectorAll('[data-paper-list]').forEach((list) => {
+  list.prepend(...list.dataset.paperList.split(' ').filter((id) => PAPERS_DB[id]).map((id) => paperEntry(paper(id))));
+});
+
+/* About and Working With Us rails --------------------------------------- */
+document.querySelectorAll('.js-spy').forEach((nav) => addSpy(nav));
+
 /* Pages --------------------------------------------------------------------
    Every page is a <div class="view"> in index.html. The address hash picks the
-   page (#research) or a place inside one (#optimization). Back and Forward
+   page (#research) or a place inside one (#hidden-convexity). Back and Forward
    return to where the reader was on that page. */
 {
   const root = document.documentElement;
